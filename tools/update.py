@@ -28,8 +28,8 @@ PREF = {"La Moye", "St Lawrence", "St Peter", "St Mary", "Trinity", "St Martin",
 CHECK = {"St Clement", "St Saviour", "Grands Vaux", "Bel Royal"}
 NICE = {"St John": "St John's", "St Peter": "St Peter's", "St Mary": "St Mary's", "St Martin": "St Martin's",
         "St Clement": "St Clement's", "St Saviour": "St Saviour's", "St Luke": "St Luke's", "Samares": "Samarès"}
-PARK_YES = re.compile(r"driveway|garage|carport|car port|parking (space|for)|parking space|off[- ]road parking|allocated parking|designated parking|private parking|secure parking|underground parking|undercover parking|\bparking\b", re.I)
-PARK_NO = re.compile(r"no (on[- ]site |allocated |off[- ]road )?parking|not come with parking|without parking|not have allocated parking|public (car )?park(ing)? (only|nearby)|roadside parking only", re.I)
+PARK_YES = re.compile(r"driveway|garage|carport|car port|parking (space|spaces|bay|for (one|two|three|four|\d|several|a))|(allocated|designated|private|secure|underground|undercover|covered|off[- ]road|on[- ]site|residents'?|tandem|ample) parking|parking (is )?included|with parking|parking: ?\d", re.I)
+PARK_NO = re.compile(r"no (on[- ]site |allocated |off[- ]road )?parking|not come with parking|without parking|not have allocated parking|parking (is )?not (mentioned|included|available)|parking[^.]{0,40}on request|roadside parking only|public (car )?park(ing)? only", re.I)
 
 
 def get(url, binary=False, tries=3):

@@ -21,7 +21,8 @@
 2400
 ]
 ],
-"firstAsk": 2400
+"firstAsk": 2400,
+"saved": "2026-12-26"
 },
 {
 "name": "La Petite Fontaine",
@@ -45,7 +46,8 @@
 2200
 ]
 ],
-"firstAsk": 2200
+"firstAsk": 2200,
+"saved": "2026-12-26"
 },
 {
 "name": "House, St John",
@@ -72,7 +74,8 @@
 2650
 ]
 ],
-"firstAsk": 2650
+"firstAsk": 2650,
+"saved": "2026-12-26"
 },
 {
 "name": "La Rue de Cambrai",
@@ -96,7 +99,8 @@
 2700
 ]
 ],
-"firstAsk": 2700
+"firstAsk": 2700,
+"saved": "2026-12-26"
 },
 {
 "name": "La Robeline Cottage",
@@ -136,7 +140,8 @@
 3000
 ]
 ],
-"firstAsk": 3650
+"firstAsk": 3650,
+"saved": "2026-12-26"
 },
 {
 "name": "La Grande Route des Sablons",
@@ -160,7 +165,8 @@
 3200
 ]
 ],
-"firstAsk": 3200
+"firstAsk": 3200,
+"saved": "2026-12-26"
 },
 {
 "name": "10 Fremont Perle",
@@ -184,7 +190,8 @@
 3750
 ]
 ],
-"firstAsk": 3750
+"firstAsk": 3750,
+"saved": "2026-12-26"
 },
 {
 "name": "Le Catillon de Haut",
@@ -220,7 +227,8 @@
 3750
 ]
 ],
-"firstAsk": 4500
+"firstAsk": 4500,
+"saved": "2026-12-26"
 },
 {
 "name": "10 La Colline Court",
@@ -244,7 +252,8 @@
 3750
 ]
 ],
-"firstAsk": 3750
+"firstAsk": 3750,
+"saved": "2026-12-26"
 },
 {
 "name": "Fermain",
@@ -268,7 +277,8 @@
 3950
 ]
 ],
-"firstAsk": 3950
+"firstAsk": 3950,
+"saved": "2026-12-26"
 },
 {
 "name": "Apartment 20",
@@ -292,7 +302,8 @@
 3950
 ]
 ],
-"firstAsk": 3950
+"firstAsk": 3950,
+"saved": "2026-12-26"
 },
 {
 "name": "Apartment 2, St Aubin",
@@ -316,7 +327,8 @@
 4400
 ]
 ],
-"firstAsk": 4400
+"firstAsk": 4400,
+"saved": "2026-12-26"
 },
 {
 "name": "Le Coin du Houx",
@@ -340,7 +352,8 @@
 4500
 ]
 ],
-"firstAsk": 4500
+"firstAsk": 4500,
+"saved": "2026-12-26"
 },
 {
 "name": "Malta House",
@@ -364,7 +377,8 @@
 4500
 ]
 ],
-"firstAsk": 4500
+"firstAsk": 4500,
+"saved": "2026-12-26"
 },
 {
 "name": "Apartment 3, St Aubin",
@@ -388,7 +402,8 @@
 4500
 ]
 ],
-"firstAsk": 4500
+"firstAsk": 4500,
+"saved": "2026-12-26"
 },
 {
 "name": "Maison de Fain",
@@ -420,7 +435,8 @@
 4950
 ]
 ],
-"firstAsk": 6200
+"firstAsk": 6200,
+"saved": "2026-12-26"
 },
 {
 "name": "Forge View",
@@ -438,14 +454,15 @@
 "added": "2026-12-24",
 "status": "off the market?",
 "id": 69026,
-"statusNote": "Dropped out of the Places search around 24 Dec 2026; the advert still opens, so check",
+"statusNote": "Dropped out of the Places search around 2026-12-26; check",
 "priceHistory": [
 [
 "2026-12-08",
 5000
 ]
 ],
-"firstAsk": 5000
+"firstAsk": 5000,
+"saved": "2026-12-26"
 },
 {
 "name": "Chinon",
@@ -469,7 +486,8 @@
 2650
 ]
 ],
-"firstAsk": 2650
+"firstAsk": 2650,
+"saved": "2026-12-26"
 },
 {
 "name": "Flat 3, St Aubin",
@@ -497,7 +515,8 @@
 3999
 ]
 ],
-"firstAsk": 4395
+"firstAsk": 4395,
+"saved": "2026-12-26"
 },
 {
 "name": "Flat 2, St Aubin",
@@ -525,7 +544,8 @@
 3999
 ]
 ],
-"firstAsk": 4395
+"firstAsk": 4395,
+"saved": "2026-12-26"
 },
 {
 "name": "Southdale",
@@ -550,7 +570,8 @@
 3650
 ]
 ],
-"firstAsk": 3650
+"firstAsk": 3650,
+"saved": "2026-12-26"
 },
 {
 "name": "6 Allandale Court",
@@ -578,7 +599,8 @@
 3500
 ]
 ],
-"firstAsk": 3750
+"firstAsk": 3750,
+"saved": "2026-12-26"
 },
 {
 "name": "La Rue du Val de la Mare",
@@ -606,7 +628,8 @@
 4395
 ]
 ],
-"firstAsk": 4450
+"firstAsk": 4450,
+"saved": "2026-12-26"
 },
 {
 "name": "Rowan Cottage",
@@ -630,7 +653,8 @@
 2200
 ]
 ],
-"firstAsk": 2200
+"firstAsk": 2200,
+"saved": "2026-12-26"
 },
 {
 "name": "Flat 5, The Farm House",
@@ -654,7 +678,8 @@
 1900
 ]
 ],
-"firstAsk": 1900
+"firstAsk": 1900,
+"saved": "2026-12-26"
 },
 {
 "name": "56 Jasmine Place",
@@ -682,7 +707,8 @@
 1800
 ]
 ],
-"firstAsk": 1845
+"firstAsk": 1845,
+"saved": "2026-12-26"
 },
 {
 "name": "Westview",
@@ -706,7 +732,8 @@
 2500
 ]
 ],
-"firstAsk": 2500
+"firstAsk": 2500,
+"saved": "2026-12-26"
 },
 {
 "name": "2 Santa Rosa",
@@ -730,7 +757,8 @@
 4250
 ]
 ],
-"firstAsk": 4250
+"firstAsk": 4250,
+"saved": "2026-12-26"
 },
 {
 "name": "Granite cottage",
@@ -761,7 +789,8 @@
 2200
 ]
 ],
-"firstAsk": 2300
+"firstAsk": 2300,
+"saved": "2026-12-26"
 },
 {
 "name": "L'Arc En Ciel",
@@ -786,7 +815,8 @@
 3295
 ]
 ],
-"firstAsk": 3295
+"firstAsk": 3295,
+"saved": "2026-12-26"
 },
 {
 "name": "Gros Puits",
@@ -810,7 +840,8 @@
 3250
 ]
 ],
-"firstAsk": 3250
+"firstAsk": 3250,
+"saved": "2026-12-26"
 },
 {
 "name": "39 Millennium Court",
@@ -834,7 +865,8 @@
 3200
 ]
 ],
-"firstAsk": 3200
+"firstAsk": 3200,
+"saved": "2026-12-26"
 },
 {
 "name": "12 Maison d'Azette",
@@ -858,7 +890,8 @@
 2200
 ]
 ],
-"firstAsk": 2200
+"firstAsk": 2200,
+"saved": "2026-12-26"
 },
 {
 "name": "House near Havre des Pas",
@@ -885,7 +918,8 @@
 2750
 ]
 ],
-"firstAsk": 2750
+"firstAsk": 2750,
+"saved": "2026-12-26"
 },
 {
 "name": "Daisy Villas",
@@ -909,7 +943,8 @@
 2995
 ]
 ],
-"firstAsk": 2995
+"firstAsk": 2995,
+"saved": "2026-12-26"
 },
 {
 "name": "Oxford Road",
@@ -933,7 +968,8 @@
 2800
 ]
 ],
-"firstAsk": 2800
+"firstAsk": 2800,
+"saved": "2026-12-26"
 },
 {
 "name": "Warwick House",
@@ -957,7 +993,8 @@
 4500
 ]
 ],
-"firstAsk": 4500
+"firstAsk": 4500,
+"saved": "2026-12-26"
 },
 {
 "name": "2 Trafalgar House",
@@ -981,7 +1018,8 @@
 4500
 ]
 ],
-"firstAsk": 4500
+"firstAsk": 4500,
+"saved": "2026-12-26"
 },
 {
 "name": "6-bedroom family house",
@@ -1012,7 +1050,8 @@
 4800
 ]
 ],
-"firstAsk": 4995
+"firstAsk": 4995,
+"saved": "2026-12-26"
 },
 {
 "name": "The Bungalow",
@@ -1036,7 +1075,8 @@
 2100
 ]
 ],
-"firstAsk": 2100
+"firstAsk": 2100,
+"saved": "2026-12-26"
 },
 {
 "name": "The Villa",
@@ -1064,7 +1104,8 @@
 2295
 ]
 ],
-"firstAsk": 2400
+"firstAsk": 2400,
+"saved": "2026-12-26"
 },
 {
 "name": "Flat, Havre des Pas",
@@ -1089,7 +1130,8 @@
 2350
 ]
 ],
-"firstAsk": 2350
+"firstAsk": 2350,
+"saved": "2026-12-26"
 },
 {
 "name": "Hilary Street",
@@ -1114,7 +1156,8 @@
 2400
 ]
 ],
-"firstAsk": 2400
+"firstAsk": 2400,
+"saved": "2026-12-26"
 },
 {
 "name": "Flat, St Helier",
@@ -1141,7 +1184,8 @@
 1850
 ]
 ],
-"firstAsk": 1850
+"firstAsk": 1850,
+"saved": "2026-12-26"
 },
 {
 "name": "Flat 1",
@@ -1165,7 +1209,8 @@
 2000
 ]
 ],
-"firstAsk": 2000
+"firstAsk": 2000,
+"saved": "2026-12-26"
 },
 {
 "name": "La Colline",
@@ -1189,7 +1234,8 @@
 2600
 ]
 ],
-"firstAsk": 2600
+"firstAsk": 2600,
+"saved": "2026-12-26"
 },
 {
 "name": "Flat, St Helier",
@@ -1216,7 +1262,8 @@
 2100
 ]
 ],
-"firstAsk": 2100
+"firstAsk": 2100,
+"saved": "2026-12-26"
 },
 {
 "name": "Westmount Road",
@@ -1240,7 +1287,8 @@
 2275
 ]
 ],
-"firstAsk": 2275
+"firstAsk": 2275,
+"saved": "2026-12-26"
 },
 {
 "name": "Flat, St Helier",
@@ -1267,7 +1315,8 @@
 2265
 ]
 ],
-"firstAsk": 2265
+"firstAsk": 2265,
+"saved": "2026-12-26"
 },
 {
 "name": "14 Harbour Reach",
@@ -1291,7 +1340,8 @@
 4500
 ]
 ],
-"firstAsk": 4500
+"firstAsk": 4500,
+"saved": "2026-12-26"
 },
 {
 "name": "A330 Le Capelain House",
@@ -1319,7 +1369,8 @@
 2500
 ]
 ],
-"firstAsk": 2200
+"firstAsk": 2200,
+"saved": "2026-12-26"
 },
 {
 "name": "Flat 29",
@@ -1347,7 +1398,8 @@
 1500
 ]
 ],
-"firstAsk": 1600
+"firstAsk": 1600,
+"saved": "2026-12-26"
 },
 {
 "name": "Flat 7 Isola Bella",
@@ -1375,7 +1427,8 @@
 2750
 ]
 ],
-"firstAsk": 2800
+"firstAsk": 2800,
+"saved": "2026-12-26"
 },
 {
 "name": "Castle Quay Apartment",
@@ -1399,7 +1452,8 @@
 1970
 ]
 ],
-"firstAsk": 1970
+"firstAsk": 1970,
+"saved": "2026-12-26"
 },
 {
 "name": "Poplar Avenue",
@@ -1423,7 +1477,8 @@
 4250
 ]
 ],
-"firstAsk": 4250
+"firstAsk": 4250,
+"saved": "2026-12-26"
 },
 {
 "name": "La Rue D'Aval",
@@ -1447,7 +1502,8 @@
 4000
 ]
 ],
-"firstAsk": 4000
+"firstAsk": 4000,
+"saved": "2026-12-26"
 },
 {
 "name": "La Grande Rue",
@@ -1471,7 +1527,8 @@
 4950
 ]
 ],
-"firstAsk": 4950
+"firstAsk": 4950,
+"saved": "2026-12-26"
 },
 {
 "name": "Apt 2 The Fulmar",
@@ -1495,7 +1552,8 @@
 4400
 ]
 ],
-"firstAsk": 4400
+"firstAsk": 4400,
+"saved": "2026-12-26"
 },
 {
 "name": "The Cottage, Ville es Normans",
@@ -1523,7 +1581,8 @@
 2850
 ]
 ],
-"firstAsk": 3000
+"firstAsk": 3000,
+"saved": "2026-12-26"
 },
 {
 "name": "Baytree",
@@ -1547,7 +1606,8 @@
 4583
 ]
 ],
-"firstAsk": 4583
+"firstAsk": 4583,
+"saved": "2026-12-26"
 },
 {
 "name": "La Mielle",
@@ -1571,7 +1631,8 @@
 5000
 ]
 ],
-"firstAsk": 5000
+"firstAsk": 5000,
+"saved": "2026-12-26"
 },
 {
 "name": "The Bakehouse",
@@ -1595,7 +1656,8 @@
 2995
 ]
 ],
-"firstAsk": 2995
+"firstAsk": 2995,
+"saved": "2026-12-26"
 },
 {
 "name": "La Grande Route de la Côte",
@@ -1619,7 +1681,8 @@
 4500
 ]
 ],
-"firstAsk": 4500
+"firstAsk": 4500,
+"saved": "2026-12-26"
 },
 {
 "name": "Le Mont de la Rosière",
@@ -1643,7 +1706,8 @@
 1950
 ]
 ],
-"firstAsk": 1950
+"firstAsk": 1950,
+"saved": "2026-12-26"
 },
 {
 "name": "The Flat, Homestead",
@@ -1668,7 +1732,8 @@
 2000
 ]
 ],
-"firstAsk": 2000
+"firstAsk": 2000,
+"saved": "2026-12-26"
 },
 {
 "name": "Vue de l'Est",
@@ -1692,7 +1757,8 @@
 3250
 ]
 ],
-"firstAsk": 3250
+"firstAsk": 3250,
+"saved": "2026-12-26"
 },
 {
 "name": "Le Mont Cochon",
@@ -1716,7 +1782,8 @@
 3250
 ]
 ],
-"firstAsk": 3250
+"firstAsk": 3250,
+"saved": "2026-12-26"
 },
 {
 "name": "Ville Neuve, Cleveland Road",
@@ -1744,7 +1811,8 @@
 3800
 ]
 ],
-"firstAsk": 4000
+"firstAsk": 4000,
+"saved": "2026-12-26"
 },
 {
 "name": "St Aubin's Inner Road",
@@ -1772,7 +1840,8 @@
 4240
 ]
 ],
-"firstAsk": 4500
+"firstAsk": 4500,
+"saved": "2026-12-26"
 },
 {
 "name": "61 St Saviour's Road",
@@ -1800,7 +1869,8 @@
 4900
 ]
 ],
-"firstAsk": 5000
+"firstAsk": 5000,
+"saved": "2026-12-26"
 },
 {
 "name": "Flat 2 The Three Gables",
@@ -1824,7 +1894,8 @@
 3750
 ]
 ],
-"firstAsk": 3750
+"firstAsk": 3750,
+"saved": "2026-12-26"
 },
 {
 "name": "Flat, La Grande Route de la Côte",
@@ -1848,7 +1919,8 @@
 2100
 ]
 ],
-"firstAsk": 2100
+"firstAsk": 2100,
+"saved": "2026-12-26"
 },
 {
 "name": "26 Ernest Watson Close",
@@ -1872,7 +1944,8 @@
 1800
 ]
 ],
-"firstAsk": 1800
+"firstAsk": 1800,
+"saved": "2026-12-26"
 },
 {
 "name": "Apartment E907, Horizon East",
@@ -1896,7 +1969,8 @@
 3150
 ]
 ],
-"firstAsk": 3150
+"firstAsk": 3150,
+"saved": "2026-12-26"
 },
 {
 "name": "La Rue de l'Etau",
@@ -1920,7 +1994,8 @@
 2400
 ]
 ],
-"firstAsk": 2400
+"firstAsk": 2400,
+"saved": "2026-12-26"
 },
 {
 "name": "Queens Road",
@@ -1948,7 +2023,8 @@
 2350
 ]
 ],
-"firstAsk": 2500
+"firstAsk": 2500,
+"saved": "2026-12-26"
 },
 {
 "name": "La Rue de l'Etau",
@@ -1972,7 +2048,8 @@
 2300
 ]
 ],
-"firstAsk": 2300
+"firstAsk": 2300,
+"saved": "2026-12-26"
 },
 {
 "name": "Westview One Apartment 314",
@@ -1996,7 +2073,8 @@
 2300
 ]
 ],
-"firstAsk": 2300
+"firstAsk": 2300,
+"saved": "2026-12-26"
 },
 {
 "name": "Claremont Apartment A4",
@@ -2020,7 +2098,8 @@
 2275
 ]
 ],
-"firstAsk": 2275
+"firstAsk": 2275,
+"saved": "2026-12-26"
 },
 {
 "name": "New Market Yard C43",
@@ -2044,7 +2123,8 @@
 2250
 ]
 ],
-"firstAsk": 2250
+"firstAsk": 2250,
+"saved": "2026-12-26"
 },
 {
 "name": "Flat, Bath Street",
@@ -2068,7 +2148,8 @@
 2150
 ]
 ],
-"firstAsk": 2150
+"firstAsk": 2150,
+"saved": "2026-12-26"
 },
 {
 "name": "Amarone",
@@ -2092,7 +2173,8 @@
 2100
 ]
 ],
-"firstAsk": 2100
+"firstAsk": 2100,
+"saved": "2026-12-26"
 },
 {
 "name": "33 Fourteen Gloucester Street",
@@ -2116,7 +2198,8 @@
 1850
 ]
 ],
-"firstAsk": 1850
+"firstAsk": 1850,
+"saved": "2026-12-26"
 },
 {
 "name": "31 Carnby Apartments",
@@ -2145,6 +2228,7 @@
 1850
 ]
 ],
-"firstAsk": 1795
+"firstAsk": 1795,
+"saved": "2026-12-26"
 }
 ]
