@@ -88,6 +88,7 @@ function popup(h) {
   return `<div class="pop"><h3>${esc(h.name)}</h3><div class="r">${money(h.rent)} pcm</div>
   <p>${esc(h.beds)} bed ${esc(String(h.type || "").toLowerCase())} · parking ${esc(h.parking)}</p>
   <p><b>${esc(h.school)}</b> catchment${h.mapped ? "" : " (best guess)"} · ${esc(homeCat(h))}</p>
+  ${h.approx ? "<p><i>Approximate location: the agent gave only a postcode, so the dot is at the middle of the postcode.</i></p>" : ""}
   ${h.note ? `<p>${esc(h.note)}</p>` : ""}
   ${(f => f ? `<p>${esc(h.school)} school: Jersey Premium ${f.jp}% · multilingual ${f.mll5}%${f.ks2 ? " · KS2 " + esc(f.ks2) : ""}${f.secondary ? " · then " + esc(f.secondary) : ""}</p>` : "")(facts[key(h.school)])}
   ${s && s.notes ? `<p><i>School notes:</i> ${esc(String(s.notes).slice(0, 140))}${String(s.notes).length > 140 ? "…" : ""}</p>` : ""}
@@ -111,18 +112,18 @@ function render() {
   for (const h of vis) {
     if (h.lat == null || h.lng == null) continue;
     const st = starred(h.id), fresh = daysAgo(h.listed) <= 7;
-    const m = L.circleMarker([h.lat, h.lng], {renderer: dotR, pane: "homes", radius: st ? 10 : 8, color: st ? "#f2c200" : fresh ? "#e0115f" : "#ffffff", weight: st || fresh ? 3.5 : 2, fillColor: col[homeCat(h)], fillOpacity: gone(h) ? 0.35 : 0.95}).addTo(dots);
+    const m = L.circleMarker([h.lat, h.lng], {renderer: dotR, pane: "homes", radius: st ? 10 : 8, color: st ? "#f2c200" : fresh ? "#e0115f" : "#ffffff", weight: st || fresh ? 3.5 : 2, dashArray: h.approx ? "3 3" : null, fillColor: col[homeCat(h)], fillOpacity: gone(h) ? 0.35 : 0.95}).addTo(dots);
     m.bindPopup(popup(h), {maxWidth: 280});
     marks[h.id] = m;
   }
   const noPin = vis.filter(h => h.lat == null).length;
-  $("stat").innerHTML = `<b>${vis.length}</b> of ${homes.length} homes shown` + (noPin ? ` · ${noPin} without a map pin` : "");
+  $("stat").innerHTML = `<b>${vis.length}</b> of ${homes.length} homes shown` + (noPin ? ` · <a href="#rows" style="color:#fff">${noPin} not on the map (listed below)</a>` : "");
   $("lh").textContent = vis.length ? "Homes, newest listing first" : "No homes match these filters";
   $("rows").innerHTML = vis.map(h => `<div class="row${gone(h) ? " gone" : ""}" data-id="${esc(h.id)}">
     <span class="dot" style="background:${col[homeCat(h)]}"></span>
     <span class="nm" tabindex="0">${esc(h.name)}${daysAgo(h.listed) <= 7 ? '<span class="tag" style="background:#e0115f">New</span>' : ""}${gone(h) ? '<span class="tag" style="background:#53607a">' + esc(h.status) + '</span>' : ""}</span>
     <span class="rent">${money(h.rent)}</span>
-    <span class="meta">${esc(h.beds)} bed · ${esc(h.school)}${h.mapped ? "" : " (guess)"} · listed ${esc(fmtDate(h.listed))}${h.lat == null ? " · no map pin" : ""} · <a href="${advert(h.id)}" target="_blank" rel="noopener">advert ↗</a></span>
+    <span class="meta">${esc(h.beds)} bed · ${esc(h.school)}${h.mapped ? "" : " (guess)"} · listed ${esc(fmtDate(h.listed))}${h.lat == null ? " · not on the map (the agent hid the address)" : h.approx ? " · approx. location" : ""} · <a href="${advert(h.id)}" target="_blank" rel="noopener">advert ↗</a></span>
     <button aria-label="Star" aria-pressed="${starred(h.id)}" data-star="${esc(h.id)}">${starred(h.id) ? "★" : "☆"}</button></div>`).join("");
   renderSchools();
 }
@@ -132,6 +133,7 @@ $("rows").addEventListener("click", e => {
   const n = e.target.closest(".nm"); if (!n) return;
   const m = marks[n.parentElement.dataset.id];
   if (m) { map.flyTo(m.getLatLng(), 15, {duration: .6}); m.openPopup(); $("map").scrollIntoView({behavior: "smooth", block: "center"}); }
+  else { const h = homes.find(x => String(x.id) === n.parentElement.dataset.id); if (h) open(advert(h.id), "_blank", "noopener"); }
 });
 $("rows").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.classList.contains("nm")) e.target.click(); });
 for (const id of ["fRent", "fBeds", "fListed", "gPref", "gChk", "gWeak", "fStar", "fGone", "lShade"]) {

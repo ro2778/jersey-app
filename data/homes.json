@@ -48,7 +48,8 @@
 "lng": null,
 "added": "2026-12-24",
 "status": "available",
-"id": 69120
+"id": 69120,
+"noAddress": true
 },
 {
 "name": "La Rue de Cambrai",
@@ -490,7 +491,8 @@
 "lng": null,
 "added": "2026-12-24",
 "status": "available",
-"id": 67774
+"id": 67774,
+"noAddress": true
 },
 {
 "name": "L'Arc En Ciel",
@@ -575,7 +577,8 @@
 "lng": null,
 "added": "2026-12-24",
 "status": "available",
-"id": 69159
+"id": 69159,
+"noAddress": true
 },
 {
 "name": "Daisy Villas",
@@ -660,7 +663,8 @@
 "lng": null,
 "added": "2026-12-24",
 "status": "available",
-"id": 64606
+"id": 64606,
+"noAddress": true
 },
 {
 "name": "The Bungalow",
@@ -704,14 +708,15 @@
 "rent": 2350,
 "listed": "2026-12-24",
 "note": "2-bed flat; sea",
-"school": "Town",
-"mapped": false,
+"school": "St Luke's",
+"mapped": true,
 "cat": "Weaker (town)",
-"lat": null,
-"lng": null,
+"lat": 49.17683,
+"lng": -2.10277,
 "added": "2026-12-24",
 "status": "available",
-"id": 69160
+"id": 69160,
+"approx": true
 },
 {
 "name": "Hilary Street",
@@ -721,14 +726,15 @@
 "rent": 2400,
 "listed": "2026-12-17",
 "note": "2-bed flat",
-"school": "Town",
-"mapped": false,
+"school": "Springfield",
+"mapped": true,
 "cat": "Weaker (town)",
-"lat": null,
-"lng": null,
+"lat": 49.18485,
+"lng": -2.10179,
 "added": "2026-12-24",
 "status": "available",
-"id": 69111
+"id": 69111,
+"approx": true
 },
 {
 "name": "Flat, St Helier",
@@ -745,7 +751,8 @@
 "lng": null,
 "added": "2026-12-24",
 "status": "available",
-"id": 69102
+"id": 69102,
+"noAddress": true
 },
 {
 "name": "Flat 1",
@@ -796,7 +803,8 @@
 "lng": null,
 "added": "2026-12-24",
 "status": "available",
-"id": 68955
+"id": 68955,
+"noAddress": true
 },
 {
 "name": "Westmount Road",
@@ -830,7 +838,8 @@
 "lng": null,
 "added": "2026-12-24",
 "status": "available",
-"id": 68838
+"id": 68838,
+"noAddress": true
 },
 {
 "name": "14 Harbour Reach",
@@ -1095,14 +1104,15 @@
 "rent": 2000,
 "listed": "2026-11-17",
 "note": "2-bed",
-"school": "St Lawrence (check)",
-"mapped": false,
-"cat": "Check",
-"lat": null,
-"lng": null,
+"school": "St Lawrence",
+"mapped": true,
+"cat": "Preferred",
+"lat": 49.21849,
+"lng": -2.15054,
 "added": "2026-12-26",
 "status": "available",
-"id": 68833
+"id": 68833,
+"approx": true
 },
 {
 "name": "Vue de l'Est",
@@ -1418,13 +1428,14 @@
 "rent": 1850,
 "listed": "2026-09-02",
 "note": "2-bed flat",
-"school": "Town",
-"mapped": false,
+"school": "Springfield",
+"mapped": true,
 "cat": "Weaker (town)",
-"lat": null,
-"lng": null,
+"lat": 49.18194,
+"lng": -2.09962,
 "added": "2026-12-26",
 "status": "available",
-"id": 67716
+"id": 67716,
+"approx": true
 }
 ]
