@@ -44,12 +44,14 @@
 "school": "St John's",
 "mapped": false,
 "cat": "Preferred",
-"lat": null,
-"lng": null,
+"lat": 49.247,
+"lng": -2.1355,
 "added": "2026-12-24",
 "status": "available",
 "id": 69120,
-"noAddress": true
+"approx": true,
+"est": "near",
+"estNote": "Placed from the advert: 'short walk of St John's Village'."
 },
 {
 "name": "La Rue de Cambrai",
@@ -484,15 +486,17 @@
 "rent": 2200,
 "listed": "2026-09-07",
 "note": "2-bed; garden; unfurnished",
-"school": "St Saviour (check)",
+"school": "St Saviour's or Grands Vaux",
 "mapped": false,
 "cat": "Check",
-"lat": null,
-"lng": null,
+"lat": 49.2,
+"lng": -2.085,
 "added": "2026-12-24",
 "status": "available",
 "id": 67774,
-"noAddress": true
+"approx": true,
+"est": "rough",
+"estNote": "Rough guess: the advert only says 'St Saviour'."
 },
 {
 "name": "L'Arc En Ciel",
@@ -570,15 +574,17 @@
 "rent": 2750,
 "listed": "2026-12-23",
 "note": "3 receptions, garden; 1 bathroom",
-"school": "St Luke's (check)",
+"school": "St Luke's",
 "mapped": false,
 "cat": "Weaker (town)",
-"lat": null,
-"lng": null,
+"lat": 49.1778,
+"lng": -2.0985,
 "added": "2026-12-24",
 "status": "available",
 "id": 69159,
-"noAddress": true
+"approx": true,
+"est": "near",
+"estNote": "Placed from the advert: '2-minute walk from Havre des Pas beach', outskirts of St Helier."
 },
 {
 "name": "Daisy Villas",
@@ -656,15 +662,17 @@
 "rent": 4800,
 "listed": "2026-05-05",
 "note": "Garden, close",
-"school": "Town: check",
+"school": "St Saviour's",
 "mapped": false,
-"cat": "Weaker (town)",
-"lat": null,
-"lng": null,
+"cat": "Check",
+"lat": 49.1935,
+"lng": -2.088,
 "added": "2026-12-24",
 "status": "available",
 "id": 64606,
-"noAddress": true
+"approx": true,
+"est": "rough",
+"estNote": "Rough guess from the advert: 'outskirts of town in St Saviour, close to local schools'."
 },
 {
 "name": "The Bungalow",
@@ -744,15 +752,17 @@
 "rent": 1850,
 "listed": "2026-12-16",
 "note": "2-bed flat; quiet",
-"school": "Town",
+"school": "Rouge Bouillon",
 "mapped": false,
 "cat": "Weaker (town)",
-"lat": null,
-"lng": null,
+"lat": 49.1855,
+"lng": -2.1135,
 "added": "2026-12-24",
 "status": "available",
 "id": 69102,
-"noAddress": true
+"approx": true,
+"est": "near",
+"estNote": "Placed from the advert: 'a stone's throw from the General Hospital, La Frégate and the beachfront'."
 },
 {
 "name": "Flat 1",
@@ -799,12 +809,14 @@
 "school": "Town",
 "mapped": false,
 "cat": "Weaker (town)",
-"lat": null,
-"lng": null,
+"lat": 49.188,
+"lng": -2.106,
 "added": "2026-12-24",
 "status": "available",
 "id": 68955,
-"noAddress": true
+"approx": true,
+"est": "rough",
+"estNote": "Rough guess: the advert only says 'in town'."
 },
 {
 "name": "Westmount Road",
@@ -834,12 +846,14 @@
 "school": "Town",
 "mapped": false,
 "cat": "Weaker (town)",
-"lat": null,
-"lng": null,
+"lat": 49.189,
+"lng": -2.1,
 "added": "2026-12-24",
 "status": "available",
 "id": 68838,
-"noAddress": true
+"approx": true,
+"est": "rough",
+"estNote": "Rough guess: in the 'Santa Monica Park' development, St Helier, which I couldn't locate."
 },
 {
 "name": "14 Harbour Reach",

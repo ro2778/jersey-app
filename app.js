@@ -88,7 +88,7 @@ function popup(h) {
   return `<div class="pop"><h3>${esc(h.name)}</h3><div class="r">${money(h.rent)} pcm</div>
   <p>${esc(h.beds)} bed ${esc(String(h.type || "").toLowerCase())} · parking ${esc(h.parking)}</p>
   <p><b>${esc(h.school)}</b> catchment${h.mapped ? "" : " (best guess)"} · ${esc(homeCat(h))}</p>
-  ${h.approx ? "<p><i>Approximate location: the agent gave only a postcode, so the dot is at the middle of the postcode.</i></p>" : ""}
+  ${h.est ? `<p><b style="color:#d39a2c">Check location:</b> <i>the agent hid the address. ${esc(h.estNote || "")}${h.est === "rough" ? " The catchment is a guess too." : " Catchment worked out from this guessed spot, so check it."}</i></p>` : h.approx ? "<p><i>Approximate location: the agent gave only a postcode, so the dot is at the middle of the postcode.</i></p>" : ""}
   ${h.note ? `<p>${esc(h.note)}</p>` : ""}
   ${(f => f ? `<p>${esc(h.school)} school: Jersey Premium ${f.jp}% · multilingual ${f.mll5}%${f.ks2 ? " · KS2 " + esc(f.ks2) : ""}${f.secondary ? " · then " + esc(f.secondary) : ""}</p>` : "")(facts[key(h.school)])}
   ${s && s.notes ? `<p><i>School notes:</i> ${esc(String(s.notes).slice(0, 140))}${String(s.notes).length > 140 ? "…" : ""}</p>` : ""}
@@ -112,7 +112,7 @@ function render() {
   for (const h of vis) {
     if (h.lat == null || h.lng == null) continue;
     const st = starred(h.id), fresh = daysAgo(h.listed) <= 7;
-    const m = L.circleMarker([h.lat, h.lng], {renderer: dotR, pane: "homes", radius: st ? 10 : 8, color: st ? "#f2c200" : fresh ? "#e0115f" : "#ffffff", weight: st || fresh ? 3.5 : 2, dashArray: h.approx ? "3 3" : null, fillColor: col[homeCat(h)], fillOpacity: gone(h) ? 0.35 : 0.95}).addTo(dots);
+    const m = L.circleMarker([h.lat, h.lng], {renderer: dotR, pane: "homes", radius: st ? 10 : 8, color: st ? "#f2c200" : fresh ? "#e0115f" : "#ffffff", weight: st || fresh ? 3.5 : 2, dashArray: h.est === "rough" ? "1 4" : h.approx ? "3 3" : null, fillColor: col[homeCat(h)], fillOpacity: gone(h) ? 0.35 : 0.95}).addTo(dots);
     m.bindPopup(popup(h), {maxWidth: 280});
     marks[h.id] = m;
   }
@@ -123,7 +123,7 @@ function render() {
     <span class="dot" style="background:${col[homeCat(h)]}"></span>
     <span class="nm" tabindex="0">${esc(h.name)}${daysAgo(h.listed) <= 7 ? '<span class="tag" style="background:#e0115f">New</span>' : ""}${gone(h) ? '<span class="tag" style="background:#53607a">' + esc(h.status) + '</span>' : ""}</span>
     <span class="rent">${money(h.rent)}</span>
-    <span class="meta">${esc(h.beds)} bed · ${esc(h.school)}${h.mapped ? "" : " (guess)"} · listed ${esc(fmtDate(h.listed))}${h.lat == null ? " · not on the map (the agent hid the address)" : h.approx ? " · approx. location" : ""} · <a href="${advert(h.id)}" target="_blank" rel="noopener">advert ↗</a></span>
+    <span class="meta">${esc(h.beds)} bed · ${esc(h.school)}${h.mapped ? "" : " (guess)"} · listed ${esc(fmtDate(h.listed))}${h.lat == null ? " · not on the map (the agent hid the address)" : h.est ? " · location guessed from the advert: check" : h.approx ? " · approx. location" : ""} · <a href="${advert(h.id)}" target="_blank" rel="noopener">advert ↗</a></span>
     <button aria-label="Star" aria-pressed="${starred(h.id)}" data-star="${esc(h.id)}">${starred(h.id) ? "★" : "☆"}</button></div>`).join("");
   renderSchools();
 }
