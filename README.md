@@ -11,3 +11,4 @@ Rents, catchments and availability change: always check the advert and the offic
 
 ## Updating the app
 After changing the code, bump `v` in `version.json`. Open copies of the app then show a "new version, tap to refresh" banner. New homes and notes load on their own when the app comes back to the screen.
+When bumping the version, also update the `?v=` on `app.js` in `index.html` so phones fetch the new script straight away.
