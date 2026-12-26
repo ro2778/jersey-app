@@ -38,6 +38,7 @@ const map = L.map("map", {zoomSnap: 0.25}).setView([49.213, -2.13], 11.5);
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 19, attribution: "© OpenStreetMap contributors"}).addTo(map);
 map.createPane("homes"); map.getPane("homes").style.zIndex = 650;
 const dotR = L.canvas({pane: "homes", tolerance: 14});
+map.createPane("schools"); map.getPane("schools").style.zIndex = 660; // above the homes canvas so school icons get their taps
 const shade = L.layerGroup().addTo(map), schoolsL = L.layerGroup().addTo(map), dots = L.layerGroup().addTo(map);
 L.marker([49.1858, -2.1092], {icon: L.divIcon({className: "hosp", html: "H", iconSize: [22, 22]}), keyboard: false}).addTo(map).bindTooltip("General Hospital (approx.)");
 
@@ -76,7 +77,7 @@ function drawSchools() {
   for (const {name} of Object.values(polys)) {
     const f = facts[key(name)]; if (!f || f.lat == null) continue;
     const icon = L.divIcon({className: "sch" + (grp(name) === "Weaker (town)" ? " town" : ""), html: `<span class="ic">${schoolSvg(col[grp(name)])}</span><span class="sn">${esc(name)}</span>`, iconSize: [28, 28], iconAnchor: [14, 14]});
-    L.marker([f.lat, f.lng], {icon, title: name + " School", riseOnHover: true}).addTo(schoolsL).bindPopup(() => schoolPopup(name), {maxWidth: 270});
+    L.marker([f.lat, f.lng], {icon, pane: "schools", title: name + " School", riseOnHover: true}).addTo(schoolsL).bindPopup(() => schoolPopup(name), {maxWidth: 270});
   }
 }
 function restyle() {
