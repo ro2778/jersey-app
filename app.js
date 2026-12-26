@@ -83,12 +83,19 @@ function drawSchools() {
 function restyle() {
   drawSchools(); for (const {poly, name} of Object.values(polys)) { const g = grp(name); poly.setStyle({fillColor: col[g], fillOpacity: $("lShade").checked ? (g === "Weaker (town)" ? 0.22 : 0.32) : 0, opacity: $("lShade").checked ? 1 : 0.5}); } }
 
+function priceLine(h) {
+  const ph = Array.isArray(h.priceHistory) ? h.priceHistory : [];
+  if (ph.length < 2) return "";
+  const first = ph[0][1], drops = ph.length - 1;
+  return `<p>Asking ${money(h.rent)}, first listed at ${money(first)} (${drops} change${drops > 1 ? "s" : ""}: ${ph.map(x => money(x[1])).join(" → ")})</p>`;
+}
 function popup(h) {
   const s = schoolDoc(key(h.school));
   return `<div class="pop"><h3>${esc(h.name)}</h3><div class="r">${money(h.rent)} pcm</div>
   <p>${esc(h.beds)} bed ${esc(String(h.type || "").toLowerCase())} · parking ${esc(h.parking)}</p>
   <p><b>${esc(h.school)}</b> catchment${h.mapped ? "" : " (best guess)"} · ${esc(homeCat(h))}</p>
   ${h.est ? `<p><b style="color:#d39a2c">Check location:</b> <i>the agent hid the address. ${esc(h.estNote || "")}${h.est === "rough" ? " The catchment is a guess too." : " Catchment worked out from this guessed spot, so check it."}</i></p>` : h.approx ? "<p><i>Approximate location: the agent gave only a postcode, so the dot is at the middle of the postcode.</i></p>" : ""}
+  ${priceLine(h)}
   ${h.note ? `<p>${esc(h.note)}</p>` : ""}
   ${(f => f ? `<p>${esc(h.school)} school: Jersey Premium ${f.jp}% · multilingual ${f.mll5}%${f.ks2 ? " · KS2 " + esc(f.ks2) : ""}${f.secondary ? " · then " + esc(f.secondary) : ""}</p>` : "")(facts[key(h.school)])}
   ${s && s.notes ? `<p><i>School notes:</i> ${esc(String(s.notes).slice(0, 140))}${String(s.notes).length > 140 ? "…" : ""}</p>` : ""}
@@ -127,6 +134,11 @@ function render() {
     <span class="meta">${esc(h.beds)} bed · ${esc(h.school)}${h.mapped ? "" : " (guess)"} · listed ${esc(fmtDate(h.listed))}${h.lat == null ? " · not on the map (the agent hid the address)" : h.est ? " · location guessed from the advert: check" : h.approx ? " · approx. location" : ""} · <a href="${advert(h.id)}" target="_blank" rel="noopener">advert ↗</a></span>
     <button aria-label="Star" aria-pressed="${starred(h.id)}" data-star="${esc(h.id)}">${starred(h.id) ? "★" : "☆"}</button></div>`).join("");
   renderSchools();
+  renderLets();
+}
+function renderLets() {
+  const gone2 = homes.filter(gone).sort((a, b) => String(b.statusDate || b.statusNote || "").localeCompare(String(a.statusDate || a.statusNote || "")));
+  $("lets").innerHTML = gone2.length ? `<thead><tr><th class="name">Home</th><th>Beds</th><th>Catchment</th><th>First asked</th><th>Last asked</th><th>Status</th></tr></thead><tbody>` + gone2.map(h => `<tr data-id="${esc(h.id)}"><td class="name"><span class="dot" style="background:${col[homeCat(h)]}"></span> ${esc(h.name)}</td><td>${esc(h.beds)}</td><td>${esc(h.school)}</td><td>${money(h.firstAsk || h.rent)}</td><td>${money(h.rent)}</td><td>${esc(h.statusNote || h.status)}</td></tr>`).join("") + "</tbody>" : "<tbody><tr><td>None yet. Homes appear here when they go under offer or are let.</td></tr></tbody>";
 }
 $("rows").addEventListener("click", e => {
   const s = e.target.closest("[data-star]");
@@ -136,6 +148,7 @@ $("rows").addEventListener("click", e => {
   if (m) { map.flyTo(m.getLatLng(), 15, {duration: .6}); m.openPopup(); $("map").scrollIntoView({behavior: "smooth", block: "center"}); }
   else { const h = homes.find(x => String(x.id) === n.parentElement.dataset.id); if (h) open(advert(h.id), "_blank", "noopener"); }
 });
+$("lets").addEventListener("click", e => { const r = e.target.closest("[data-id]"); if (!r) return; window.open(advert(r.dataset.id), "_blank", "noopener"); });
 $("rows").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.classList.contains("nm")) e.target.click(); });
 for (const id of ["fRent", "fBeds", "fListed", "gPref", "gChk", "gWeak", "fStar", "fGone", "lShade"]) {
   const el = $(id), v = store.get("f-" + id, null);
