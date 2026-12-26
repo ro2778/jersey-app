@@ -243,7 +243,7 @@ let ver = null, lastCheck = Date.now();
 async function checkVersion() {
   const v = await fetch("version.json?t=" + Date.now(), {cache: "no-store"}).then(r => r.json()).catch(() => null);
   if (!v) return;
-  if (APP_V ? v.v > APP_V : (ver != null && v.v !== ver)) $("upd-bar").hidden = false;
+  if (APP_V ? String(v.v).localeCompare(APP_V, undefined, {numeric: true}) > 0 : (ver != null && v.v !== ver)) $("upd-bar").hidden = false;
   if (ver == null) ver = v.v;
 }
 async function refreshData() {
