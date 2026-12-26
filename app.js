@@ -1,0 +1,204 @@
+// Jersey homes: map of rental homes on the primary school catchment map.
+// Data: data/homes.json (updated by the weekly search), data/user.json (shared notes and stars),
+// data/catchments.txt (catchment outlines, delta-encoded lng/lat x 1e4).
+{
+const REPO = "ro2778/jersey-app";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const col = {"Preferred":"#2f8f5b","Check":"#d39a2c","Weaker (town)":"#8b93a3"};
+const PREF = new Set(["La Moye","St Lawrence","St Peter","St Mary","Trinity","St Martin","St John","Grouville","Les Landes","Mont Nicolle","d'Auvergne"]);
+const CHECK = new Set(["St Clement","St Saviour","Grands Vaux","Bel Royal"]);
+const defGrp = s => PREF.has(s) ? "Preferred" : CHECK.has(s) ? "Check" : "Weaker (town)";
+const key = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\(.*?\)/g, "").replace(/'s\b/g, "").toLowerCase().replace(/[^a-z]/g, "");
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("jh-" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem("jh-" + k, JSON.stringify(v)); } catch (e) {} }
+};
+
+let homes = [], shared = {stars:{}, schools:{}}, local = store.get("local", {stars:{}, schools:{}});
+const polys = {}, marks = {};
+// merged view: local edits win when newer
+const schoolDoc = k => { const a = shared.schools[k], b = local.schools[k]; if (!a) return b; if (!b) return a; return String(b.updated || "") >= String(a.updated || "") ? b : a; };
+const starred = id => { const l = local.stars[id]; return l !== undefined ? !!l : !!shared.stars[id]; };
+const grp = name => { const d = schoolDoc(key(name)); return d && col[d.group] ? d.group : defGrp(name); };
+const homeCat = h => polys[key(h.school)] ? grp(polys[key(h.school)].name) : (h.cat || "Weaker (town)");
+
+const today = new Date(); today.setHours(0, 0, 0, 0);
+const parseD = d => { const [y, m, dd] = String(d).split("-").map(Number); return new Date(y, m - 1, dd); };
+const daysAgo = d => d ? Math.round((today - parseD(d)) / 864e5) : 1e9;
+const fmtDate = d => { if (!d) return ""; const x = parseD(d); return x.toLocaleDateString("en-GB", {day:"numeric", month:"short", year: x.getFullYear() !== today.getFullYear() ? "numeric" : undefined}); };
+const localDate = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const money = n => "£" + Number(n || 0).toLocaleString("en-GB");
+const advert = id => "https://places.je/properties/" + encodeURIComponent(String(id).replace(/\D/g, ""));
+
+// ---- map
+const map = L.map("map", {zoomSnap: 0.25}).setView([49.213, -2.13], 11.5);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 19, attribution: "© OpenStreetMap contributors"}).addTo(map);
+const shade = L.layerGroup().addTo(map), labels = L.layerGroup().addTo(map), dots = L.layerGroup().addTo(map);
+L.marker([49.1858, -2.1092], {icon: L.divIcon({className: "hosp", html: "H", iconSize: [22, 22]}), keyboard: false}).addTo(map).bindTooltip("General Hospital (approx.)");
+
+function drawCatchments(enc) {
+  const all = L.latLngBounds([]);
+  for (const line of enc.trim().split("\n")) {
+    const [name, , rest] = line.split("|");
+    const rings = rest.split(";").map(r => { const v = r.split(",").map(Number); let x = 0, y = 0; const pts = []; for (let i = 0; i < v.length; i += 2) { x += v[i]; y += v[i + 1]; pts.push([y / 1e4, x / 1e4]); } return pts; }).filter(p => p.length > 3);
+    const poly = L.polygon(rings, {color: "#ffffff", weight: 1.5, fillOpacity: 0.3}).addTo(shade);
+    poly.on("click", () => pickSchool(name, true));
+    poly.bindTooltip(esc(name) + " catchment · tap for school notes", {sticky: true});
+    const big = rings.reduce((a, b) => b.length > a.length ? b : a);
+    L.tooltip({permanent: true, direction: "center", className: "lbl"}).setLatLng(L.polygon(big).getBounds().getCenter()).setContent(esc(name)).addTo(labels);
+    polys[key(name)] = {poly, name};
+    all.extend(poly.getBounds());
+  }
+  map.fitBounds(all, {padding: [10, 10]});
+}
+function restyle() { for (const {poly, name} of Object.values(polys)) { const g = grp(name); poly.setStyle({fillColor: col[g], fillOpacity: $("lShade").checked ? (g === "Weaker (town)" ? 0.22 : 0.32) : 0, opacity: $("lShade").checked ? 1 : 0.5}); } }
+
+function popup(h) {
+  const s = schoolDoc(key(h.school));
+  return `<div class="pop"><h3>${esc(h.name)}</h3><div class="r">${money(h.rent)} pcm</div>
+  <p>${esc(h.beds)} bed ${esc(String(h.type || "").toLowerCase())} · parking ${esc(h.parking)}</p>
+  <p><b>${esc(h.school)}</b> catchment${h.mapped ? "" : " (best guess)"} · ${esc(homeCat(h))}</p>
+  ${h.note ? `<p>${esc(h.note)}</p>` : ""}
+  ${s && s.notes ? `<p><i>School notes:</i> ${esc(String(s.notes).slice(0, 140))}${String(s.notes).length > 140 ? "…" : ""}</p>` : ""}
+  <p style="opacity:.75">Listed ${esc(fmtDate(h.listed))}${h.status && h.status !== "available" ? " · <b>" + esc(h.status) + "</b>" : ""}</p>
+  <a class="go" href="${advert(h.id)}" target="_blank" rel="noopener">Open advert on Places ↗</a></div>`;
+}
+const gone = h => h.status && h.status !== "available";
+function visible(h) {
+  if (!$("fGone").checked && gone(h)) return false;
+  if (Number(h.rent) > Number($("fRent").value)) return false;
+  if (Number(h.beds) < Number($("fBeds").value)) return false;
+  const g = homeCat(h);
+  if (g === "Preferred" && !$("gPref").checked || g === "Check" && !$("gChk").checked || g === "Weaker (town)" && !$("gWeak").checked) return false;
+  const w = Number($("fListed").value); if (w && daysAgo(h.listed) > w) return false;
+  if ($("fStar").checked && !starred(h.id)) return false;
+  return true;
+}
+function render() {
+  restyle(); dots.clearLayers(); for (const k in marks) delete marks[k];
+  const vis = homes.filter(visible).sort((a, b) => String(b.listed).localeCompare(String(a.listed)));
+  for (const h of vis) {
+    if (h.lat == null || h.lng == null) continue;
+    const st = starred(h.id), fresh = daysAgo(h.listed) <= 7;
+    const m = L.circleMarker([h.lat, h.lng], {radius: st ? 10 : 8, color: st ? "#f2c200" : fresh ? "#e0115f" : "#ffffff", weight: st || fresh ? 3.5 : 2, fillColor: col[homeCat(h)], fillOpacity: gone(h) ? 0.35 : 0.95}).addTo(dots);
+    m.bindPopup(popup(h), {maxWidth: 280}); m.bindTooltip(esc(h.name) + " · " + money(h.rent));
+    marks[h.id] = m;
+  }
+  const noPin = vis.filter(h => h.lat == null).length;
+  $("stat").innerHTML = `<b>${vis.length}</b> of ${homes.length} homes shown` + (noPin ? ` · ${noPin} without a map pin` : "");
+  $("lh").textContent = vis.length ? "Homes, newest listing first" : "No homes match these filters";
+  $("rows").innerHTML = vis.map(h => `<div class="row${gone(h) ? " gone" : ""}" data-id="${esc(h.id)}">
+    <span class="dot" style="background:${col[homeCat(h)]}"></span>
+    <span class="nm" tabindex="0">${esc(h.name)}${daysAgo(h.listed) <= 7 ? '<span class="tag" style="background:#e0115f">New</span>' : ""}${gone(h) ? '<span class="tag" style="background:#53607a">' + esc(h.status) + '</span>' : ""}</span>
+    <span class="rent">${money(h.rent)}</span>
+    <span class="meta">${esc(h.beds)} bed · ${esc(h.school)}${h.mapped ? "" : " (guess)"} · listed ${esc(fmtDate(h.listed))}${h.lat == null ? " · no map pin" : ""} · <a href="${advert(h.id)}" target="_blank" rel="noopener">advert ↗</a></span>
+    <button aria-label="Star" aria-pressed="${starred(h.id)}" data-star="${esc(h.id)}">${starred(h.id) ? "★" : "☆"}</button></div>`).join("");
+  renderSchools();
+}
+$("rows").addEventListener("click", e => {
+  const s = e.target.closest("[data-star]");
+  if (s) { const id = s.dataset.star; local.stars[id] = !starred(id); store.set("local", local); render(); sync(); return; }
+  const n = e.target.closest(".nm"); if (!n) return;
+  const m = marks[n.parentElement.dataset.id];
+  if (m) { map.flyTo(m.getLatLng(), 15, {duration: .6}); m.openPopup(); $("map").scrollIntoView({behavior: "smooth", block: "center"}); }
+});
+$("rows").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.classList.contains("nm")) e.target.click(); });
+for (const id of ["fRent", "fBeds", "fListed", "gPref", "gChk", "gWeak", "fStar", "fGone", "lShade"]) {
+  const el = $(id), v = store.get("f-" + id, null);
+  if (v != null) { if (el.type === "checkbox") el.checked = v; else el.value = v; }
+  el.addEventListener("change", () => { store.set("f-" + id, el.type === "checkbox" ? el.checked : el.value); render(); });
+}
+let me = null;
+$("locate").addEventListener("click", () => {
+  if (!navigator.geolocation) { $("msg").textContent = "Location isn't available on this device."; return; }
+  navigator.geolocation.getCurrentPosition(p => {
+    const ll = [p.coords.latitude, p.coords.longitude];
+    if (me) me.setLatLng(ll); else me = L.circleMarker(ll, {radius: 8, color: "#fff", weight: 3, fillColor: "#1a73e8", fillOpacity: 1}).addTo(map).bindTooltip("You are here");
+    map.flyTo(ll, 15);
+  }, () => { $("msg").textContent = "Couldn't get your location."; }, {enableHighAccuracy: true, timeout: 10000});
+});
+
+// ---- school notes
+let dirty = false;
+function fillSchool() {
+  const n = $("sSchool").value, s = schoolDoc(key(n)) || {};
+  $("sGroup").value = s.group && col[s.group] ? s.group : defGrp(n);
+  $("sDate").value = s.visited || ""; $("sNotes").value = s.notes || ""; dirty = false;
+  $("sMsg").textContent = s.updated ? "Last saved " + fmtDate(s.updated) : "";
+}
+function pickSchool(n, scroll) { $("sSchool").value = n; fillSchool(); if (scroll) $("notes").scrollIntoView({behavior: "smooth", block: "start"}); }
+$("sSchool").addEventListener("change", fillSchool);
+for (const id of ["sGroup", "sDate", "sNotes"]) $(id).addEventListener("input", () => { dirty = true; $("sMsg").textContent = "Not saved yet"; });
+$("sSave").addEventListener("click", () => {
+  const n = $("sSchool").value;
+  local.schools[key(n)] = {name: n, group: $("sGroup").value, visited: $("sDate").value, notes: $("sNotes").value.slice(0, 5000), updated: new Date().toISOString()};
+  store.set("local", local); dirty = false;
+  $("sMsg").textContent = "Saved on this phone"; render(); sync();
+});
+function renderSchools() {
+  const ks = Object.keys(polys).filter(k => { const s = schoolDoc(k); return s && (s.notes || s.visited); });
+  $("sList").innerHTML = ks.length ? ks.sort((a, b) => String(schoolDoc(b).visited || "").localeCompare(String(schoolDoc(a).visited || ""))).map(k => {
+    const s = schoolDoc(k), n = polys[k].name, cnt = homes.filter(h => key(h.school) === k && !gone(h)).length;
+    return `<div class="sitem" data-school="${esc(n)}"><span class="dot" style="background:${col[grp(n)]};margin-top:6px"></span><b>${esc(n)}</b><span class="meta">${s.visited ? "Visited " + esc(fmtDate(s.visited)) + " · " : ""}${cnt} home${cnt === 1 ? "" : "s"} on the map${s.notes ? "\n" + esc(String(s.notes).slice(0, 200)) + (String(s.notes).length > 200 ? "…" : "") : ""}</span></div>`;
+  }).join("") : '<p class="hint">No school notes yet.</p>';
+}
+$("sList").addEventListener("click", e => { const it = e.target.closest("[data-school]"); if (it) pickSchool(it.dataset.school, false); });
+
+// ---- GitHub sync (optional key on this device)
+const tok = () => store.get("token", "");
+$("tokSave").addEventListener("click", () => { const v = $("tok").value.trim(); if (!v) return; store.set("token", v); $("tok").value = ""; $("syncMsg").textContent = "Key saved on this device. Syncing…"; sync(true); });
+$("tokClear").addEventListener("click", () => { store.set("token", ""); $("syncMsg").textContent = "Key removed. Notes and stars now save on this phone only."; });
+let syncing = false;
+async function sync(force) {
+  const t = tok();
+  if (!t) { if (force !== false) $("syncMsg").textContent = "No key on this device: notes and stars are saved on this phone only."; return; }
+  if (syncing) return; syncing = true;
+  const api = `https://api.github.com/repos/${REPO}/contents/data/user.json`;
+  const hdr = {Authorization: "Bearer " + t, Accept: "application/vnd.github+json"};
+  try {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const r = await fetch(api + "?ref=main&t=" + Date.now(), {headers: hdr, cache: "no-store"});
+      if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? "the key was refused" : "GitHub answered " + r.status);
+      const f = await r.json();
+      const remote = JSON.parse(decodeURIComponent(escape(atob(f.content.replace(/\n/g, "")))));
+      remote.stars = remote.stars || {}; remote.schools = remote.schools || {};
+      for (const [id, v] of Object.entries(local.stars)) { if (v) remote.stars[id] = true; else delete remote.stars[id]; }
+      for (const [k, d] of Object.entries(local.schools)) { const o = remote.schools[k]; if (!o || String(d.updated || "") >= String(o.updated || "")) remote.schools[k] = d; }
+      const body = JSON.stringify(remote, null, 1) + "\n";
+      const put = await fetch(api, {method: "PUT", headers: hdr, body: JSON.stringify({message: "Update notes and stars", content: btoa(unescape(encodeURIComponent(body))), sha: f.sha, branch: "main"})});
+      if (put.status === 409) continue;
+      if (!put.ok) throw new Error("GitHub answered " + put.status);
+      shared = remote; local = {stars: {}, schools: {}}; store.set("local", local);
+      $("syncMsg").textContent = "Synced to GitHub " + new Date().toLocaleTimeString("en-GB", {hour: "2-digit", minute: "2-digit"}) + ".";
+      if ($("sMsg").textContent === "Saved on this phone") $("sMsg").textContent = "Saved and synced";
+      render(); break;
+    }
+  } catch (e) { $("syncMsg").textContent = "Couldn't sync (" + e.message + "). Your changes are kept on this phone and will sync next time."; }
+  syncing = false;
+}
+
+// ---- load
+(async () => {
+  try {
+    const bust = "?t=" + Math.floor(Date.now() / 60000);
+    const [enc, hs, us] = await Promise.all([
+      fetch("data/catchments.txt").then(r => r.text()),
+      fetch("data/homes.json" + bust, {cache: "no-store"}).then(r => r.json()),
+      fetch("data/user.json" + bust, {cache: "no-store"}).then(r => r.json()).catch(() => ({}))
+    ]);
+    drawCatchments(enc);
+    homes = hs; shared = {stars: us.stars || {}, schools: us.schools || {}};
+    const names = Object.values(polys).map(p => p.name).sort((a, b) => a.localeCompare(b));
+    $("sSchool").innerHTML = names.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("");
+    pickSchool("La Moye", false);
+    const last = homes.reduce((m, h) => String(h.added || "") > m ? String(h.added) : m, "");
+    $("upd").textContent = last ? fmtDate(last) : "–";
+    render();
+    if (tok() && (Object.keys(local.stars).length || Object.keys(local.schools).length)) sync(false);
+  } catch (e) {
+    $("stat").textContent = "Couldn't load the data."; $("msg").textContent = "Check your connection and reload.";
+  }
+})();
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}

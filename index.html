@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jersey homes</title>
+<meta name="description" content="Family map of Jersey rental homes on the primary school catchment map, with school visit notes.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b1f4b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Jersey homes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0b1f4b,#e8ecf6);--mute:light-dark(#53607a,#9aa6c2);--band:#0b1f4b;--line:light-dark(#dde2ec,#1d2a4d);--acc:#e0115f;--card:light-dark(#f4f6fa,#0e1a3a)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--band);color:#fff;padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:12px}
+header .wrap{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;justify-content:space-between}
+header h1{font-size:clamp(26px,5vw,40px)}
+header p{margin:0;color:#c9d3ea;font-size:15px}
+#stat b{color:#fff}
+</style>
+<header><div class="wrap"><h1>Jersey homes</h1><p id="stat">Loading…</p></div></header>
+<style>
+.bar{position:sticky;top:0;z-index:1000;background:var(--bg);border-bottom:1px solid var(--line);padding-block:8px}
+.bar .wrap{display:flex;gap:8px 12px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.bar label{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mute);flex:none}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:0 12px;min-height:40px;cursor:pointer;color:var(--ink);font-size:14px;flex:none}
+.chip input{width:18px;height:18px;margin:0;min-height:0}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+</style>
+<section class="bar" aria-label="Filters"><div class="wrap">
+<label>Rent <select id="fRent"><option value="2500">≤ £2,500</option><option value="3000">≤ £3,000</option><option value="3500">≤ £3,500</option><option value="4000">≤ £4,000</option><option value="4500">≤ £4,500</option><option value="5000" selected>≤ £5,000</option></select></label>
+<label>Beds <select id="fBeds"><option value="2">2+</option><option value="3" selected>3+</option><option value="4">4+</option></select></label>
+<label>Listed <select id="fListed"><option value="0">Any time</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select></label>
+<label class="chip"><input type="checkbox" id="gPref" checked><span class="dot" style="background:#2f8f5b"></span>Preferred</label>
+<label class="chip"><input type="checkbox" id="gChk" checked><span class="dot" style="background:#d39a2c"></span>Check</label>
+<label class="chip"><input type="checkbox" id="gWeak"><span class="dot" style="background:#8b93a3"></span>Town</label>
+<label class="chip"><input type="checkbox" id="fStar">★ Starred</label>
+<label class="chip"><input type="checkbox" id="fGone">Let / gone</label>
+</div></section>
+<style>
+#map{height:min(66vh,640px);min-height:360px}
+.leaflet-container{font:14px/1.4 "Red Hat Text",system-ui,sans-serif}
+.lbl{background:none;border:0;box-shadow:none;color:#0b1f4b;font-weight:700;font-size:11px;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+.lbl::before{display:none}
+.pop h3{font:700 17px/1.2 "Red Hat Display",sans-serif;margin:0 0 4px}
+.pop .r{font-size:20px;font-weight:700;color:#e0115f}
+.pop p{margin:4px 0}
+.pop .go{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;margin-top:6px;border-radius:8px;background:#0b1f4b;color:#fff!important;text-decoration:none;font-weight:700}
+.hosp{background:#e0115f;color:#fff;font:800 13px/22px sans-serif;text-align:center;border-radius:6px;border:2px solid #fff}
+.legend{margin-top:8px;font-size:13px;color:var(--mute)}
+.layers{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+</style>
+<div id="map" role="region" aria-label="Map of school catchments and homes"></div>
+<div class="wrap"><div class="layers"><label class="chip"><input type="checkbox" id="lShade" checked>Catchment shading</label><button id="locate" type="button">Where am I?</button></div>
+<p class="legend">Shading: green = Preferred catchment, amber = Check, grey = Town. Dots are homes in the same colours; pink ring = listed in the last 7 days; gold = starred. H = General Hospital (approx.). Tap a dot to open its advert, or a catchment to add school visit notes. Catchments from the gov.je catchment map (simplified).</p></div>
+<style>
+.notes{margin-top:22px}
+.notes h2,.list h2,.sync h2{font-size:24px;margin-bottom:6px}
+.hint{margin:0 0 10px;color:var(--mute);font-size:14px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px 14px;background:var(--card);border-radius:12px;padding:14px}
+.form label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.form .wide{grid-column:1/-1}
+.form textarea{resize:vertical;min-height:120px;padding:8px 10px}
+.form .act{grid-column:1/-1;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.primary{background:#0b1f4b;color:#fff;border:0;font-weight:700;padding:0 18px}
+.msg{font-size:14px;color:var(--mute)}
+.slist{display:grid;gap:8px;margin-top:12px}
+.sitem{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.sitem .meta{grid-column:2;color:var(--mute);font-size:14px;white-space:pre-line}
+</style>
+<section class="notes wrap" id="notes"><h2>School visits</h2>
+<p class="hint">Tap a catchment on the map or pick a school. Changing a school's group recolours its catchment and its homes.</p>
+<div class="form">
+<label>School <select id="sSchool"></select></label>
+<label>Group <select id="sGroup"><option value="Preferred">Preferred</option><option value="Check">Check</option><option value="Weaker (town)">Town</option></select></label>
+<label>Visited <input type="date" id="sDate"></label>
+<label class="wide">Notes <textarea id="sNotes" placeholder="Head teacher, tour, site, class sizes, clubs (e.g. badminton), how the children got on…"></textarea></label>
+<div class="act"><button id="sSave" class="primary" type="button">Save school notes</button><span id="sMsg" class="msg"></span></div>
+</div>
+<div class="slist" id="sList"></div>
+</section>
+<style>
+.list{margin:24px auto 0}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--card);border-radius:10px;padding:10px 12px}
+.row .nm{font-weight:700;cursor:pointer}
+.row .meta{grid-column:2;color:var(--mute);font-size:14px}
+.row .rent{font-weight:700;text-align:right}
+.row button{min-height:40px;padding:0 10px;font-size:18px;line-height:1}
+.row.gone{opacity:.55}
+.tag{font-size:12px;font-weight:700;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px;color:#fff}
+</style>
+<section class="list wrap"><h2 id="lh">Homes</h2><p id="msg" class="hint"></p><div class="rows" id="rows"></div></section>
+<style>
+.sync{margin:28px auto 40px}
+.sync details{background:var(--card);border-radius:12px;padding:12px 14px}
+.sync summary{cursor:pointer;font-weight:700;min-height:28px}
+.sync .f{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sync input{flex:1 1 240px}
+</style>
+<section class="sync wrap"><details id="syncBox"><summary>Sync notes and stars to GitHub</summary>
+<p class="hint">Without this, your notes and stars are saved on this phone only. With a GitHub key (fine-grained, this repo only, Contents: read and write), saving also updates the shared file everyone sees. The key stays on this device.</p>
+<div class="f"><input id="tok" type="password" autocomplete="off" placeholder="Paste GitHub key" aria-label="GitHub key"><button id="tokSave" type="button" class="primary">Save key</button><button id="tokClear" type="button">Remove key</button></div>
+<p id="syncMsg" class="msg"></p>
+<p class="hint">Data updated <span id="upd">–</span>.</p>
+</details></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app.js"></script>
+</body></html>
