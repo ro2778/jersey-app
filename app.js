@@ -3,6 +3,7 @@
 // data/catchments.txt (catchment outlines, delta-encoded lng/lat x 1e4).
 {
 const REPO = "ro2778/jersey-app";
+const APP_V = (() => { try { return new URL(document.currentScript.src).searchParams.get("v"); } catch (e) { return null; } })();
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const col = {"Preferred":"#2f8f5b","Check":"#d39a2c","Weaker (town)":"#8b93a3"};
@@ -67,11 +68,14 @@ function schoolPopup(name) {
   div.querySelector("button").addEventListener("click", () => { map.closePopup(); pickSchool(name, true); });
   return div;
 }
+const zoomClass = () => map.getContainer().classList.toggle("far", map.getZoom() < 13);
+map.on("zoomend", zoomClass);
 function drawSchools() {
+  zoomClass();
   schoolsL.clearLayers();
   for (const {name} of Object.values(polys)) {
     const f = facts[key(name)]; if (!f || f.lat == null) continue;
-    const icon = L.divIcon({className: "sch", html: `<span class="ic">${schoolSvg(col[grp(name)])}</span><span class="sn">${esc(name)}</span>`, iconSize: [28, 28], iconAnchor: [14, 14]});
+    const icon = L.divIcon({className: "sch" + (grp(name) === "Weaker (town)" ? " town" : ""), html: `<span class="ic">${schoolSvg(col[grp(name)])}</span><span class="sn">${esc(name)}</span>`, iconSize: [28, 28], iconAnchor: [14, 14]});
     L.marker([f.lat, f.lng], {icon, title: name + " School", riseOnHover: true}).addTo(schoolsL).bindPopup(() => schoolPopup(name), {maxWidth: 270});
   }
 }
@@ -239,7 +243,8 @@ let ver = null, lastCheck = Date.now();
 async function checkVersion() {
   const v = await fetch("version.json?t=" + Date.now(), {cache: "no-store"}).then(r => r.json()).catch(() => null);
   if (!v) return;
-  if (ver == null) ver = v.v; else if (v.v !== ver) $("upd-bar").hidden = false;
+  if (APP_V ? v.v > APP_V : (ver != null && v.v !== ver)) $("upd-bar").hidden = false;
+  if (ver == null) ver = v.v;
 }
 async function refreshData() {
   try {
