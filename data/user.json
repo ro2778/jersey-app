@@ -11,6 +11,55 @@
    "visited": "",
    "notes": "Home of Jersey badminton; good-looking site (from memory).",
    "updated": "2026-12-26"
+  },
+  "lamoye": {
+   "name": "La Moye",
+   "group": "Preferred",
+   "visited": "",
+   "notes": "Favourite catchment. KS2 79% (2023/24), 88% (2022/23). Several girls went on to JCG (2015–16 entry figures). Southdale and Baytree are in this catchment.\n\nKS2 = Year 6 reaching expected level in reading, writing and maths combined (teacher assessment, gov.je FOI 8061). Small year groups, so results swing year to year.",
+   "updated": "2026-12-26T12:45:00.000Z"
+  },
+  "stmary": {
+   "name": "St Mary",
+   "group": "Preferred",
+   "visited": "",
+   "notes": "KS2 100% (2022/23), the top result in the data. Rural north; very small year groups.\n\nKS2 = Year 6 reaching expected level in reading, writing and maths combined (teacher assessment, gov.je FOI 8061). Small year groups, so results swing year to year.",
+   "updated": "2026-12-26T12:45:00.000Z"
+  },
+  "grouville": {
+   "name": "Grouville",
+   "group": "Preferred",
+   "visited": "",
+   "notes": "KS2 82% (2023/24), 87% (2022/23). Several girls went on to JCG (2015–16). Two Reception classes (2016 figures), so a bigger school. Well placed for JCG/Victoria College later. La Rue D'Aval is in this catchment.\n\nKS2 = Year 6 reaching expected level in reading, writing and maths combined (teacher assessment, gov.je FOI 8061). Small year groups, so results swing year to year.",
+   "updated": "2026-12-26T12:45:00.000Z"
+  },
+  "stmartin": {
+   "name": "St Martin",
+   "group": "Preferred",
+   "visited": "",
+   "notes": "KS2 swung from 100% to 68% in a single year, a sign of very small year groups rather than a real drop. One Reception class (2016 figures). Poplar Avenue is in this catchment.\n\nKS2 = Year 6 reaching expected level in reading, writing and maths combined (teacher assessment, gov.je FOI 8061). Small year groups, so results swing year to year.",
+   "updated": "2026-12-26T12:45:00.000Z"
+  },
+  "janvrin": {
+   "name": "Janvrin",
+   "group": "Weaker (town)",
+   "visited": "",
+   "notes": "Town school but strong results: KS2 89% (2023/24). Several girls went on to JCG (2015–16). Worth a look despite being in town.\n\nKS2 = Year 6 reaching expected level in reading, writing and maths combined (teacher assessment, gov.je FOI 8061). Small year groups, so results swing year to year.",
+   "updated": "2026-12-26T12:45:00.000Z"
+  },
+  "springfield": {
+   "name": "Springfield",
+   "group": "Weaker (town)",
+   "visited": "",
+   "notes": "Town school, KS2 82% (latest).\n\nKS2 = Year 6 reaching expected level in reading, writing and maths combined (teacher assessment, gov.je FOI 8061). Small year groups, so results swing year to year.",
+   "updated": "2026-12-26T12:45:00.000Z"
+  },
+  "samares": {
+   "name": "Samares",
+   "group": "Weaker (town)",
+   "visited": "",
+   "notes": "KS2 81% (latest). Well placed for JCG/Victoria College later.\n\nKS2 = Year 6 reaching expected level in reading, writing and maths combined (teacher assessment, gov.je FOI 8061). Small year groups, so results swing year to year.",
+   "updated": "2026-12-26T12:45:00.000Z"
   }
  }
 }
