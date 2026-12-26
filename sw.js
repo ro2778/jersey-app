@@ -1,7 +1,7 @@
 // Network first (always asking the server for a fresh copy of the app's own files), cached copy when offline.
-const C = "jersey-homes-v5";
+const C = "jersey-homes-v6";
 self.addEventListener("install", () => { self.skipWaiting(); });
-self.addEventListener("activate", e => { e.waitUntil(self.clients.claim()); });
+self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("jersey-homes-") && k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== self.location.origin) return; // libraries, fonts, map tiles, GitHub: straight to the network

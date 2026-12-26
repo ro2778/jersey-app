@@ -35,6 +35,8 @@ const advert = id => "https://places.je/properties/" + encodeURIComponent(String
 // ---- map
 const map = L.map("map", {zoomSnap: 0.25}).setView([49.213, -2.13], 11.5);
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 19, attribution: "© OpenStreetMap contributors"}).addTo(map);
+map.createPane("homes"); map.getPane("homes").style.zIndex = 650;
+const dotR = L.canvas({pane: "homes", tolerance: 14});
 const shade = L.layerGroup().addTo(map), labels = L.layerGroup().addTo(map), dots = L.layerGroup().addTo(map);
 L.marker([49.1858, -2.1092], {icon: L.divIcon({className: "hosp", html: "H", iconSize: [22, 22]}), keyboard: false}).addTo(map).bindTooltip("General Hospital (approx.)");
 
@@ -44,14 +46,25 @@ function drawCatchments(enc) {
     const [name, , rest] = line.split("|");
     const rings = rest.split(";").map(r => { const v = r.split(",").map(Number); let x = 0, y = 0; const pts = []; for (let i = 0; i < v.length; i += 2) { x += v[i]; y += v[i + 1]; pts.push([y / 1e4, x / 1e4]); } return pts; }).filter(p => p.length > 3);
     const poly = L.polygon(rings, {color: "#ffffff", weight: 1.5, fillOpacity: 0.3}).addTo(shade);
-    poly.on("click", () => pickSchool(name, true));
-    poly.bindTooltip(esc(name) + " catchment · tap for school notes", {sticky: true});
+    poly.on("click", e => tapArea(e, name));
     const big = rings.reduce((a, b) => b.length > a.length ? b : a);
     L.tooltip({permanent: true, direction: "center", className: "lbl"}).setLatLng(L.polygon(big).getBounds().getCenter()).setContent(esc(name)).addTo(labels);
     polys[key(name)] = {poly, name};
     all.extend(poly.getBounds());
   }
   map.fitBounds(all, {padding: [10, 10]});
+}
+// A tap on a catchment first looks for a home dot nearby (fat-finger friendly); otherwise it shows the school, with a button for its notes.
+function tapArea(e, name) {
+  const p = map.latLngToContainerPoint(e.latlng);
+  let best = null, bd = 36;
+  for (const m of Object.values(marks)) { const d = p.distanceTo(map.latLngToContainerPoint(m.getLatLng())); if (d < bd) { bd = d; best = m; } }
+  if (best) { best.openPopup(); return; }
+  const f = facts[key(name)];
+  const div = document.createElement("div"); div.className = "pop";
+  div.innerHTML = `<h3>${esc(name)} catchment</h3>${f ? `<p>Jersey Premium ${f.jp}% · then ${esc(f.secondary || "")}</p>` : ""}<button type="button" class="go" style="border:0">School notes ›</button>`;
+  div.querySelector("button").addEventListener("click", () => { map.closePopup(); pickSchool(name, true); });
+  L.popup({maxWidth: 260}).setLatLng(e.latlng).setContent(div).openOn(map);
 }
 function restyle() { for (const {poly, name} of Object.values(polys)) { const g = grp(name); poly.setStyle({fillColor: col[g], fillOpacity: $("lShade").checked ? (g === "Weaker (town)" ? 0.22 : 0.32) : 0, opacity: $("lShade").checked ? 1 : 0.5}); } }
 
@@ -83,8 +96,8 @@ function render() {
   for (const h of vis) {
     if (h.lat == null || h.lng == null) continue;
     const st = starred(h.id), fresh = daysAgo(h.listed) <= 7;
-    const m = L.circleMarker([h.lat, h.lng], {radius: st ? 10 : 8, color: st ? "#f2c200" : fresh ? "#e0115f" : "#ffffff", weight: st || fresh ? 3.5 : 2, fillColor: col[homeCat(h)], fillOpacity: gone(h) ? 0.35 : 0.95}).addTo(dots);
-    m.bindPopup(popup(h), {maxWidth: 280}); m.bindTooltip(esc(h.name) + " · " + money(h.rent));
+    const m = L.circleMarker([h.lat, h.lng], {renderer: dotR, pane: "homes", radius: st ? 10 : 8, color: st ? "#f2c200" : fresh ? "#e0115f" : "#ffffff", weight: st || fresh ? 3.5 : 2, fillColor: col[homeCat(h)], fillOpacity: gone(h) ? 0.35 : 0.95}).addTo(dots);
+    m.bindPopup(popup(h), {maxWidth: 280});
     marks[h.id] = m;
   }
   const noPin = vis.filter(h => h.lat == null).length;
