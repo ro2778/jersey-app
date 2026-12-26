@@ -200,5 +200,30 @@ async function sync(force) {
     $("stat").textContent = "Couldn't load the data."; $("msg").textContent = "Check your connection and reload.";
   }
 })();
+// ---- updates: new code shows a refresh banner; new data loads quietly when the app comes back to the screen
+let ver = null, lastCheck = Date.now();
+async function checkVersion() {
+  const v = await fetch("version.json?t=" + Date.now(), {cache: "no-store"}).then(r => r.json()).catch(() => null);
+  if (!v) return;
+  if (ver == null) ver = v.v; else if (v.v !== ver) $("upd-bar").hidden = false;
+}
+async function refreshData() {
+  try {
+    const bust = "?t=" + Date.now();
+    const [hs, us] = await Promise.all([
+      fetch("data/homes.json" + bust, {cache: "no-store"}).then(r => r.json()),
+      fetch("data/user.json" + bust, {cache: "no-store"}).then(r => r.json()).catch(() => null)
+    ]);
+    homes = hs; if (us) shared = {stars: us.stars || {}, schools: us.schools || {}};
+    if (!dirty) fillSchool();
+    render();
+  } catch (e) {}
+}
+$("upd-go").addEventListener("click", () => location.reload());
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && Date.now() - lastCheck > 60000) { lastCheck = Date.now(); checkVersion(); refreshData(); }
+});
+setInterval(() => { if (document.visibilityState === "visible") { lastCheck = Date.now(); checkVersion(); refreshData(); } }, 30 * 60000);
+checkVersion();
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 }

@@ -119,6 +119,11 @@ header p{margin:0;color:#c9d3ea;font-size:15px}
 <p id="syncMsg" class="msg"></p>
 <p class="hint">Data updated <span id="upd">–</span>.</p>
 </details></section>
+<style>
+#upd-bar{position:fixed;left:0;right:0;bottom:0;z-index:2000;background:#0b1f4b;color:#fff;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px))}
+#upd-bar button{background:#e0115f;color:#fff;border:0;font-weight:700}
+</style>
+<div id="upd-bar" hidden><span>A new version of the app is ready.</span><button id="upd-go" type="button">Refresh</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="app.js"></script>
 </body></html>

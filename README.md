@@ -8,3 +8,6 @@ A family map of Jersey rental homes on the government primary school catchment m
 - `data/catchments.txt`: simplified catchment outlines from the gov.je catchment map.
 
 Rents, catchments and availability change: always check the advert and the official catchment finder.
+
+## Updating the app
+After changing the code, bump `v` in `version.json`. Open copies of the app then show a "new version, tap to refresh" banner. New homes and notes load on their own when the app comes back to the screen.
