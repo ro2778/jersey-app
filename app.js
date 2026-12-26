@@ -93,6 +93,7 @@ function popup(h) {
   ${(f => f ? `<p>${esc(h.school)} school: Jersey Premium ${f.jp}% · multilingual ${f.mll5}%${f.ks2 ? " · KS2 " + esc(f.ks2) : ""}${f.secondary ? " · then " + esc(f.secondary) : ""}</p>` : "")(facts[key(h.school)])}
   ${s && s.notes ? `<p><i>School notes:</i> ${esc(String(s.notes).slice(0, 140))}${String(s.notes).length > 140 ? "…" : ""}</p>` : ""}
   <p style="opacity:.75">Listed ${esc(fmtDate(h.listed))}${h.status && h.status !== "available" ? " · <b>" + esc(h.status) + "</b>" : ""}</p>
+  ${h.statusNote ? `<p><i>${esc(h.statusNote)}</i></p>` : ""}
   <a class="go" href="${advert(h.id)}" target="_blank" rel="noopener">Open advert on Places ↗</a></div>`;
 }
 const gone = h => h.status && h.status !== "available";

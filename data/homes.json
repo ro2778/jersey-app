@@ -288,8 +288,9 @@
 "lat": 49.25038,
 "lng": -2.22794,
 "added": "2026-12-24",
-"status": "available",
-"id": 69026
+"status": "off the market?",
+"id": 69026,
+"statusNote": "Dropped out of the Places search around 24 Dec 2026; the advert still opens, so check"
 },
 {
 "name": "Chinon",
@@ -349,15 +350,16 @@
 "parking": 4,
 "rent": 3650,
 "listed": "2026-11-04",
-"note": "Garden, quiet, countryside, sea; under offer since 17 Nov",
+"note": "Garden, quiet, countryside, sea",
 "school": "La Moye",
 "mapped": true,
 "cat": "Preferred",
 "lat": 49.18129,
 "lng": -2.2143,
 "added": "2026-12-24",
-"status": "available",
-"id": 68654
+"status": "under offer",
+"id": 68654,
+"statusNote": "Under offer since 17 Nov 2026"
 },
 {
 "name": "6 Allandale Court",
@@ -512,8 +514,9 @@
 "lat": 49.21031,
 "lng": -2.11023,
 "added": "2026-12-24",
-"status": "available",
-"id": 68962
+"status": "under offer",
+"id": 68962,
+"statusNote": "Under offer since 24 Dec 2026"
 },
 {
 "name": "Gros Puits",
