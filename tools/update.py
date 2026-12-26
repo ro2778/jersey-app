@@ -1,0 +1,306 @@
+#!/usr/bin/env python3
+"""Weekly update for the Jersey homes app.
+
+Reads Places.je (rentals), adds new homes to data/homes.json, keeps each home's
+asking-price history and status (under offer / let), and saves a copy of each
+home's description (data/details/<id>.json) and up to 4 photos (photos/<id>/N.jpg),
+so the record survives after the advert is taken down.
+
+It does NOT judge whether a home suits the family, and it does not guess the location
+of homes whose agent hid the address: it lists those in the report for Claude to handle.
+
+Usage:  python3 tools/update.py [--days 8] [--max-details 40] [--dry-run]
+Prints a JSON report on stdout. Needs network access to places.je, cdn.places.je and
+utility.arcgis.com.
+"""
+import argparse, datetime as dt, html, io, json, os, re, sys, time, urllib.parse, urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HOMES = os.path.join(ROOT, "data", "homes.json")
+USER = os.path.join(ROOT, "data", "user.json")
+DETAILS = os.path.join(ROOT, "data", "details")
+PHOTOS = os.path.join(ROOT, "photos")
+UA = {"User-Agent": "Mozilla/5.0 (family homes tracker)", "Accept": "application/json"}
+
+CATCH = "https://utility.arcgis.com/usrsvcs/servers/da337ccbc1804fb0b4226bcbceb028a8/rest/services/Jersey_Mapping/School_Catchments/FeatureServer/0/query"
+POSTCODE = "https://utility.arcgis.com/usrsvcs/servers/ed1e0c850c564dbaa578ed88c22699e4/rest/services/SOJ_Utilities/Postcode_Centroids/FeatureServer/0/query"
+PREF = {"La Moye", "St Lawrence", "St Peter", "St Mary", "Trinity", "St Martin", "St John", "Grouville", "Les Landes", "Mont Nicolle", "d'Auvergne"}
+CHECK = {"St Clement", "St Saviour", "Grands Vaux", "Bel Royal"}
+NICE = {"St John": "St John's", "St Peter": "St Peter's", "St Mary": "St Mary's", "St Martin": "St Martin's",
+        "St Clement": "St Clement's", "St Saviour": "St Saviour's", "St Luke": "St Luke's", "Samares": "Samarès"}
+PARK_YES = re.compile(r"driveway|garage|carport|car port|parking (space|for)|parking space|off[- ]road parking|allocated parking|designated parking|private parking|secure parking|underground parking|undercover parking|\bparking\b", re.I)
+PARK_NO = re.compile(r"no (on[- ]site |allocated |off[- ]road )?parking|not come with parking|without parking|not have allocated parking|public (car )?park(ing)? (only|nearby)|roadside parking only", re.I)
+
+
+def get(url, binary=False, tries=3):
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers=UA if not binary else {"User-Agent": UA["User-Agent"]})
+            with urllib.request.urlopen(req, timeout=40) as r:
+                data = r.read()
+            return data if binary else json.loads(data.decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return None
+            if i == tries - 1:
+                raise
+        except Exception:
+            if i == tries - 1:
+                raise
+        time.sleep(2 * (i + 1))
+
+
+def today():
+    return dt.date.today().isoformat()
+
+
+def key(s):
+    import unicodedata
+    s = unicodedata.normalize("NFD", s or "")
+    s = "".join(c for c in s if unicodedata.category(c) != "Mn")
+    s = re.sub(r"\(.*?\)", "", s)
+    s = re.sub(r"'s\b", "", s)
+    return re.sub(r"[^a-z]", "", s.lower())
+
+
+def text(h):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h or ""))).strip()
+
+
+def search_all():
+    out, page = {}, 1
+    while page <= 80:
+        r = get("https://places.je/api/search/properties?listingType=rent&page=%d" % page)
+        rows = (r or {}).get("data") or []
+        if not rows:
+            break
+        for x in rows:
+            out[str(x.get("id"))] = x
+        page += 1
+        time.sleep(0.3)
+    return out
+
+
+def detail(pid):
+    r = get("https://places.je/api/v1/properties/%s" % pid)
+    if not r:
+        return None
+    return r.get("data", r)
+
+
+def last_status(d):
+    h = d.get("status_history") or []
+    return (h[-1].get("status") if h else d.get("status")) or "published", (h[-1].get("from", "")[:10] if h else "")
+
+
+def catchment(lat, lng):
+    q = urllib.parse.urlencode({"geometry": "%s,%s" % (lng, lat), "geometryType": "esriGeometryPoint", "inSR": "4326",
+                                "spatialRel": "esriSpatialRelIntersects", "outFields": "PRIMARYSCH", "returnGeometry": "false", "f": "json"})
+    r = get(CATCH + "?" + q) or {}
+    f = r.get("features") or []
+    return f[0]["attributes"]["PRIMARYSCH"] if f else None
+
+
+def postcode_centre(pc):
+    pc = re.sub(r"\s+", " ", (pc or "").strip().upper())
+    if not re.match(r"^JE\d \d[A-Z]{2}$", pc):
+        return None
+    q = urllib.parse.urlencode({"where": "Postcode='%s'" % pc, "outFields": "Postcode,Latitude,Longitude", "returnGeometry": "false", "f": "json"})
+    r = get(POSTCODE + "?" + q) or {}
+    f = r.get("features") or []
+    if not f:
+        return None
+    a = f[0]["attributes"]
+    return float(a["Latitude"]), float(a["Longitude"])
+
+
+def group(school, user_groups):
+    g = user_groups.get(key(school))
+    if g:
+        return g
+    return "Preferred" if school in PREF else "Check" if school in CHECK else "Weaker (town)"
+
+
+def clean_history(d, current):
+    pts = sorted([[p.get("from_date"), p.get("price")] for p in (d.get("price_history") or []) if p.get("price")])
+    if pts:
+        mx = max(p[1] for p in pts)
+        pts = [p for p in pts if p[1] >= 0.5 * mx]  # drop weekly-price typos
+    out = []
+    for p in pts:
+        if not out or out[-1][1] != p[1]:
+            out.append(p)
+    if current and (not out or out[-1][1] != current):
+        out.append([today(), current])
+    return out
+
+
+def save_details(pid, d, max_photos, dry):
+    os.makedirs(DETAILS, exist_ok=True)
+    photos = sorted(((d.get("media") or {}).get("photos") or []), key=lambda p: p.get("order", 0))
+    saved = []
+    try:
+        from PIL import Image
+    except ImportError:
+        Image = None
+    pdir = os.path.join(PHOTOS, str(pid))
+    for i, p in enumerate(photos[:max_photos]):
+        url = p.get("url", "")
+        if not url.startswith("https://"):
+            continue
+        rel = "photos/%s/%d.jpg" % (pid, i + 1)
+        if not dry:
+            try:
+                raw = get(url, binary=True)
+                os.makedirs(pdir, exist_ok=True)
+                if Image:
+                    im = Image.open(io.BytesIO(raw)).convert("RGB")
+                    im.thumbnail((900, 900))
+                    im.save(os.path.join(ROOT, rel), "JPEG", quality=72, optimize=True)
+                else:
+                    open(os.path.join(ROOT, rel), "wb").write(raw)
+            except Exception as e:
+                continue
+        saved.append(rel)
+    det = {"id": int(pid), "title": d.get("title"), "description": text(d.get("description"))[:4000],
+           "features": [text(f) for f in (d.get("features") or [])][:25],
+           "agent": (d.get("agent") or {}).get("name") if isinstance(d.get("agent"), dict) else d.get("agentName"),
+           "photos": saved, "photoCount": len(photos), "saved": today()}
+    if not dry:
+        json.dump(det, open(os.path.join(DETAILS, "%s.json" % pid), "w"), ensure_ascii=False, indent=1)
+    return det
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--days", type=int, default=8)
+    ap.add_argument("--max-details", type=int, default=40)
+    ap.add_argument("--photos", type=int, default=4)
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args()
+
+    homes = json.load(open(HOMES))
+    by_id = {str(h["id"]): h for h in homes}
+    try:
+        ug = {k: v.get("group") for k, v in json.load(open(USER)).get("schools", {}).items() if v.get("group")}
+    except Exception:
+        ug = {}
+    rep = {"date": today(), "new": [], "needsLocation": [], "statusChanges": [], "priceChanges": [], "detailsSaved": 0, "errors": []}
+
+    search = search_all()
+    rep["searchCount"] = len(search)
+    cutoff = (dt.date.today() - dt.timedelta(days=a.days)).isoformat()
+
+    # 1. new homes
+    for pid, s in search.items():
+        if pid in by_id:
+            continue
+        price, beds = s.get("price") or 0, s.get("bedrooms") or 0
+        if not (1500 <= price <= 5000 and beds >= 2) or str(s.get("listedAt", ""))[:10] < cutoff:
+            continue
+        try:
+            d = detail(pid)
+        except Exception as e:
+            rep["errors"].append("detail %s: %s" % (pid, e)); continue
+        if not d:
+            continue
+        body = " ".join([text(d.get("description")), text(d.get("places_description")), " ".join(d.get("features") or [])])
+        parking = s.get("parking") or 0
+        if not parking:
+            if PARK_NO.search(body) or not PARK_YES.search(body):
+                continue
+            parking = "Yes"
+        co = d.get("coordinates") or {}
+        lat, lng = co.get("latitude"), co.get("longitude")
+        h = {"id": int(pid), "name": (d.get("title") or s.get("title") or "Home")[:60], "type": (s.get("listingPropertyType") or s.get("propertyType") or "").title(),
+             "beds": beds, "parking": parking, "rent": price, "listed": str(s.get("listedAt", ""))[:10], "added": today(),
+             "note": "", "status": "available"}
+        if lat and lng and float(lat) != 0:
+            h.update(lat=round(float(lat), 5), lng=round(float(lng), 5), mapped=True)
+        else:
+            pc = postcode_centre((d.get("address") or {}).get("postcode") or s.get("postcode"))
+            if pc:
+                h.update(lat=pc[0], lng=pc[1], approx=True, mapped=True)
+            else:
+                h.update(lat=None, lng=None, mapped=False, noAddress=True)
+                rep["needsLocation"].append(int(pid))
+        if h.get("lat") is not None:
+            sch = catchment(h["lat"], h["lng"])
+            h["school"] = NICE.get(sch, sch) if sch else "Unknown"
+            h["cat"] = group(sch or "", ug)
+        else:
+            h["school"], h["cat"] = "Unknown", "Check"
+        st, since = last_status(d)
+        if st not in ("published", "available"):
+            h["status"] = "under offer" if "offer" in st else "let / gone"
+            h["statusNote"] = ("Under offer since " if "offer" in st else "Let agreed ") + since
+        h["priceHistory"] = clean_history(d, price)
+        h["firstAsk"] = h["priceHistory"][0][1] if h["priceHistory"] else price
+        try:
+            save_details(pid, d, a.photos, a.dry_run); h["saved"] = today(); rep["detailsSaved"] += 1
+        except Exception as e:
+            rep["errors"].append("save %s: %s" % (pid, e))
+        homes.append(h); by_id[pid] = h
+        rep["new"].append({"id": h["id"], "name": h["name"], "rent": price, "beds": beds, "school": h["school"], "cat": h["cat"],
+                           "parking": parking, "status": h["status"], "approx": h.get("approx", False), "noAddress": h.get("noAddress", False),
+                           "description": body[:1200]})
+
+    # 2. status and price for homes already tracked
+    for pid, h in by_id.items():
+        if h.get("added") == today():
+            continue
+        s = search.get(pid)
+        if s and s.get("price") and s["price"] != h.get("rent") and h.get("status") == "available":
+            hist = h.get("priceHistory") or [[h.get("listed"), h.get("rent")]]
+            hist.append([today(), s["price"]])
+            rep["priceChanges"].append({"id": h["id"], "name": h["name"], "from": h.get("rent"), "to": s["price"]})
+            h["rent"], h["priceHistory"] = s["price"], hist
+            h.setdefault("firstAsk", hist[0][1])
+        if h.get("status") in ("available", "off the market?") and (not s or s.get("underOfferDate")):
+            try:
+                d = detail(pid)
+            except Exception as e:
+                rep["errors"].append("detail %s: %s" % (pid, e)); continue
+            old = h.get("status")
+            if not d:
+                h["status"], h["statusNote"] = "let / gone", "Removed from Places around " + today()
+            else:
+                st, since = last_status(d)
+                if "offer" in st:
+                    h["status"], h["statusNote"] = "under offer", "Under offer since " + since
+                elif st not in ("published", "available"):
+                    h["status"], h["statusNote"] = "let / gone", "Let agreed " + since if since else "No longer available (" + st + ")"
+                elif not s:
+                    h["status"], h["statusNote"] = "off the market?", "Dropped out of the Places search around " + today() + "; check"
+                if d and not h.get("saved"):
+                    try:
+                        save_details(pid, d, a.photos, a.dry_run); h["saved"] = today(); rep["detailsSaved"] += 1
+                    except Exception as e:
+                        rep["errors"].append("save %s: %s" % (pid, e))
+            if h.get("status") != old:
+                rep["statusChanges"].append({"id": h["id"], "name": h["name"], "from": old, "to": h["status"], "note": h.get("statusNote")})
+        elif h.get("status") in ("under offer", "off the market?") and s and not s.get("underOfferDate"):
+            rep["statusChanges"].append({"id": h["id"], "name": h["name"], "from": h["status"], "to": "available"})
+            h["status"] = "available"; h.pop("statusNote", None)
+
+    # 3. backfill descriptions and photos for homes not yet saved (oldest first, capped)
+    todo = [h for h in homes if not h.get("saved")]
+    todo.sort(key=lambda h: (h.get("status") == "available", h.get("listed") or ""))  # gone/under offer first: most at risk
+    for h in todo[:a.max_details]:
+        try:
+            d = detail(h["id"])
+            if not d:
+                h["saved"] = "unavailable"; continue
+            save_details(h["id"], d, a.photos, a.dry_run); h["saved"] = today(); rep["detailsSaved"] += 1
+            time.sleep(0.5)
+        except Exception as e:
+            rep["errors"].append("save %s: %s" % (h["id"], e))
+    rep["stillToSave"] = sum(1 for h in homes if not h.get("saved"))
+
+    if not a.dry_run:
+        json.dump(homes, open(HOMES, "w"), ensure_ascii=False, indent=0)
+    json.dump(rep, sys.stdout, ensure_ascii=False, indent=1)
+
+
+if __name__ == "__main__":
+    main()

@@ -89,6 +89,22 @@ function priceLine(h) {
   const first = ph[0][1], drops = ph.length - 1;
   return `<p>Asking ${money(h.rent)}, first listed at ${money(first)} (${drops} change${drops > 1 ? "s" : ""}: ${ph.map(x => money(x[1])).join(" → ")})</p>`;
 }
+// Saved copy of the advert (description and photos), kept in the repo so it survives after Places removes the listing.
+const savedCache = {};
+async function loadSaved(h, pop) {
+  if (!h.saved || h.saved === "unavailable") return;
+  const el = pop.getElement() && pop.getElement().querySelector(`[data-saved="${CSS.escape(String(h.id))}"]`);
+  if (!el) return;
+  try {
+    const d = savedCache[h.id] || (savedCache[h.id] = await fetch("data/details/" + encodeURIComponent(h.id) + ".json").then(r => r.ok ? r.json() : null));
+    if (!d) return;
+    const imgs = (d.photos || []).filter(p => /^photos\/\d+\/\d+\.jpg$/.test(p));
+    el.innerHTML = (imgs.length ? `<div class="gal">${imgs.map(p => `<img src="${p}" alt="" loading="lazy">`).join("")}</div>` : "") +
+      (d.description ? `<details><summary>Saved description</summary><p class="desc"></p></details>` : "");
+    const pd = el.querySelector(".desc"); if (pd) pd.textContent = d.description;
+    pop.update();
+  } catch (e) {}
+}
 function popup(h) {
   const s = schoolDoc(key(h.school));
   return `<div class="pop"><h3>${esc(h.name)}</h3><div class="r">${money(h.rent)} pcm</div>
@@ -101,6 +117,7 @@ function popup(h) {
   ${s && s.notes ? `<p><i>School notes:</i> ${esc(String(s.notes).slice(0, 140))}${String(s.notes).length > 140 ? "…" : ""}</p>` : ""}
   <p style="opacity:.75">Listed ${esc(fmtDate(h.listed))}${h.status && h.status !== "available" ? " · <b>" + esc(h.status) + "</b>" : ""}</p>
   ${h.statusNote ? `<p><i>${esc(h.statusNote)}</i></p>` : ""}
+  <div class="saved" data-saved="${esc(h.id)}"></div>
   <a class="go" href="${advert(h.id)}" target="_blank" rel="noopener">Open advert on Places ↗</a></div>`;
 }
 const gone = h => h.status && h.status !== "available";
@@ -121,7 +138,8 @@ function render() {
     if (h.lat == null || h.lng == null) continue;
     const st = starred(h.id), fresh = daysAgo(h.listed) <= 7;
     const m = L.circleMarker([h.lat, h.lng], {renderer: dotR, pane: "homes", radius: st ? 10 : 8, color: st ? "#f2c200" : fresh ? "#e0115f" : "#ffffff", weight: st || fresh ? 3.5 : 2, dashArray: h.est === "rough" ? "1 4" : h.approx ? "3 3" : null, fillColor: col[homeCat(h)], fillOpacity: gone(h) ? 0.35 : 0.95}).addTo(dots);
-    m.bindPopup(popup(h), {maxWidth: 280});
+    m.bindPopup(popup(h), {maxWidth: 300});
+    m.on("popupopen", e => loadSaved(h, e.popup));
     marks[h.id] = m;
   }
   const noPin = vis.filter(h => h.lat == null).length;
