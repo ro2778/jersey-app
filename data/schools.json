@@ -1,0 +1,148 @@
+{
+ "_sources": {
+  "jp": "Jersey Premium % of pupils, spring term 2023/24: States Assembly written question WQ.170/2024",
+  "jp5": "Jersey Premium % and multilingual learner % averaged over 2020/21 to 2024/25 (Nursery to Year 6): gov.je FOI 855247767, July 2026",
+  "ks2": "Year 6 reaching expected level in reading, writing and maths: gov.je FOI 8061"
+ },
+ "schools": {
+  "belroyal": {
+   "name": "Bel Royal",
+   "jp": 21.3,
+   "jp5": 22.7,
+   "mll5": 32.0
+  },
+  "dauvergne": {
+   "name": "d'Auvergne",
+   "jp": 32.1,
+   "jp5": 33.5,
+   "mll5": 38.3
+  },
+  "firsttower": {
+   "name": "First Tower",
+   "jp": 41.9,
+   "jp5": 40.7,
+   "mll5": 45.0
+  },
+  "grandsvaux": {
+   "name": "Grands Vaux",
+   "jp": 60.9,
+   "jp5": 55.7,
+   "mll5": 35.4
+  },
+  "grouville": {
+   "name": "Grouville",
+   "jp": 27.3,
+   "jp5": 24.4,
+   "mll5": 21.7,
+   "ks2": "82% (2023/24), 87% (2022/23)"
+  },
+  "janvrin": {
+   "name": "Janvrin",
+   "jp": 43.2,
+   "jp5": 42.6,
+   "mll5": 66.1,
+   "ks2": "89% (2023/24)"
+  },
+  "lamoye": {
+   "name": "La Moye",
+   "jp": 19.6,
+   "jp5": 21.2,
+   "mll5": 18.6,
+   "ks2": "79% (2023/24), 88% (2022/23)"
+  },
+  "leslandes": {
+   "name": "Les Landes",
+   "jp": 10.4,
+   "jp5": 13.9,
+   "mll5": 12.8
+  },
+  "montnicolle": {
+   "name": "Mont Nicolle",
+   "jp": 13.7,
+   "jp5": 13.0,
+   "mll5": 12.0
+  },
+  "platdouet": {
+   "name": "Plat Douet",
+   "jp": 37.2,
+   "jp5": 40.1,
+   "mll5": 44.4
+  },
+  "rougebouillon": {
+   "name": "Rouge Bouillon",
+   "jp": 49.0,
+   "jp5": 48.3,
+   "mll5": 73.5
+  },
+  "samares": {
+   "name": "Samarès",
+   "jp": 55.1,
+   "jp5": 54.4,
+   "mll5": 29.1,
+   "ks2": "81%"
+  },
+  "springfield": {
+   "name": "Springfield",
+   "jp": 47.2,
+   "jp5": 47.2,
+   "mll5": 45.1,
+   "ks2": "82%"
+  },
+  "stclement": {
+   "name": "St Clement's",
+   "jp": 22.5,
+   "jp5": 21.7,
+   "mll5": 27.0
+  },
+  "stjohn": {
+   "name": "St John's",
+   "jp": 15.8,
+   "jp5": 15.2,
+   "mll5": 11.0
+  },
+  "stlawrence": {
+   "name": "St Lawrence",
+   "jp": 14.6,
+   "jp5": 14.8,
+   "mll5": 16.6
+  },
+  "stluke": {
+   "name": "St Luke's",
+   "jp": 31.4,
+   "jp5": 32.9,
+   "mll5": 50.6
+  },
+  "stmartin": {
+   "name": "St Martin's",
+   "jp": 15.5,
+   "jp5": 16.2,
+   "mll5": 13.6,
+   "ks2": "100% then 68% (small year groups)"
+  },
+  "stmary": {
+   "name": "St Mary's",
+   "jp": 18.7,
+   "jp5": 17.9,
+   "mll5": 13.1,
+   "ks2": "100% (2022/23)"
+  },
+  "stpeter": {
+   "name": "St Peter's",
+   "jp": 17.6,
+   "jp5": 16.6,
+   "mll5": 21.1
+  },
+  "stsaviour": {
+   "name": "St Saviour's",
+   "jp": 31.0,
+   "jp5": 36.8,
+   "mll5": 41.2
+  },
+  "trinity": {
+   "name": "Trinity",
+   "jp": 13.3,
+   "jp5": 14.4,
+   "mll5": 15.6
+  }
+ }
+}

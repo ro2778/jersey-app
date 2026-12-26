@@ -81,10 +81,18 @@ header p{margin:0;color:#c9d3ea;font-size:15px}
 .msg{font-size:14px;color:var(--mute)}
 .slist{display:grid;gap:8px;margin-top:12px}
 .sitem{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.facts{background:var(--card);border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:15px}
+.scroll{overflow-x:auto}
+.cmp{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+.cmp th,.cmp td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.cmp th{color:var(--mute);font-weight:500}
+.cmp tbody tr{cursor:pointer}
+.cmp .name{position:sticky;left:0;background:var(--bg)}
 .sitem .meta{grid-column:2;color:var(--mute);font-size:14px;white-space:pre-line}
 </style>
 <section class="notes wrap" id="notes"><h2>School visits</h2>
 <p class="hint">Tap a catchment on the map or pick a school. Changing a school's group recolours its catchment and its homes.</p>
+<p id="sFacts" class="facts"></p>
 <div class="form">
 <label>School <select id="sSchool"></select></label>
 <label>Group <select id="sGroup"><option value="Preferred">Preferred</option><option value="Check">Check</option><option value="Weaker (town)">Town</option></select></label>
@@ -93,6 +101,10 @@ header p{margin:0;color:#c9d3ea;font-size:15px}
 <div class="act"><button id="sSave" class="primary" type="button">Save school notes</button><span id="sMsg" class="msg"></span></div>
 </div>
 <div class="slist" id="sList"></div>
+<h2 style="margin-top:22px">Schools compared</h2>
+<p class="hint">Sorted by Jersey Premium (the share of pupils from lower-income or disadvantaged families; lower usually means a more advantaged intake). Tap a school to open its notes.</p>
+<div class="scroll"><table id="sTable" class="cmp"></table></div>
+<p class="hint">Sources: Jersey Premium spring 2023/24, States Assembly WQ.170/2024; 2020–25 averages and multilingual learners, gov.je FOI (July 2026); KS2 combined reading, writing and maths, gov.je FOI 8061. Small schools swing a lot year to year.</p>
 </section>
 <style>
 .list{margin:24px auto 0}
