@@ -61,7 +61,7 @@ function popup(h) {
   <p>${esc(h.beds)} bed ${esc(String(h.type || "").toLowerCase())} · parking ${esc(h.parking)}</p>
   <p><b>${esc(h.school)}</b> catchment${h.mapped ? "" : " (best guess)"} · ${esc(homeCat(h))}</p>
   ${h.note ? `<p>${esc(h.note)}</p>` : ""}
-  ${(f => f ? `<p>${esc(h.school)} school: Jersey Premium ${f.jp}% · multilingual ${f.mll5}%${f.ks2 ? " · KS2 " + esc(f.ks2) : ""}</p>` : "")(facts[key(h.school)])}
+  ${(f => f ? `<p>${esc(h.school)} school: Jersey Premium ${f.jp}% · multilingual ${f.mll5}%${f.ks2 ? " · KS2 " + esc(f.ks2) : ""}${f.secondary ? " · then " + esc(f.secondary) : ""}</p>` : "")(facts[key(h.school)])}
   ${s && s.notes ? `<p><i>School notes:</i> ${esc(String(s.notes).slice(0, 140))}${String(s.notes).length > 140 ? "…" : ""}</p>` : ""}
   <p style="opacity:.75">Listed ${esc(fmtDate(h.listed))}${h.status && h.status !== "available" ? " · <b>" + esc(h.status) + "</b>" : ""}</p>
   <a class="go" href="${advert(h.id)}" target="_blank" rel="noopener">Open advert on Places ↗</a></div>`;
@@ -125,7 +125,7 @@ $("locate").addEventListener("click", () => {
 let dirty = false;
 function factLine(k) {
   const f = facts[k]; if (!f) return "";
-  return `<b>Jersey Premium:</b> ${f.jp}% of pupils (2023/24; ${f.jp5}% average 2020–25) · <b>Multilingual learners:</b> ${f.mll5}%` + (f.ks2 ? ` · <b>KS2 combined:</b> ${esc(f.ks2)}` : "");
+  return `<b>Jersey Premium:</b> ${f.jp}% of pupils (2023/24; ${f.jp5}% average 2020–25) · <b>Multilingual learners:</b> ${f.mll5}%` + (f.ks2 ? ` · <b>KS2 combined:</b> ${esc(f.ks2)}` : "") + (f.secondary ? `<br><b>Catchment secondary:</b> ${esc(f.secondary)} (Jersey Premium ${f.secjp}%)` : "");
 }
 function fillSchool() {
   const n = $("sSchool").value, s = schoolDoc(key(n)) || {};
@@ -146,7 +146,7 @@ $("sSave").addEventListener("click", () => {
 function renderSchools() {
   const ks = Object.keys(polys).filter(k => { const s = schoolDoc(k); return s && (s.notes || s.visited); });
   const rowsF = Object.keys(polys).map(k => ({k, n: polys[k].name, f: facts[k] || {}})).sort((a, b) => (a.f.jp ?? 999) - (b.f.jp ?? 999));
-  $("sTable").innerHTML = `<thead><tr><th class="name">School</th><th>Group</th><th>Jersey Premium</th><th>Multilingual</th><th>KS2</th><th>Homes</th></tr></thead><tbody>` + rowsF.map(r => { const cnt = homes.filter(h => key(h.school) === r.k && !gone(h)).length; return `<tr data-school="${esc(r.n)}"><td class="name"><span class="dot" style="background:${col[grp(r.n)]}"></span> ${esc(r.n)}</td><td>${grp(r.n) === "Weaker (town)" ? "Town" : esc(grp(r.n))}</td><td>${r.f.jp ?? "–"}%</td><td>${r.f.mll5 ?? "–"}%</td><td>${esc(r.f.ks2 || "–")}</td><td>${cnt}</td></tr>`; }).join("") + "</tbody>";
+  $("sTable").innerHTML = `<thead><tr><th class="name">School</th><th>Group</th><th>Jersey Premium</th><th>Multilingual</th><th>KS2</th><th>Secondary</th><th>Homes</th></tr></thead><tbody>` + rowsF.map(r => { const cnt = homes.filter(h => key(h.school) === r.k && !gone(h)).length; return `<tr data-school="${esc(r.n)}"><td class="name"><span class="dot" style="background:${col[grp(r.n)]}"></span> ${esc(r.n)}</td><td>${grp(r.n) === "Weaker (town)" ? "Town" : esc(grp(r.n))}</td><td>${r.f.jp ?? "–"}%</td><td>${r.f.mll5 ?? "–"}%</td><td>${esc(r.f.ks2 || "–")}</td><td>${esc(r.f.secondary || "–")}</td><td>${cnt}</td></tr>`; }).join("") + "</tbody>";
   $("sList").innerHTML = ks.length ? ks.sort((a, b) => String(schoolDoc(b).visited || "").localeCompare(String(schoolDoc(a).visited || ""))).map(k => {
     const s = schoolDoc(k), n = polys[k].name, cnt = homes.filter(h => key(h.school) === k && !gone(h)).length;
     return `<div class="sitem" data-school="${esc(n)}"><span class="dot" style="background:${col[grp(n)]};margin-top:6px"></span><b>${esc(n)}</b><span class="meta">${s.visited ? "Visited " + esc(fmtDate(s.visited)) + " · " : ""}${cnt} home${cnt === 1 ? "" : "s"} on the map${s.notes ? "\n" + esc(String(s.notes).slice(0, 200)) + (String(s.notes).length > 200 ? "…" : "") : ""}</span></div>`;
