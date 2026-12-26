@@ -37,7 +37,7 @@ const map = L.map("map", {zoomSnap: 0.25}).setView([49.213, -2.13], 11.5);
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 19, attribution: "© OpenStreetMap contributors"}).addTo(map);
 map.createPane("homes"); map.getPane("homes").style.zIndex = 650;
 const dotR = L.canvas({pane: "homes", tolerance: 14});
-const shade = L.layerGroup().addTo(map), labels = L.layerGroup().addTo(map), dots = L.layerGroup().addTo(map);
+const shade = L.layerGroup().addTo(map), schoolsL = L.layerGroup().addTo(map), dots = L.layerGroup().addTo(map);
 L.marker([49.1858, -2.1092], {icon: L.divIcon({className: "hosp", html: "H", iconSize: [22, 22]}), keyboard: false}).addTo(map).bindTooltip("General Hospital (approx.)");
 
 function drawCatchments(enc) {
@@ -45,28 +45,38 @@ function drawCatchments(enc) {
   for (const line of enc.trim().split("\n")) {
     const [name, , rest] = line.split("|");
     const rings = rest.split(";").map(r => { const v = r.split(",").map(Number); let x = 0, y = 0; const pts = []; for (let i = 0; i < v.length; i += 2) { x += v[i]; y += v[i + 1]; pts.push([y / 1e4, x / 1e4]); } return pts; }).filter(p => p.length > 3);
-    const poly = L.polygon(rings, {color: "#ffffff", weight: 1.5, fillOpacity: 0.3}).addTo(shade);
-    poly.on("click", e => tapArea(e, name));
-    const big = rings.reduce((a, b) => b.length > a.length ? b : a);
-    L.tooltip({permanent: true, direction: "center", className: "lbl"}).setLatLng(L.polygon(big).getBounds().getCenter()).setContent(esc(name)).addTo(labels);
+    const poly = L.polygon(rings, {color: "#ffffff", weight: 1.5, fillOpacity: 0.3, interactive: false}).addTo(shade);
     polys[key(name)] = {poly, name};
     all.extend(poly.getBounds());
   }
   map.fitBounds(all, {padding: [10, 10]});
 }
-// A tap on a catchment first looks for a home dot nearby (fat-finger friendly); otherwise it shows the school, with a button for its notes.
-function tapArea(e, name) {
+// Taps near a home dot open it (fat-finger friendly). Schools are drawn as icons; tapping one shows its details.
+map.on("click", e => {
   const p = map.latLngToContainerPoint(e.latlng);
   let best = null, bd = 36;
   for (const m of Object.values(marks)) { const d = p.distanceTo(map.latLngToContainerPoint(m.getLatLng())); if (d < bd) { bd = d; best = m; } }
-  if (best) { best.openPopup(); return; }
-  const f = facts[key(name)];
+  if (best) best.openPopup();
+});
+const schoolSvg = c => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2 2 8v2h20V8z" fill="${c}"/><rect x="4" y="10" width="16" height="10" fill="${c}"/><rect x="10" y="14" width="4" height="6" fill="#fff"/><rect x="2" y="20" width="20" height="2" fill="${c}"/></svg>`;
+function schoolPopup(name) {
+  const k = key(name), f = facts[k] || {}, s = schoolDoc(k);
   const div = document.createElement("div"); div.className = "pop";
-  div.innerHTML = `<h3>${esc(name)} catchment</h3>${f ? `<p>Jersey Premium ${f.jp}% · then ${esc(f.secondary || "")}</p>` : ""}<button type="button" class="go" style="border:0">School notes ›</button>`;
+  const site = /^https:\/\//.test(f.url || "") ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">School website ↗</a>` : "";
+  div.innerHTML = `<h3>${esc(name)} School</h3><p>${esc(grp(name) === "Weaker (town)" ? "Town" : grp(name))} · Jersey Premium ${f.jp ?? "–"}% · multilingual ${f.mll5 ?? "–"}%</p>${f.ks2 ? `<p>KS2 combined: ${esc(f.ks2)}</p>` : ""}${f.secondary ? `<p>Catchment secondary: ${esc(f.secondary)}</p>` : ""}${s && s.notes ? `<p><i>Notes:</i> ${esc(String(s.notes).slice(0, 120))}${String(s.notes).length > 120 ? "…" : ""}</p>` : ""}<p>${site}</p><button type="button" class="go" style="border:0">School notes ›</button>`;
   div.querySelector("button").addEventListener("click", () => { map.closePopup(); pickSchool(name, true); });
-  L.popup({maxWidth: 260}).setLatLng(e.latlng).setContent(div).openOn(map);
+  return div;
 }
-function restyle() { for (const {poly, name} of Object.values(polys)) { const g = grp(name); poly.setStyle({fillColor: col[g], fillOpacity: $("lShade").checked ? (g === "Weaker (town)" ? 0.22 : 0.32) : 0, opacity: $("lShade").checked ? 1 : 0.5}); } }
+function drawSchools() {
+  schoolsL.clearLayers();
+  for (const {name} of Object.values(polys)) {
+    const f = facts[key(name)]; if (!f || f.lat == null) continue;
+    const icon = L.divIcon({className: "sch", html: `<span class="ic">${schoolSvg(col[grp(name)])}</span><span class="sn">${esc(name)}</span>`, iconSize: [28, 28], iconAnchor: [14, 14]});
+    L.marker([f.lat, f.lng], {icon, title: name + " School", riseOnHover: true}).addTo(schoolsL).bindPopup(() => schoolPopup(name), {maxWidth: 270});
+  }
+}
+function restyle() {
+  drawSchools(); for (const {poly, name} of Object.values(polys)) { const g = grp(name); poly.setStyle({fillColor: col[g], fillOpacity: $("lShade").checked ? (g === "Weaker (town)" ? 0.22 : 0.32) : 0, opacity: $("lShade").checked ? 1 : 0.5}); } }
 
 function popup(h) {
   const s = schoolDoc(key(h.school));

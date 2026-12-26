@@ -3,7 +3,8 @@
   "jp": "Jersey Premium % of pupils, spring term 2023/24: States Assembly written question WQ.170/2024",
   "jp5": "Jersey Premium % and multilingual learner % averaged over 2020/21 to 2024/25 (Nursery to Year 6): gov.je FOI 855247767, July 2026",
   "ks2": "Year 6 reaching expected level in reading, writing and maths: gov.je FOI 8061",
-  "secondary": "Catchment secondary school: gov.je school catchment map (the colleges, Hautlieu at 14, and private schools are separate)"
+  "secondary": "Catchment secondary school: gov.je school catchment map (the colleges, Hautlieu at 14, and private schools are separate)",
+  "location": "School locations and websites: gov.je School Primary map layer"
  },
  "schools": {
   "belroyal": {
@@ -12,7 +13,10 @@
    "jp5": 22.7,
    "mll5": 32.0,
    "secondary": "Les Quennevais",
-   "secjp": 20.6
+   "secjp": 20.6,
+   "lat": 49.20022,
+   "lng": -2.14836,
+   "url": "https://www.belroyal.sch.je"
   },
   "dauvergne": {
    "name": "d'Auvergne",
@@ -20,7 +24,10 @@
    "jp5": 33.5,
    "mll5": 38.3,
    "secondary": "Haute Vallée",
-   "secjp": 36.8
+   "secjp": 36.8,
+   "lat": 49.19827,
+   "lng": -2.10759,
+   "url": "https://www.dauvergne.sch.je"
   },
   "firsttower": {
    "name": "First Tower",
@@ -28,7 +35,10 @@
    "jp5": 40.7,
    "mll5": 45.0,
    "secondary": "Haute Vallée",
-   "secjp": 36.8
+   "secjp": 36.8,
+   "lat": 49.19379,
+   "lng": -2.12568,
+   "url": "https://www.firsttower.sch.je"
   },
   "grandsvaux": {
    "name": "Grands Vaux",
@@ -36,7 +46,10 @@
    "jp5": 55.7,
    "mll5": 35.4,
    "secondary": "Grainville",
-   "secjp": 41.4
+   "secjp": 41.4,
+   "lat": 49.20317,
+   "lng": -2.09054,
+   "url": "https://www.grandsvaux.sch.je"
   },
   "grouville": {
    "name": "Grouville",
@@ -45,7 +58,10 @@
    "mll5": 21.7,
    "ks2": "82% (2023/24), 87% (2022/23)",
    "secondary": "Le Rocquier",
-   "secjp": 34.8
+   "secjp": 34.8,
+   "lat": 49.18595,
+   "lng": -2.04131,
+   "url": "https://www.grouville.sch.je"
   },
   "janvrin": {
    "name": "Janvrin",
@@ -54,7 +70,10 @@
    "mll5": 66.1,
    "ks2": "89% (2023/24)",
    "secondary": "Grainville",
-   "secjp": 41.4
+   "secjp": 41.4,
+   "lat": 49.1946,
+   "lng": -2.10367,
+   "url": "https://www.janvrin.sch.je"
   },
   "lamoye": {
    "name": "La Moye",
@@ -63,7 +82,10 @@
    "mll5": 18.6,
    "ks2": "79% (2023/24), 88% (2022/23)",
    "secondary": "Les Quennevais",
-   "secjp": 20.6
+   "secjp": 20.6,
+   "lat": 49.18866,
+   "lng": -2.21462,
+   "url": "https://www.lamoye.sch.je/"
   },
   "leslandes": {
    "name": "Les Landes",
@@ -71,7 +93,10 @@
    "jp5": 13.9,
    "mll5": 12.8,
    "secondary": "Les Quennevais",
-   "secjp": 20.6
+   "secjp": 20.6,
+   "lat": 49.24694,
+   "lng": -2.22607,
+   "url": "https://www.leslandes.sch.je"
   },
   "montnicolle": {
    "name": "Mont Nicolle",
@@ -79,7 +104,10 @@
    "jp5": 13.0,
    "mll5": 12.0,
    "secondary": "Les Quennevais",
-   "secjp": 20.6
+   "secjp": 20.6,
+   "lat": 49.18928,
+   "lng": -2.18789,
+   "url": "https://www.montnicolle.sch.je/"
   },
   "platdouet": {
    "name": "Plat Douet",
@@ -87,7 +115,10 @@
    "jp5": 40.1,
    "mll5": 44.4,
    "secondary": "Le Rocquier",
-   "secjp": 34.8
+   "secjp": 34.8,
+   "lat": 49.17918,
+   "lng": -2.08687,
+   "url": "https://www.platdouet.sch.je"
   },
   "rougebouillon": {
    "name": "Rouge Bouillon",
@@ -95,7 +126,10 @@
    "jp5": 48.3,
    "mll5": 73.5,
    "secondary": "Haute Vallée",
-   "secjp": 36.8
+   "secjp": 36.8,
+   "lat": 49.19241,
+   "lng": -2.10781,
+   "url": "https://www.rb.sch.je/"
   },
   "samares": {
    "name": "Samarès",
@@ -104,7 +138,10 @@
    "mll5": 29.1,
    "ks2": "81%",
    "secondary": "Le Rocquier",
-   "secjp": 34.8
+   "secjp": 34.8,
+   "lat": 49.17042,
+   "lng": -2.08344,
+   "url": "https://www.samares.sch.je"
   },
   "springfield": {
    "name": "Springfield",
@@ -113,7 +150,10 @@
    "mll5": 45.1,
    "ks2": "82%",
    "secondary": "Grainville",
-   "secjp": 41.4
+   "secjp": 41.4,
+   "lat": 49.19028,
+   "lng": -2.09802,
+   "url": "https://www.springfield.sch.je"
   },
   "stclement": {
    "name": "St Clement's",
@@ -121,7 +161,10 @@
    "jp5": 21.7,
    "mll5": 27.0,
    "secondary": "Le Rocquier",
-   "secjp": 34.8
+   "secjp": 34.8,
+   "lat": 49.17048,
+   "lng": -2.06872,
+   "url": "https://www.stclement.sch.je"
   },
   "stjohn": {
    "name": "St John's",
@@ -129,7 +172,10 @@
    "jp5": 15.2,
    "mll5": 11.0,
    "secondary": "Grainville",
-   "secjp": 41.4
+   "secjp": 41.4,
+   "lat": 49.24506,
+   "lng": -2.13841,
+   "url": "https://www.stjohn.sch.je"
   },
   "stlawrence": {
    "name": "St Lawrence",
@@ -137,7 +183,10 @@
    "jp5": 14.8,
    "mll5": 16.6,
    "secondary": "Haute Vallée",
-   "secjp": 36.8
+   "secjp": 36.8,
+   "lat": 49.21621,
+   "lng": -2.14132,
+   "url": "https://www.stlawrence.sch.je"
   },
   "stluke": {
    "name": "St Luke's",
@@ -145,7 +194,10 @@
    "jp5": 32.9,
    "mll5": 50.6,
    "secondary": "Le Rocquier",
-   "secjp": 34.8
+   "secjp": 34.8,
+   "lat": 49.1789,
+   "lng": -2.09542,
+   "url": "https://www.stluke.sch.je"
   },
   "stmartin": {
    "name": "St Martin's",
@@ -154,7 +206,10 @@
    "mll5": 13.6,
    "ks2": "100% then 68% (small year groups)",
    "secondary": "Grainville",
-   "secjp": 41.4
+   "secjp": 41.4,
+   "lat": 49.22024,
+   "lng": -2.05522,
+   "url": "https://www.stmartin.sch.je"
   },
   "stmary": {
    "name": "St Mary's",
@@ -163,7 +218,10 @@
    "mll5": 13.1,
    "ks2": "100% (2022/23)",
    "secondary": "Les Quennevais",
-   "secjp": 20.6
+   "secjp": 20.6,
+   "lat": 49.23684,
+   "lng": -2.1743,
+   "url": "https://www.stmary.sch.je"
   },
   "stpeter": {
    "name": "St Peter's",
@@ -171,7 +229,10 @@
    "jp5": 16.6,
    "mll5": 21.1,
    "secondary": "Les Quennevais",
-   "secjp": 20.6
+   "secjp": 20.6,
+   "lat": 49.21215,
+   "lng": -2.18569,
+   "url": "https://www.stpeter.sch.je"
   },
   "stsaviour": {
    "name": "St Saviour's",
@@ -179,7 +240,10 @@
    "jp5": 36.8,
    "mll5": 41.2,
    "secondary": "Grainville",
-   "secjp": 41.4
+   "secjp": 41.4,
+   "lat": 49.19422,
+   "lng": -2.08412,
+   "url": "https://www.stsaviour.sch.je"
   },
   "trinity": {
    "name": "Trinity",
@@ -187,7 +251,10 @@
    "jp5": 14.4,
    "mll5": 15.6,
    "secondary": "Grainville",
-   "secjp": 41.4
+   "secjp": 41.4,
+   "lat": 49.22944,
+   "lng": -2.09321,
+   "url": "https://www.trinity.sch.je"
   }
  }
 }

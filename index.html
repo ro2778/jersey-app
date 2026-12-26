@@ -57,6 +57,9 @@ header p{margin:0;color:#c9d3ea;font-size:15px}
 .leaflet-container{font:14px/1.4 "Red Hat Text",system-ui,sans-serif}
 .lbl{background:none;border:0;box-shadow:none;color:#0b1f4b;font-weight:700;font-size:11px;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
 .lbl::before{display:none}
+.sch{background:none;border:0}
+.sch .ic{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.sch .sn{position:absolute;left:32px;top:5px;white-space:nowrap;font:700 12px/1.2 "Red Hat Text",sans-serif;color:#0b1f4b;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
 .pop h3{font:700 17px/1.2 "Red Hat Display",sans-serif;margin:0 0 4px}
 .pop .r{font-size:20px;font-weight:700;color:#e0115f}
 .pop p{margin:4px 0}
@@ -67,7 +70,7 @@ header p{margin:0;color:#c9d3ea;font-size:15px}
 </style>
 <div id="map" role="region" aria-label="Map of school catchments and homes"></div>
 <div class="wrap"><div class="layers"><label class="chip"><input type="checkbox" id="lShade" checked>Catchment shading</label><button id="locate" type="button">Where am I?</button></div>
-<p class="legend">Shading: green = Preferred catchment, amber = Check, grey = Town. Dots are homes in the same colours; pink ring = listed in the last 7 days; gold = starred. H = General Hospital (approx.). Tap a dot (or near one) for the home and its advert; tap elsewhere in a catchment for that school. Catchments from the gov.je catchment map (simplified).</p></div>
+<p class="legend">Shading: green = Preferred catchment, amber = Check, grey = Town. Dots are homes in the same colours; pink ring = listed in the last 7 days; gold = starred. H = General Hospital (approx.). Tap a dot (or near one) for the home and its advert; tap a school icon for the school and its notes. Catchments from the gov.je catchment map (simplified).</p></div>
 <style>
 .notes{margin-top:22px}
 .notes h2,.list h2,.sync h2{font-size:24px;margin-bottom:6px}
@@ -91,7 +94,7 @@ header p{margin:0;color:#c9d3ea;font-size:15px}
 .sitem .meta{grid-column:2;color:var(--mute);font-size:14px;white-space:pre-line}
 </style>
 <section class="notes wrap" id="notes"><h2>School visits</h2>
-<p class="hint">Tap a catchment on the map or pick a school. Changing a school's group recolours its catchment and its homes.</p>
+<p class="hint">Tap a school icon on the map, or pick a school. Changing a school's group recolours its catchment and its homes.</p>
 <p id="sFacts" class="facts"></p>
 <div class="form">
 <label>School <select id="sSchool"></select></label>
@@ -137,5 +140,5 @@ header p{margin:0;color:#c9d3ea;font-size:15px}
 </style>
 <div id="upd-bar" hidden><span>A new version of the app is ready.</span><button id="upd-go" type="button">Refresh</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="app.js?v=2026-12-26.8"></script>
+<script src="app.js?v=2026-12-26.9"></script>
 </body></html>
