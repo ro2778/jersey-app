@@ -81,8 +81,14 @@ def search_all():
     return out
 
 
+_cache = {}
+
+
 def detail(pid):
+    if str(pid) in _cache:
+        return _cache[str(pid)]
     r = get("https://places.je/api/v1/properties/%s" % pid)
+    _cache[str(pid)] = r and r.get("data", r)
     if not r:
         return None
     return r.get("data", r)
@@ -172,6 +178,40 @@ def set_off_market(h, since):
         h.pop("daysOnMarket", None)
 
 
+# ---- several adverts for one home (different agents, or a re-listing): Places links them by master_property_id
+MANUAL_LINKS = {68512: 68531}  # same flat, two agents, not linked by Places (The Fulmar, Apartment 2)
+
+
+def agency(d):
+    a = d.get("agency")
+    return a.get("name") if isinstance(a, dict) else None
+
+
+def link_info(h, d, by_id):
+    """Set agent, master (shared by every advert of the same home) and forSale from a Places detail record.
+    Returns the untracked rental adverts of the same home."""
+    if agency(d):
+        h["agent"] = agency(d)
+    m = d.get("master_property_id")
+    if h["id"] in MANUAL_LINKS:
+        other = by_id.get(str(MANUAL_LINKS[h["id"]]))
+        m = (other or {}).get("master") or m
+        h["linkNote"] = "Same home as %s (matched by hand: Places doesn't link them)" % MANUAL_LINKS[h["id"]]
+    if m:
+        h["master"] = int(m)
+    sale, rent = [], []
+    for x in d.get("sibling_listings") or []:
+        if x.get("listingType") == "FOR_SALE" and x.get("publicationStatus", "PUBLISHED") == "PUBLISHED":
+            sale.append({"id": int(x["id"]), "price": x.get("price"), "agent": x.get("agentName")})
+        elif x.get("listingType") == "FOR_RENT" and str(x.get("id")) not in by_id:
+            rent.append(str(x["id"]))
+    if sale:
+        h["forSale"] = sale
+    else:
+        h.pop("forSale", None)
+    return rent
+
+
 def save_details(pid, d, max_photos, dry):
     os.makedirs(DETAILS, exist_ok=True)
     photos = sorted(((d.get("media") or {}).get("photos") or []), key=lambda p: p.get("order", 0))
@@ -229,7 +269,7 @@ def main():
         ug = {k: v.get("group") for k, v in json.load(open(USER)).get("schools", {}).items() if v.get("group")}
     except Exception:
         ug = {}
-    rep = {"date": today(), "new": [], "needsLocation": [], "statusChanges": [], "priceChanges": [], "detailsSaved": 0, "errors": []}
+    rep = {"date": today(), "new": [], "extraAdverts": [], "needsLocation": [], "statusChanges": [], "priceChanges": [], "detailsSaved": 0, "errors": []}
 
     search = search_all()
     rep["searchCount"] = len(search)
@@ -285,7 +325,12 @@ def main():
             save_details(pid, d, a.photos, a.dry_run); h["saved"] = today(); rep["detailsSaved"] += 1
         except Exception as e:
             rep["errors"].append("save %s: %s" % (pid, e))
+        link_info(h, d, by_id)
         homes.append(h); by_id[pid] = h
+        twin = next((o for o in homes if o is not h and h.get("master") and o.get("master") == h["master"]), None)
+        if twin:
+            rep["extraAdverts"].append({"id": h["id"], "agent": h.get("agent"), "rent": price, "status": h["status"], "sameHomeAs": twin["id"], "name": twin["name"]})
+            continue
         rep["new"].append({"id": h["id"], "name": h["name"], "rent": price, "beds": beds, "school": h["school"], "cat": h["cat"],
                            "parking": parking, "status": h["status"], "approx": h.get("approx", False), "noAddress": h.get("noAddress", False),
                            "description": body[:1200]})
@@ -332,6 +377,47 @@ def main():
             h["status"] = "available"
             for k in ("statusNote", "statusDate", "daysOnMarket"):
                 h.pop(k, None)
+
+    # 2b. link adverts of the same home, and add rental adverts of tracked homes that aren't tracked yet
+    for h in list(homes):
+        if h.get("status") not in ("available", "off the market?") and h.get("master"):
+            continue  # gone homes: keep what we have
+        try:
+            d = detail(h["id"])
+        except Exception as e:
+            rep["errors"].append("detail %s: %s" % (h["id"], e)); continue
+        if not d:
+            continue
+        for sid in link_info(h, d, by_id):
+            try:
+                sd = detail(sid)
+            except Exception as e:
+                rep["errors"].append("detail %s: %s" % (sid, e)); continue
+            if not sd or sd.get("transaction_type") not in (None, "rent"):
+                continue
+            n = {k: h.get(k) for k in ("type", "beds", "parking", "lat", "lng", "mapped", "approx", "est", "estNote", "school", "cat", "note") if h.get(k) is not None}
+            n.update(id=int(sid), name=h["name"], rent=sd.get("price") or h["rent"], listed=str(sd.get("listedAt") or sd.get("created_at") or "")[:10],
+                     added=today(), status="available")
+            st, since = last_status(sd)
+            if sd.get("status") in ("under_offer",) or "offer" in st:
+                n["status"], n["statusNote"] = "under offer", "Under offer since " + (since or "?")
+                set_off_market(n, since)
+            elif st not in ("published", "available"):
+                n["status"], n["statusNote"] = "let / gone", "No longer available (" + st + ")"
+                set_off_market(n, since)
+            n["priceHistory"] = clean_history(sd, n["rent"]); n["firstAsk"] = n["priceHistory"][0][1] if n["priceHistory"] else n["rent"]
+            link_info(n, sd, by_id)
+            n["master"] = h.get("master") or n.get("master")
+            try:
+                save_details(sid, sd, a.photos, a.dry_run); n["saved"] = today(); rep["detailsSaved"] += 1
+            except Exception as e:
+                rep["errors"].append("save %s: %s" % (sid, e))
+            homes.append(n); by_id[sid] = n
+            rep["extraAdverts"].append({"id": n["id"], "agent": n.get("agent"), "rent": n["rent"], "status": n["status"], "sameHomeAs": h["id"], "name": h["name"]})
+
+    for k, v in MANUAL_LINKS.items():
+        if str(k) in by_id and str(v) in by_id and by_id[str(v)].get("master"):
+            by_id[str(k)]["master"] = by_id[str(v)]["master"]
 
     # 3. backfill descriptions and photos for homes not yet saved (oldest first, capped)
     todo = [h for h in homes if not h.get("saved")]

@@ -93,10 +93,11 @@ function priceLine(h) {
 const savedCache = {};
 async function loadSaved(h, pop) {
   if (!h.saved || h.saved === "unavailable") return;
-  const el = pop.getElement() && pop.getElement().querySelector(`[data-saved="${CSS.escape(String(h.id))}"]`);
+  const sid = h.savedId || h.id;
+  const el = pop.getElement() && pop.getElement().querySelector(`[data-saved="${CSS.escape(String(sid))}"]`);
   if (!el) return;
   try {
-    const d = savedCache[h.id] || (savedCache[h.id] = await fetch("data/details/" + encodeURIComponent(h.id) + ".json").then(r => r.ok ? r.json() : null));
+    const d = savedCache[sid] || (savedCache[sid] = await fetch("data/details/" + encodeURIComponent(sid) + ".json").then(r => r.ok ? r.json() : null));
     if (!d) return;
     const imgs = (d.photos || []).filter(p => /^photos\/\d+\/\d+\.jpg$/.test(p));
     el.innerHTML = (imgs.length ? `<div class="gal">${imgs.map(p => `<img src="${p}" alt="" loading="lazy">`).join("")}</div>` : "") +
@@ -122,6 +123,19 @@ function fitPopup(p) {
     if (dx || dy) map.panBy([dx, dy], {duration: .2});
   }, 60);
 }
+function advertsBlock(h) {
+  const ads = h.ads || [h];
+  const st = a => a.status === "available" ? "available" : a.status;
+  let out = "";
+  if (ads.length > 1) {
+    out += `<p><b>Advertised ${ads.length} times:</b></p><ul class="ads">` + ads.slice().sort((a, b) => String(a.listed).localeCompare(String(b.listed))).map(a =>
+      `<li><a href="${advert(a.id)}" target="_blank" rel="noopener">${esc(a.agent || "Advert")} ↗</a> · ${money(a.rent)} · ${esc(st(a))}${a.statusNote && a.status !== "available" ? " <i>(" + esc(a.statusNote) + ")</i>" : ""} · listed ${esc(fmtDate(a.listed))}</li>`).join("") + "</ul>";
+    if (ads.some(a => a.linkNote)) out += `<p><i>${esc(ads.find(a => a.linkNote).linkNote)}</i></p>`;
+  } else if (h.agent) out += `<p>Agent: ${esc(h.agent)}</p>`;
+  const sale = (ads.find(a => a.forSale) || {}).forSale;
+  if (sale && sale.length) out += `<p>Also for sale: ${sale.map(x => `<a href="${advert(x.id)}" target="_blank" rel="noopener">${money(x.price)}${x.agent ? " (" + esc(x.agent) + ")" : ""} ↗</a>`).join(", ")}. Ask how long a let they'd offer.</p>`;
+  return out;
+}
 function popup(h) {
   const s = schoolDoc(key(h.school));
   return `<div class="pop"><h3>${esc(h.name)}</h3><div class="r">${money(h.rent)} pcm</div>
@@ -135,10 +149,38 @@ function popup(h) {
   <p style="opacity:.75">Listed ${esc(fmtDate(h.listed))}${h.status && h.status !== "available" ? " · <b>" + esc(h.status) + "</b>" : ""}</p>
   ${h.statusNote ? `<p><i>${esc(h.statusNote)}</i></p>` : ""}
   ${gone(h) && daysTxt(h) ? `<p>On the market for <b>${esc(daysTxt(h))}</b></p>` : ""}
-  <div class="saved" data-saved="${esc(h.id)}"></div>
+  ${advertsBlock(h)}
+  <div class="saved" data-saved="${esc(h.savedId || h.id)}"></div>
   <a class="go" href="${advert(h.id)}" target="_blank" rel="noopener">Open advert on Places ↗</a></div>`;
 }
 const gone = h => h.status && h.status !== "available";
+// ---- one entry per home: adverts for the same home (several agents, or a re-listing) share h.master.
+// If any advert is under offer or let, the whole home counts as such, even when other agents haven't updated theirs.
+let groups = [];
+function buildGroups() {
+  const by = new Map();
+  for (const h of homes) { const k = h.master ? "m" + h.master : "i" + h.id; if (!by.has(k)) by.set(k, []); by.get(k).push(h); }
+  groups = [...by.values()].map(ads => {
+    const byListed = ads.slice().sort((a, b) => String(a.listed || "9").localeCompare(String(b.listed || "9")));
+    const taken = ads.filter(h => h.status === "under offer" || h.status === "let / gone").sort((a, b) => String(a.statusDate || "9").localeCompare(String(b.statusDate || "9")));
+    const live = ads.filter(h => h.status === "available");
+    const pool = (live.length ? live : ads).slice().sort((a, b) => (a.saved ? 0 : 1) - (b.saved ? 0 : 1) || Number(a.rent) - Number(b.rent));
+    const g = Object.assign({}, pool[0], {ads, listed: byListed[0].listed, firstAsk: byListed[0].firstAsk || byListed[0].rent});
+    if (!g.saved) { const s = ads.find(h => h.saved && h.saved !== "unavailable"); if (s) { g.saved = s.saved; g.savedId = s.id; } }
+    if (taken.length) {
+      const t = taken[taken.some(h => h.status === "let / gone") ? taken.findIndex(h => h.status === "let / gone") : 0];
+      g.status = t.status; g.statusDate = t.statusDate;
+      g.statusNote = (t.statusNote || t.status) + (ads.length > 1 && t.agent ? " (" + t.agent + ")" : "") +
+        (live.length ? ". " + live.map(h => h.agent || "Another agent").join(", ") + " still show" + (live.length === 1 ? "s" : "") + " it as available, so check" : "");
+    } else if (!live.length) { g.status = pool[0].status; g.statusNote = pool[0].statusNote; g.statusDate = pool[0].statusDate; }
+    else { delete g.statusNote; delete g.statusDate; }
+    if (g.statusDate && g.listed && g.status !== "off the market?") { const n = Math.round((parseD(g.statusDate) - parseD(g.listed)) / 864e5); if (n >= 0) g.daysOnMarket = n; else delete g.daysOnMarket; }
+    else if (g.status === "available") delete g.daysOnMarket;
+    return g;
+  });
+}
+const gStarred = g => (g.ads || [g]).some(h => starred(h.id));
+const groupOf = id => groups.find(g => (g.ads || [g]).some(h => String(h.id) === String(id)));
 function visible(h) {
   if (!$("fGone").checked && gone(h)) return false;
   if (Number(h.rent) > Number($("fRent").value)) return false;
@@ -149,15 +191,16 @@ function visible(h) {
   if (onlyGone) { if (!gone(h)) return false; }
   else if (g === "Preferred" && !$("gPref").checked || g === "Check" && !$("gChk").checked || g === "Weaker (town)" && !$("gWeak").checked) return false;
   const w = Number($("fListed").value); if (w && daysAgo(h.listed) > w) return false;
-  if ($("fStar").checked && !starred(h.id)) return false;
+  if ($("fStar").checked && !gStarred(h)) return false;
   return true;
 }
 function render() {
   restyle(); dots.clearLayers(); for (const k in marks) delete marks[k];
-  const vis = homes.filter(visible).sort((a, b) => String(b.listed).localeCompare(String(a.listed)));
+  buildGroups();
+  const vis = groups.filter(visible).sort((a, b) => String(b.listed).localeCompare(String(a.listed)));
   for (const h of vis) {
     if (h.lat == null || h.lng == null) continue;
-    const st = starred(h.id), fresh = daysAgo(h.listed) <= 7;
+    const st = gStarred(h), fresh = daysAgo(h.listed) <= 7;
     const m = L.circleMarker([h.lat, h.lng], {renderer: dotR, pane: "homes", radius: st ? 10 : 8, color: st ? "#f2c200" : fresh ? "#e0115f" : "#ffffff", weight: st || fresh ? 3.5 : 2, dashArray: h.est === "rough" ? "1 4" : h.approx ? "3 3" : null, fillColor: col[homeCat(h)], fillOpacity: gone(h) ? 0.35 : 0.95}).addTo(dots);
     // an element, not a string: Leaflet's popup update() would reset a string and wipe the saved photos
     const pc = document.createElement("div"); pc.innerHTML = popup(h);
@@ -166,29 +209,43 @@ function render() {
     marks[h.id] = m;
   }
   const noPin = vis.filter(h => h.lat == null).length;
-  $("stat").innerHTML = `<b>${vis.length}</b> of ${homes.length} homes shown` + (noPin ? ` · <a href="#rows" style="color:#fff">${noPin} not on the map (listed below)</a>` : "");
+  $("stat").innerHTML = `<b>${vis.length}</b> of ${groups.length} homes shown` + (noPin ? ` · <a href="#rows" style="color:#fff">${noPin} not on the map (listed below)</a>` : "");
   $("lh").textContent = vis.length ? "Homes, newest listing first" : "No homes match these filters";
   $("rows").innerHTML = vis.map(h => `<div class="row${gone(h) ? " gone" : ""}" data-id="${esc(h.id)}">
     <span class="dot" style="background:${col[homeCat(h)]}"></span>
     <span class="nm" tabindex="0">${esc(h.name)}${daysAgo(h.listed) <= 7 ? '<span class="tag" style="background:#e0115f">New</span>' : ""}${gone(h) ? '<span class="tag" style="background:#53607a">' + esc(h.status) + '</span>' : ""}</span>
     <span class="rent">${money(h.rent)}</span>
-    <span class="meta">${esc(h.beds)} bed · ${esc(h.school)}${h.mapped ? "" : " (guess)"} · listed ${esc(fmtDate(h.listed))}${h.lat == null ? " · not on the map (the agent hid the address)" : h.est ? " · location guessed from the advert: check" : h.approx ? " · approx. location" : ""} · <a href="${advert(h.id)}" target="_blank" rel="noopener">advert ↗</a></span>
-    <button aria-label="Star" aria-pressed="${starred(h.id)}" data-star="${esc(h.id)}">${starred(h.id) ? "★" : "☆"}</button></div>`).join("");
+    <span class="meta">${h.ads && h.ads.length > 1 ? esc(h.ads.length) + " adverts · " : ""}${esc(h.beds)} bed · ${esc(h.school)}${h.mapped ? "" : " (guess)"} · listed ${esc(fmtDate(h.listed))}${h.lat == null ? " · not on the map (the agent hid the address)" : h.est ? " · location guessed from the advert: check" : h.approx ? " · approx. location" : ""} · <a href="${advert(h.id)}" target="_blank" rel="noopener">advert ↗</a></span>
+    <button aria-label="Star" aria-pressed="${gStarred(h)}" data-star="${esc(h.id)}">${gStarred(h) ? "★" : "☆"}</button></div>`).join("");
   renderSchools();
   renderLets();
 }
 function renderLets() {
-  const gone2 = homes.filter(gone).sort((a, b) => String(b.statusDate || b.statusNote || "").localeCompare(String(a.statusDate || a.statusNote || "")));
+  const gone2 = groups.filter(gone).sort((a, b) => String(b.statusDate || b.statusNote || "").localeCompare(String(a.statusDate || a.statusNote || "")));
   $("lets").innerHTML = gone2.length ? `<thead><tr><th class="name">Home</th><th>Beds</th><th>Catchment</th><th>First asked</th><th>Last asked</th><th>Time on market</th><th>Status</th></tr></thead><tbody>` + gone2.map(h => `<tr data-id="${esc(h.id)}"><td class="name"><span class="dot" style="background:${col[homeCat(h)]}"></span> ${esc(h.name)}</td><td>${esc(h.beds)}</td><td>${esc(h.school)}</td><td>${money(h.firstAsk || h.rent)}</td><td>${money(h.rent)}</td><td>${esc(daysTxt(h) || "–")}</td><td>${esc(h.statusNote || h.status)}</td></tr>`).join("") + "</tbody>" : "<tbody><tr><td>None yet. Homes appear here when they go under offer or are let.</td></tr></tbody>";
 }
 $("rows").addEventListener("click", e => {
   const s = e.target.closest("[data-star]");
-  if (s) { const id = s.dataset.star; local.stars[id] = !starred(id); store.set("local", local); render(); sync(); return; }
+  if (s) { const g = groupOf(s.dataset.star), on = !(g ? gStarred(g) : starred(s.dataset.star)); for (const h of (g ? g.ads : [{id: s.dataset.star}])) local.stars[h.id] = on; store.set("local", local); render(); sync(); return; }
   const n = e.target.closest(".nm"); if (!n) return;
   const h0 = n.parentElement.dataset.id, m = marks[h0];
-  if (m) { map.once("moveend", () => { if (marks[h0]) marks[h0].openPopup(); }); map.flyTo(m.getLatLng(), 15, {duration: .6}); $("map").scrollIntoView({behavior: "smooth", block: "center"}); }
+  if (m) { $("map").scrollIntoView({block: "start"}); openFromList(h0, m.getLatLng()); }
   else { const h = homes.find(x => String(x.id) === n.parentElement.dataset.id); if (h) open(advert(h.id), "_blank", "noopener"); }
 });
+// Opening a home from the list: fly there with the home in the lower part of the map (the popup opens above it),
+// and only open the popup once the flight has really finished (Leaflet's moveend can fire part-way through).
+let flyT = 0;
+function openFromList(id, ll) {
+  map.closePopup(); cancelAnimationFrame(flyT);
+  const Z = 15, size = map.getSize(), off = Math.min(size.y * 0.3, Math.max(0, size.y / 2 - 60));
+  const target = map.unproject(map.project(ll, Z).subtract([0, off]), Z), t0 = Date.now();
+  map.flyTo(target, Z, {duration: .6});
+  const wait = () => {
+    const done = Math.abs(map.getZoom() - Z) < 0.01 && map.latLngToContainerPoint(target).distanceTo(map.latLngToContainerPoint(map.getCenter())) < 3;
+    if (done || Date.now() - t0 > 2500) { const mk = marks[id]; if (mk) mk.openPopup(); } else flyT = requestAnimationFrame(wait);
+  };
+  flyT = requestAnimationFrame(wait);
+}
 $("lets").addEventListener("click", e => { const r = e.target.closest("[data-id]"); if (!r) return; window.open(advert(r.dataset.id), "_blank", "noopener"); });
 $("rows").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.classList.contains("nm")) e.target.click(); });
 for (const id of ["fRent", "fBeds", "fListed", "gPref", "gChk", "gWeak", "fStar", "fGone", "lShade"]) {
@@ -243,9 +300,9 @@ $("sSave").addEventListener("click", () => {
 function renderSchools() {
   const ks = Object.keys(polys).filter(k => { const s = schoolDoc(k); return s && (s.notes || s.visited); });
   const rowsF = Object.keys(polys).map(k => ({k, n: polys[k].name, f: facts[k] || {}})).sort((a, b) => (a.f.jp ?? 999) - (b.f.jp ?? 999));
-  $("sTable").innerHTML = `<thead><tr><th class="name">School</th><th>Group</th><th>Jersey Premium</th><th>Multilingual</th><th>KS2</th><th>Secondary</th><th>Homes</th></tr></thead><tbody>` + rowsF.map(r => { const cnt = homes.filter(h => key(h.school) === r.k && !gone(h)).length; return `<tr data-school="${esc(r.n)}"><td class="name"><span class="dot" style="background:${col[grp(r.n)]}"></span> ${esc(r.n)}</td><td>${grp(r.n) === "Weaker (town)" ? "Town" : esc(grp(r.n))}</td><td>${r.f.jp ?? "–"}%</td><td>${r.f.mll5 ?? "–"}%</td><td>${esc(r.f.ks2 || "–")}</td><td>${esc(r.f.secondary || "–")}</td><td>${cnt}</td></tr>`; }).join("") + "</tbody>";
+  $("sTable").innerHTML = `<thead><tr><th class="name">School</th><th>Group</th><th>Jersey Premium</th><th>Multilingual</th><th>KS2</th><th>Secondary</th><th>Homes</th></tr></thead><tbody>` + rowsF.map(r => { const cnt = groups.filter(h => key(h.school) === r.k && !gone(h)).length; return `<tr data-school="${esc(r.n)}"><td class="name"><span class="dot" style="background:${col[grp(r.n)]}"></span> ${esc(r.n)}</td><td>${grp(r.n) === "Weaker (town)" ? "Town" : esc(grp(r.n))}</td><td>${r.f.jp ?? "–"}%</td><td>${r.f.mll5 ?? "–"}%</td><td>${esc(r.f.ks2 || "–")}</td><td>${esc(r.f.secondary || "–")}</td><td>${cnt}</td></tr>`; }).join("") + "</tbody>";
   $("sList").innerHTML = ks.length ? ks.sort((a, b) => String(schoolDoc(b).visited || "").localeCompare(String(schoolDoc(a).visited || ""))).map(k => {
-    const s = schoolDoc(k), n = polys[k].name, cnt = homes.filter(h => key(h.school) === k && !gone(h)).length;
+    const s = schoolDoc(k), n = polys[k].name, cnt = groups.filter(h => key(h.school) === k && !gone(h)).length;
     return `<div class="sitem" data-school="${esc(n)}"><span class="dot" style="background:${col[grp(n)]};margin-top:6px"></span><b>${esc(n)}</b><span class="meta">${s.visited ? "Visited " + esc(fmtDate(s.visited)) + " · " : ""}${cnt} home${cnt === 1 ? "" : "s"} on the map${s.notes ? "\n" + esc(String(s.notes).slice(0, 200)) + (String(s.notes).length > 200 ? "…" : "") : ""}</span></div>`;
   }).join("") : '<p class="hint">No school notes yet.</p>';
 }

@@ -22,7 +22,9 @@
 ]
 ],
 "firstAsk": 2400,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Huelin Homes",
+"master": 93476
 },
 {
 "name": "La Petite Fontaine",
@@ -47,7 +49,9 @@
 ]
 ],
 "firstAsk": 2200,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Quemard Estates",
+"master": 62397
 },
 {
 "name": "House, St John",
@@ -75,7 +79,9 @@
 ]
 ],
 "firstAsk": 2650,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Solo Property Solutions",
+"master": 94566
 },
 {
 "name": "La Rue de Cambrai",
@@ -100,7 +106,9 @@
 ]
 ],
 "firstAsk": 2700,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Clyde-Smith",
+"master": 93605
 },
 {
 "name": "La Robeline Cottage",
@@ -141,7 +149,9 @@
 ]
 ],
 "firstAsk": 3650,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Reside",
+"master": 66808
 },
 {
 "name": "La Grande Route des Sablons",
@@ -166,7 +176,9 @@
 ]
 ],
 "firstAsk": 3200,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Livingroom",
+"master": 65521
 },
 {
 "name": "10 Fremont Perle",
@@ -191,7 +203,9 @@
 ]
 ],
 "firstAsk": 3750,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Prestige Properties",
+"master": 93614
 },
 {
 "name": "Le Catillon de Haut",
@@ -228,7 +242,9 @@
 ]
 ],
 "firstAsk": 4500,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Quemard Estates",
+"master": 92050
 },
 {
 "name": "10 La Colline Court",
@@ -253,7 +269,9 @@
 ]
 ],
 "firstAsk": 3750,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Broadlands",
+"master": 93285
 },
 {
 "name": "Fermain",
@@ -278,7 +296,16 @@
 ]
 ],
 "firstAsk": 3950,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Thompson Lettings",
+"master": 58562,
+"forSale": [
+{
+"id": 52849,
+"price": 1095000,
+"agent": "Fine & Country"
+}
+]
 },
 {
 "name": "Apartment 20",
@@ -303,7 +330,26 @@
 ]
 ],
 "firstAsk": 3950,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Hunt Estates",
+"master": 65222,
+"forSale": [
+{
+"id": 53319,
+"price": 1095000,
+"agent": "Knight Frank Jersey"
+},
+{
+"id": 61642,
+"price": 1095000,
+"agent": "Hunt Estates"
+},
+{
+"id": 58508,
+"price": 1095000,
+"agent": "Huelin Homes"
+}
+]
 },
 {
 "name": "Apartment 2, St Aubin",
@@ -328,7 +374,9 @@
 ]
 ],
 "firstAsk": 4400,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Fine & Country",
+"master": 72078
 },
 {
 "name": "Le Coin du Houx",
@@ -353,7 +401,9 @@
 ]
 ],
 "firstAsk": 4500,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Mulberry",
+"master": 93268
 },
 {
 "name": "Malta House",
@@ -378,7 +428,9 @@
 ]
 ],
 "firstAsk": 4500,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Le Rossignol Estates",
+"master": 69671
 },
 {
 "name": "Apartment 3, St Aubin",
@@ -403,7 +455,9 @@
 ]
 ],
 "firstAsk": 4500,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Hunt Estates",
+"master": 62310
 },
 {
 "name": "Maison de Fain",
@@ -436,7 +490,9 @@
 ]
 ],
 "firstAsk": 6200,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Gaudin & Co",
+"master": 92372
 },
 {
 "name": "Forge View",
@@ -462,7 +518,16 @@
 ]
 ],
 "firstAsk": 5000,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Le Rossignol Estates",
+"master": 91804,
+"forSale": [
+{
+"id": 67420,
+"price": 1495000,
+"agent": "Le Rossignol Estates"
+}
+]
 },
 {
 "name": "Chinon",
@@ -487,7 +552,9 @@
 ]
 ],
 "firstAsk": 2650,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Flat Fee",
+"master": 93622
 },
 {
 "name": "Flat 3, St Aubin",
@@ -516,7 +583,9 @@
 ]
 ],
 "firstAsk": 4395,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Hunt Estates",
+"master": 62839
 },
 {
 "name": "Flat 2, St Aubin",
@@ -545,7 +614,9 @@
 ]
 ],
 "firstAsk": 4395,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Benest Estates",
+"master": 60275
 },
 {
 "name": "Southdale",
@@ -573,7 +644,9 @@
 "firstAsk": 3650,
 "saved": "2026-12-26",
 "statusDate": "2026-11-17",
-"daysOnMarket": 13
+"daysOnMarket": 13,
+"agent": "Finders Keepers",
+"master": 69121
 },
 {
 "name": "6 Allandale Court",
@@ -602,7 +675,9 @@
 ]
 ],
 "firstAsk": 3750,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Broadlands",
+"master": 67313
 },
 {
 "name": "La Rue du Val de la Mare",
@@ -631,7 +706,9 @@
 ]
 ],
 "firstAsk": 4450,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Livingroom",
+"master": 92221
 },
 {
 "name": "Rowan Cottage",
@@ -656,7 +733,9 @@
 ]
 ],
 "firstAsk": 2200,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Bridle Estates",
+"master": 92956
 },
 {
 "name": "Flat 5, The Farm House",
@@ -681,7 +760,9 @@
 ]
 ],
 "firstAsk": 1900,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Reside",
+"master": 56919
 },
 {
 "name": "56 Jasmine Place",
@@ -710,7 +791,9 @@
 ]
 ],
 "firstAsk": 1845,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Gaudin & Co",
+"master": 68996
 },
 {
 "name": "Westview",
@@ -735,7 +818,9 @@
 ]
 ],
 "firstAsk": 2500,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Gaudin & Co",
+"master": 93650
 },
 {
 "name": "2 Santa Rosa",
@@ -760,7 +845,9 @@
 ]
 ],
 "firstAsk": 4250,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Broadlands",
+"master": 93329
 },
 {
 "name": "Granite cottage",
@@ -792,7 +879,9 @@
 ]
 ],
 "firstAsk": 2300,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Finders Keepers",
+"master": 92252
 },
 {
 "name": "L'Arc En Ciel",
@@ -820,7 +909,16 @@
 "firstAsk": 3295,
 "saved": "2026-12-26",
 "statusDate": "2026-12-24",
-"daysOnMarket": 23
+"daysOnMarket": 23,
+"agent": "Finders Keepers",
+"master": 93042,
+"forSale": [
+{
+"id": 56549,
+"price": 1000000,
+"agent": "Finders Keepers"
+}
+]
 },
 {
 "name": "Gros Puits",
@@ -845,7 +943,9 @@
 ]
 ],
 "firstAsk": 3250,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Benest Estates",
+"master": 93472
 },
 {
 "name": "39 Millennium Court",
@@ -870,7 +970,9 @@
 ]
 ],
 "firstAsk": 3200,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Clyde-Smith",
+"master": 93596
 },
 {
 "name": "12 Maison d'Azette",
@@ -895,7 +997,9 @@
 ]
 ],
 "firstAsk": 2200,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Bridle Estates",
+"master": 93587
 },
 {
 "name": "House near Havre des Pas",
@@ -923,7 +1027,9 @@
 ]
 ],
 "firstAsk": 2750,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Solo Property Solutions",
+"master": 94608
 },
 {
 "name": "Daisy Villas",
@@ -948,7 +1054,9 @@
 ]
 ],
 "firstAsk": 2995,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Maillard & Co",
+"master": 93563
 },
 {
 "name": "Oxford Road",
@@ -973,7 +1081,9 @@
 ]
 ],
 "firstAsk": 2800,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Quemard Estates",
+"master": 64835
 },
 {
 "name": "Warwick House",
@@ -998,7 +1108,9 @@
 ]
 ],
 "firstAsk": 4500,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Gaudin & Co",
+"master": 84119
 },
 {
 "name": "2 Trafalgar House",
@@ -1023,7 +1135,9 @@
 ]
 ],
 "firstAsk": 4500,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Reside",
+"master": 93127
 },
 {
 "name": "6-bedroom family house",
@@ -1055,7 +1169,9 @@
 ]
 ],
 "firstAsk": 4995,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Finders Keepers",
+"master": 64606
 },
 {
 "name": "The Bungalow",
@@ -1080,7 +1196,9 @@
 ]
 ],
 "firstAsk": 2100,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Maillard & Co",
+"master": 80731
 },
 {
 "name": "The Villa",
@@ -1109,7 +1227,16 @@
 ]
 ],
 "firstAsk": 2400,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "BCK Lettings",
+"master": 92304,
+"forSale": [
+{
+"id": 67825,
+"price": 525000,
+"agent": "BCK Lettings"
+}
+]
 },
 {
 "name": "Flat, Havre des Pas",
@@ -1135,7 +1262,9 @@
 ]
 ],
 "firstAsk": 2350,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Flat Fee",
+"master": 94609
 },
 {
 "name": "Hilary Street",
@@ -1161,7 +1290,9 @@
 ]
 ],
 "firstAsk": 2400,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Indigo Estates",
+"master": 93654
 },
 {
 "name": "Flat, St Helier",
@@ -1189,7 +1320,9 @@
 ]
 ],
 "firstAsk": 1850,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Finders Keepers",
+"master": 93645
 },
 {
 "name": "Flat 1",
@@ -1214,7 +1347,9 @@
 ]
 ],
 "firstAsk": 2000,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Clyde-Smith",
+"master": 93597
 },
 {
 "name": "La Colline",
@@ -1239,7 +1374,9 @@
 ]
 ],
 "firstAsk": 2600,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Maillard & Co",
+"master": 93547
 },
 {
 "name": "Flat, St Helier",
@@ -1267,7 +1404,9 @@
 ]
 ],
 "firstAsk": 2100,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Finders Keepers",
+"master": 93497
 },
 {
 "name": "Westmount Road",
@@ -1292,7 +1431,9 @@
 ]
 ],
 "firstAsk": 2275,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Select Property Management & Lettings",
+"master": 93444
 },
 {
 "name": "Flat, St Helier",
@@ -1320,7 +1461,9 @@
 ]
 ],
 "firstAsk": 2265,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Finders Keepers",
+"master": 93379
 },
 {
 "name": "14 Harbour Reach",
@@ -1345,7 +1488,9 @@
 ]
 ],
 "firstAsk": 4500,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Reside",
+"master": 93322
 },
 {
 "name": "A330 Le Capelain House",
@@ -1374,7 +1519,9 @@
 ]
 ],
 "firstAsk": 2200,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Huelin Homes",
+"master": 93273
 },
 {
 "name": "Flat 29",
@@ -1403,7 +1550,9 @@
 ]
 ],
 "firstAsk": 1600,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "ND Estates",
+"master": 93116
 },
 {
 "name": "Flat 7 Isola Bella",
@@ -1432,7 +1581,9 @@
 ]
 ],
 "firstAsk": 2800,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "BCK Lettings",
+"master": 65258
 },
 {
 "name": "Castle Quay Apartment",
@@ -1457,7 +1608,9 @@
 ]
 ],
 "firstAsk": 1970,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Dandara Rentals",
+"master": 64829
 },
 {
 "name": "Poplar Avenue",
@@ -1482,7 +1635,9 @@
 ]
 ],
 "firstAsk": 4250,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Broadlands",
+"master": 93477
 },
 {
 "name": "La Rue D'Aval",
@@ -1507,7 +1662,9 @@
 ]
 ],
 "firstAsk": 4000,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Livingroom",
+"master": 92932
 },
 {
 "name": "La Grande Rue",
@@ -1532,7 +1689,9 @@
 ]
 ],
 "firstAsk": 4950,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Livingroom",
+"master": 93331
 },
 {
 "name": "Apt 2 The Fulmar",
@@ -1557,7 +1716,10 @@
 ]
 ],
 "firstAsk": 4400,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Thompson Lettings",
+"linkNote": "Same home as 68531 (matched by hand: Places doesn't link them)",
+"master": 72078
 },
 {
 "name": "The Cottage, Ville es Normans",
@@ -1586,7 +1748,9 @@
 ]
 ],
 "firstAsk": 3000,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Quemard Estates",
+"master": 92699
 },
 {
 "name": "Baytree",
@@ -1611,7 +1775,9 @@
 ]
 ],
 "firstAsk": 4583,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Broadlands",
+"master": 63254
 },
 {
 "name": "La Mielle",
@@ -1636,7 +1802,9 @@
 ]
 ],
 "firstAsk": 5000,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Quemard Estates",
+"master": 93641
 },
 {
 "name": "The Bakehouse",
@@ -1661,7 +1829,9 @@
 ]
 ],
 "firstAsk": 2995,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Property Store Jersey",
+"master": 93529
 },
 {
 "name": "La Grande Route de la Côte",
@@ -1686,7 +1856,9 @@
 ]
 ],
 "firstAsk": 4500,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Livingroom",
+"master": 91938
 },
 {
 "name": "Le Mont de la Rosière",
@@ -1711,7 +1883,9 @@
 ]
 ],
 "firstAsk": 1950,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Livingroom",
+"master": 93508
 },
 {
 "name": "The Flat, Homestead",
@@ -1737,7 +1911,9 @@
 ]
 ],
 "firstAsk": 2000,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Property Store Jersey",
+"master": 93374
 },
 {
 "name": "Vue de l'Est",
@@ -1762,7 +1938,9 @@
 ]
 ],
 "firstAsk": 3250,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Broadlands",
+"master": 93643
 },
 {
 "name": "Le Mont Cochon",
@@ -1787,7 +1965,9 @@
 ]
 ],
 "firstAsk": 3250,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Livingroom",
+"master": 93606
 },
 {
 "name": "Ville Neuve, Cleveland Road",
@@ -1816,7 +1996,9 @@
 ]
 ],
 "firstAsk": 4000,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Quemard Estates",
+"master": 93142
 },
 {
 "name": "St Aubin's Inner Road",
@@ -1845,7 +2027,9 @@
 ]
 ],
 "firstAsk": 4500,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Livingroom",
+"master": 93249
 },
 {
 "name": "61 St Saviour's Road",
@@ -1874,7 +2058,9 @@
 ]
 ],
 "firstAsk": 5000,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Keys Properties",
+"master": 64928
 },
 {
 "name": "Flat 2 The Three Gables",
@@ -1899,7 +2085,9 @@
 ]
 ],
 "firstAsk": 3750,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Keys Properties",
+"master": 93305
 },
 {
 "name": "Flat, La Grande Route de la Côte",
@@ -1924,7 +2112,9 @@
 ]
 ],
 "firstAsk": 2100,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Property Store Jersey",
+"master": 93058
 },
 {
 "name": "26 Ernest Watson Close",
@@ -1949,7 +2139,9 @@
 ]
 ],
 "firstAsk": 1800,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Quemard Estates",
+"master": 93150
 },
 {
 "name": "Apartment E907, Horizon East",
@@ -1974,7 +2166,9 @@
 ]
 ],
 "firstAsk": 3150,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Property Store Jersey",
+"master": 94575
 },
 {
 "name": "La Rue de l'Etau",
@@ -1999,7 +2193,9 @@
 ]
 ],
 "firstAsk": 2400,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Livingroom",
+"master": 93537
 },
 {
 "name": "Queens Road",
@@ -2028,7 +2224,9 @@
 ]
 ],
 "firstAsk": 2500,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Livingroom",
+"master": 93293
 },
 {
 "name": "La Rue de l'Etau",
@@ -2053,7 +2251,9 @@
 ]
 ],
 "firstAsk": 2300,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Livingroom",
+"master": 93579
 },
 {
 "name": "Westview One Apartment 314",
@@ -2078,7 +2278,9 @@
 ]
 ],
 "firstAsk": 2300,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Dandara Rentals",
+"master": 93588
 },
 {
 "name": "Claremont Apartment A4",
@@ -2103,7 +2305,9 @@
 ]
 ],
 "firstAsk": 2275,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Dandara Rentals",
+"master": 93519
 },
 {
 "name": "New Market Yard C43",
@@ -2128,7 +2332,9 @@
 ]
 ],
 "firstAsk": 2250,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Dandara Rentals",
+"master": 93521
 },
 {
 "name": "Flat, Bath Street",
@@ -2153,7 +2359,9 @@
 ]
 ],
 "firstAsk": 2150,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Maillard & Co",
+"master": 92125
 },
 {
 "name": "Amarone",
@@ -2178,7 +2386,9 @@
 ]
 ],
 "firstAsk": 2100,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Maillard & Co",
+"master": 93039
 },
 {
 "name": "33 Fourteen Gloucester Street",
@@ -2203,7 +2413,9 @@
 ]
 ],
 "firstAsk": 1850,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Keys Properties",
+"master": 93542
 },
 {
 "name": "31 Carnby Apartments",
@@ -2233,6 +2445,181 @@
 ]
 ],
 "firstAsk": 1795,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"agent": "Property Store Jersey",
+"master": 92194
+},
+{
+"type": "Apartment",
+"beds": 3,
+"parking": 3,
+"lat": 49.25196,
+"lng": -2.12162,
+"mapped": true,
+"school": "St John's",
+"cat": "Preferred",
+"note": "Listed over a year",
+"id": 58492,
+"name": "Apartment 20",
+"rent": 3950,
+"listed": "2025-08-14",
+"added": "2026-12-27",
+"status": "available",
+"priceHistory": [
+[
+"2026-10-13",
+3950
+]
+],
+"firstAsk": 3950,
+"agent": "Huelin Homes",
+"master": 65222,
+"forSale": [
+{
+"id": 53319,
+"price": 1095000,
+"agent": "Knight Frank Jersey"
+},
+{
+"id": 61642,
+"price": 1095000,
+"agent": "Hunt Estates"
+},
+{
+"id": 58508,
+"price": 1095000,
+"agent": "Huelin Homes"
+}
+],
+"saved": "2026-12-27"
+},
+{
+"type": "House",
+"beds": 4,
+"parking": 3,
+"lat": 49.24665,
+"lng": -2.16658,
+"mapped": true,
+"school": "St Mary's",
+"cat": "Preferred",
+"note": "Garden, quiet, countryside (you looked at this before)",
+"id": 68951,
+"name": "Maison de Fain",
+"rent": 4950,
+"listed": "2026-11-30",
+"added": "2026-12-27",
+"status": "under offer",
+"statusNote": "Under offer since 2026-12-16",
+"statusDate": "2026-12-16",
+"daysOnMarket": 16,
+"priceHistory": [
+[
+"2026-11-30",
+4950
+]
+],
+"firstAsk": 4950,
+"agent": "Hunt Estates",
+"master": 92372,
+"saved": "2026-12-27"
+},
+{
+"type": "House",
+"beds": 4,
+"parking": 8,
+"lat": 49.25038,
+"lng": -2.22794,
+"mapped": true,
+"school": "Les Landes",
+"cat": "Preferred",
+"note": "Garden, close, countryside, sea; unfurnished; at the cap",
+"id": 69041,
+"name": "Forge View",
+"rent": 5000,
+"listed": "2026-12-09",
+"added": "2026-12-27",
+"status": "available",
+"priceHistory": [
+[
+"2026-12-09",
+5000
+]
+],
+"firstAsk": 5000,
+"agent": "Slomans",
+"master": 91804,
+"forSale": [
+{
+"id": 67420,
+"price": 1495000,
+"agent": "Le Rossignol Estates"
+}
+],
+"saved": "2026-12-27"
+},
+{
+"type": "House",
+"beds": 3,
+"parking": 5,
+"lat": 49.21031,
+"lng": -2.11023,
+"mapped": true,
+"school": "d'Auvergne",
+"cat": "Preferred",
+"note": "Garden, quiet, countryside",
+"id": 68517,
+"name": "L'Arc En Ciel",
+"rent": 3500,
+"listed": "2026-10-21",
+"added": "2026-12-27",
+"status": "available",
+"priceHistory": [
+[
+"2026-10-21",
+3800
+],
+[
+"2026-11-20",
+3500
+]
+],
+"firstAsk": 3800,
+"agent": "Finders Keepers",
+"master": 93042,
+"forSale": [
+{
+"id": 56549,
+"price": 1000000,
+"agent": "Finders Keepers"
+}
+],
+"saved": "2026-12-27"
+},
+{
+"type": "Apartment",
+"beds": 2,
+"parking": 1,
+"lat": 49.18221,
+"lng": -2.1154,
+"mapped": true,
+"school": "Rouge Bouillon",
+"cat": "Weaker (town)",
+"note": "2-bed flat",
+"id": 68743,
+"name": "A330 Le Capelain House",
+"rent": 2500,
+"listed": "2026-11-10",
+"added": "2026-12-27",
+"status": "available",
+"priceHistory": [
+[
+"2026-11-10",
+2500
+]
+],
+"firstAsk": 2500,
+"agent": "Indigo Estates",
+"master": 93273,
+"saved": "2026-12-27"
 }
 ]
