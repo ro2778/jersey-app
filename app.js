@@ -240,15 +240,15 @@ $("rows").addEventListener("click", e => {
 // and a short hop can still be pending when the map already looks centred).
 let flyT = 0;
 function openFromList(id, ll) {
-  map.closePopup(); cancelAnimationFrame(flyT);
+  map.closePopup(); clearTimeout(flyT);
   const Z = 15, size = map.getSize(), off = Math.min(size.y * 0.3, Math.max(0, size.y / 2 - 60));
   const target = map.unproject(map.project(ll, Z).subtract([0, off]), Z), t0 = Date.now();
   map.flyTo(target, Z, {duration: .6});
   const wait = () => {
     const done = Math.abs(map.getZoom() - Z) < 0.01 && map.latLngToContainerPoint(target).distanceTo(map.latLngToContainerPoint(map.getCenter())) < 3;
-    if (done && Date.now() - t0 > 700 || Date.now() - t0 > 2500) { const mk = marks[id]; if (mk) mk.openPopup(); } else flyT = requestAnimationFrame(wait);
+    if (done && Date.now() - t0 > 700 || Date.now() - t0 > 2500) { const mk = marks[id]; if (mk) mk.openPopup(); } else flyT = setTimeout(wait, 50);
   };
-  flyT = requestAnimationFrame(wait);
+  flyT = setTimeout(wait, 50);
 }
 $("lets").addEventListener("click", e => { const r = e.target.closest("[data-id]"); if (!r) return; window.open(advert(r.dataset.id), "_blank", "noopener"); });
 $("rows").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.classList.contains("nm")) e.target.click(); });
