@@ -30,6 +30,7 @@ const parseD = d => { const [y, m, dd] = String(d).split("-").map(Number); retur
 const daysAgo = d => d ? Math.round((today - parseD(d)) / 864e5) : 1e9;
 const fmtDate = d => { if (!d) return ""; const x = parseD(d); return x.toLocaleDateString("en-GB", {day:"numeric", month:"short", year: x.getFullYear() !== today.getFullYear() ? "numeric" : undefined}); };
 const localDate = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const niceNote = s => String(s || "").replace(/\b(\d{4}-\d{2}-\d{2})\b/g, (m, d) => fmtDate(d));
 const money = n => "£" + Number(n || 0).toLocaleString("en-GB");
 const advert = id => "https://places.je/properties/" + encodeURIComponent(String(id).replace(/\D/g, ""));
 
@@ -129,7 +130,7 @@ function advertsBlock(h) {
   let out = "";
   if (ads.length > 1) {
     out += `<p><b>Advertised ${ads.length} times:</b></p><ul class="ads">` + ads.slice().sort((a, b) => String(a.listed).localeCompare(String(b.listed))).map(a =>
-      `<li><a href="${advert(a.id)}" target="_blank" rel="noopener">${esc(a.agent || "Advert")} ↗</a> · ${money(a.rent)} · ${esc(st(a))}${a.statusNote && a.status !== "available" ? " <i>(" + esc(a.statusNote) + ")</i>" : ""} · listed ${esc(fmtDate(a.listed))}</li>`).join("") + "</ul>";
+      `<li><a href="${advert(a.id)}" target="_blank" rel="noopener">${esc(a.agent || "Advert")} ↗</a> · ${money(a.rent)} · ${esc(st(a))}${a.statusNote && a.status !== "available" ? " <i>(" + esc(niceNote(a.statusNote)) + ")</i>" : ""} · listed ${esc(fmtDate(a.listed))}</li>`).join("") + "</ul>";
     if (ads.some(a => a.linkNote)) out += `<p><i>${esc(ads.find(a => a.linkNote).linkNote)}</i></p>`;
   } else if (h.agent) out += `<p>Agent: ${esc(h.agent)}</p>`;
   const sale = (ads.find(a => a.forSale) || {}).forSale;
@@ -147,7 +148,7 @@ function popup(h) {
   ${(f => f ? `<p>${esc(h.school)} school: Jersey Premium ${f.jp}% · multilingual ${f.mll5}%${f.ks2 ? " · KS2 " + esc(f.ks2) : ""}${f.secondary ? " · then " + esc(f.secondary) : ""}</p>` : "")(facts[key(h.school)])}
   ${s && s.notes ? `<p><i>School notes:</i> ${esc(String(s.notes).slice(0, 140))}${String(s.notes).length > 140 ? "…" : ""}</p>` : ""}
   <p style="opacity:.75">Listed ${esc(fmtDate(h.listed))}${h.status && h.status !== "available" ? " · <b>" + esc(h.status) + "</b>" : ""}</p>
-  ${h.statusNote ? `<p><i>${esc(h.statusNote)}</i></p>` : ""}
+  ${h.statusNote ? `<p><i>${esc(niceNote(h.statusNote))}</i></p>` : ""}
   ${gone(h) && daysTxt(h) ? `<p>On the market for <b>${esc(daysTxt(h))}</b></p>` : ""}
   ${advertsBlock(h)}
   <div class="saved" data-saved="${esc(h.savedId || h.id)}"></div>
@@ -169,9 +170,11 @@ function buildGroups() {
     if (!g.saved) { const s = ads.find(h => h.saved && h.saved !== "unavailable"); if (s) { g.saved = s.saved; g.savedId = s.id; } }
     if (taken.length) {
       const t = taken[taken.some(h => h.status === "let / gone") ? taken.findIndex(h => h.status === "let / gone") : 0];
-      g.status = t.status; g.statusDate = t.statusDate;
+      g.status = t.status; g.statusDate = t.statusDate; g.rent = t.rent; g.priceHistory = t.priceHistory; g.id = t.id;
+      if (!g.saved || ads.find(h => h.id === t.id && h.saved)) { g.saved = t.saved || g.saved; g.savedId = t.saved ? t.id : g.savedId; }
+      const others = live.map(h => h.agent && h.agent !== t.agent ? h.agent : (h.agent ? h.agent + "'s other advert" : "Another advert"));
       g.statusNote = (t.statusNote || t.status) + (ads.length > 1 && t.agent ? " (" + t.agent + ")" : "") +
-        (live.length ? ". " + live.map(h => h.agent || "Another agent").join(", ") + " still show" + (live.length === 1 ? "s" : "") + " it as available, so check" : "");
+        (others.length ? ". " + others.join(", ") + " still show" + (others.length === 1 ? "s" : "") + " it as available, so check" : "");
     } else if (!live.length) { g.status = pool[0].status; g.statusNote = pool[0].statusNote; g.statusDate = pool[0].statusDate; }
     else { delete g.statusNote; delete g.statusDate; }
     if (g.statusDate && g.listed && g.status !== "off the market?") { const n = Math.round((parseD(g.statusDate) - parseD(g.listed)) / 864e5); if (n >= 0) g.daysOnMarket = n; else delete g.daysOnMarket; }
@@ -222,7 +225,7 @@ function render() {
 }
 function renderLets() {
   const gone2 = groups.filter(gone).sort((a, b) => String(b.statusDate || b.statusNote || "").localeCompare(String(a.statusDate || a.statusNote || "")));
-  $("lets").innerHTML = gone2.length ? `<thead><tr><th class="name">Home</th><th>Beds</th><th>Catchment</th><th>First asked</th><th>Last asked</th><th>Time on market</th><th>Status</th></tr></thead><tbody>` + gone2.map(h => `<tr data-id="${esc(h.id)}"><td class="name"><span class="dot" style="background:${col[homeCat(h)]}"></span> ${esc(h.name)}</td><td>${esc(h.beds)}</td><td>${esc(h.school)}</td><td>${money(h.firstAsk || h.rent)}</td><td>${money(h.rent)}</td><td>${esc(daysTxt(h) || "–")}</td><td>${esc(h.statusNote || h.status)}</td></tr>`).join("") + "</tbody>" : "<tbody><tr><td>None yet. Homes appear here when they go under offer or are let.</td></tr></tbody>";
+  $("lets").innerHTML = gone2.length ? `<thead><tr><th class="name">Home</th><th>Beds</th><th>Catchment</th><th>First asked</th><th>Last asked</th><th>Time on market</th><th>Status</th></tr></thead><tbody>` + gone2.map(h => `<tr data-id="${esc(h.id)}"><td class="name"><span class="dot" style="background:${col[homeCat(h)]}"></span> ${esc(h.name)}</td><td>${esc(h.beds)}</td><td>${esc(h.school)}</td><td>${money(h.firstAsk || h.rent)}</td><td>${money(h.rent)}</td><td>${esc(daysTxt(h) || "–")}</td><td>${esc(niceNote(h.statusNote || h.status))}</td></tr>`).join("") + "</tbody>" : "<tbody><tr><td>None yet. Homes appear here when they go under offer or are let.</td></tr></tbody>";
 }
 $("rows").addEventListener("click", e => {
   const s = e.target.closest("[data-star]");
