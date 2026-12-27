@@ -172,7 +172,7 @@ function buildGroups() {
       const t = taken[taken.some(h => h.status === "let / gone") ? taken.findIndex(h => h.status === "let / gone") : 0];
       g.status = t.status; g.statusDate = t.statusDate; g.rent = t.rent; g.priceHistory = t.priceHistory; g.id = t.id;
       if (!g.saved || ads.find(h => h.id === t.id && h.saved)) { g.saved = t.saved || g.saved; g.savedId = t.saved ? t.id : g.savedId; }
-      const others = live.map(h => h.agent && h.agent !== t.agent ? h.agent : (h.agent ? h.agent + "'s other advert" : "Another advert"));
+      const others = live.map(h => h.agent && h.agent !== t.agent ? h.agent : (h.agent ? h.agent + (/s$/.test(h.agent) ? "'" : "'s") + " other advert" : "Another advert"));
       g.statusNote = (t.statusNote || t.status) + (ads.length > 1 && t.agent ? " (" + t.agent + ")" : "") +
         (others.length ? ". " + others.join(", ") + " still show" + (others.length === 1 ? "s" : "") + " it as available, so check" : "");
     } else if (!live.length) { g.status = pool[0].status; g.statusNote = pool[0].statusNote; g.statusDate = pool[0].statusDate; }
