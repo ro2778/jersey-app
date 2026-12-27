@@ -126,7 +126,10 @@ function visible(h) {
   if (Number(h.rent) > Number($("fRent").value)) return false;
   if (Number(h.beds) < Number($("fBeds").value)) return false;
   const g = homeCat(h);
-  if (g === "Preferred" && !$("gPref").checked || g === "Check" && !$("gChk").checked || g === "Weaker (town)" && !$("gWeak").checked) return false;
+  // "Include let / under offer" ticked with no catchment group ticked: show only the let homes, from every group
+  const onlyGone = $("fGone").checked && !$("gPref").checked && !$("gChk").checked && !$("gWeak").checked;
+  if (onlyGone) { if (!gone(h)) return false; }
+  else if (g === "Preferred" && !$("gPref").checked || g === "Check" && !$("gChk").checked || g === "Weaker (town)" && !$("gWeak").checked) return false;
   const w = Number($("fListed").value); if (w && daysAgo(h.listed) > w) return false;
   if ($("fStar").checked && !starred(h.id)) return false;
   return true;
