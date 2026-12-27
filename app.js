@@ -236,7 +236,8 @@ $("rows").addEventListener("click", e => {
   else { const h = homes.find(x => String(x.id) === n.parentElement.dataset.id); if (h) open(advert(h.id), "_blank", "noopener"); }
 });
 // Opening a home from the list: fly there with the home in the lower part of the map (the popup opens above it),
-// and only open the popup once the flight has really finished (Leaflet's moveend can fire part-way through).
+// and only open the popup once the flight has really finished (Leaflet's moveend can fire part-way through,
+// and a short hop can still be pending when the map already looks centred).
 let flyT = 0;
 function openFromList(id, ll) {
   map.closePopup(); cancelAnimationFrame(flyT);
@@ -245,7 +246,7 @@ function openFromList(id, ll) {
   map.flyTo(target, Z, {duration: .6});
   const wait = () => {
     const done = Math.abs(map.getZoom() - Z) < 0.01 && map.latLngToContainerPoint(target).distanceTo(map.latLngToContainerPoint(map.getCenter())) < 3;
-    if (done || Date.now() - t0 > 2500) { const mk = marks[id]; if (mk) mk.openPopup(); } else flyT = requestAnimationFrame(wait);
+    if (done && Date.now() - t0 > 700 || Date.now() - t0 > 2500) { const mk = marks[id]; if (mk) mk.openPopup(); } else flyT = requestAnimationFrame(wait);
   };
   flyT = requestAnimationFrame(wait);
 }
