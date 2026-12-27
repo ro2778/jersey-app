@@ -101,7 +101,7 @@ async function loadSaved(h, pop) {
     const imgs = (d.photos || []).filter(p => /^photos\/\d+\/\d+\.jpg$/.test(p));
     el.innerHTML = (imgs.length ? `<div class="gal">${imgs.map(p => `<img src="${p}" alt="" loading="lazy">`).join("")}</div>` : "") +
       (d.description ? `<details><summary>Saved description</summary><p class="desc"></p></details>` : "");
-    const pd = el.querySelector(".desc"); if (pd) pd.textContent = d.description;
+    const pd = el.querySelector(".desc"); if (pd) { pd.textContent = d.description; pd.parentElement.addEventListener("toggle", () => pop.update()); }
     pop.update();
   } catch (e) {}
 }
@@ -141,7 +141,9 @@ function render() {
     if (h.lat == null || h.lng == null) continue;
     const st = starred(h.id), fresh = daysAgo(h.listed) <= 7;
     const m = L.circleMarker([h.lat, h.lng], {renderer: dotR, pane: "homes", radius: st ? 10 : 8, color: st ? "#f2c200" : fresh ? "#e0115f" : "#ffffff", weight: st || fresh ? 3.5 : 2, dashArray: h.est === "rough" ? "1 4" : h.approx ? "3 3" : null, fillColor: col[homeCat(h)], fillOpacity: gone(h) ? 0.35 : 0.95}).addTo(dots);
-    m.bindPopup(popup(h), {maxWidth: 300});
+    // an element, not a string: Leaflet's popup update() would reset a string and wipe the saved photos
+    const pc = document.createElement("div"); pc.innerHTML = popup(h);
+    m.bindPopup(pc, {maxWidth: 300});
     m.on("popupopen", e => loadSaved(h, e.popup));
     marks[h.id] = m;
   }
