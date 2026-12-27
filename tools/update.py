@@ -3,7 +3,7 @@
 
 Reads Places.je (rentals), adds new homes to data/homes.json, keeps each home's
 asking-price history and status (under offer / let), and saves a copy of each
-home's description (data/details/<id>.json) and up to 4 photos (photos/<id>/N.jpg),
+home's description (data/details/<id>.json) and up to 8 photos (at least 4 indoor where the advert has them) (photos/<id>/N.jpg),
 so the record survives after the advert is taken down.
 
 It does NOT judge whether a home suits the family, and it does not guess the location
@@ -135,6 +135,43 @@ def clean_history(d, current):
     return out
 
 
+# ---- photo choice: a rough colour test, so an odd photo can be misjudged
+def outdoor_score(im):
+    """0..1-ish: how much sky (top) and greenery a photo shows. Floor plans return -1."""
+    t = im.convert("RGB").resize((48, 32)).convert("HSV"); b = t.tobytes(); px = list(zip(b[0::3], b[1::3], b[2::3])); n = len(px)
+    if sum(1 for h, s, v in px if v > 235 and s < 20) > 0.6 * n: return -1
+    sky = sum(1 for i, (h, s, v) in enumerate(px) if i < n * 0.4 and 125 <= h <= 180 and s > 28 and v > 110) / (n * 0.4)
+    green = sum(1 for h, s, v in px if 38 <= h <= 115 and s > 45 and v > 30) / n
+    return 0.7 * sky + 1.3 * green
+
+
+def choose(scores, total=8, inside=4):
+    """Indexes to keep: the lead photo, a couple of outdoor shots, and the rest (at least `inside`) from indoors, spread over the gallery."""
+    ok = [i for i, s in enumerate(scores) if s >= 0]
+    if len(ok) <= total: return ok
+    out = [i for i in ok if scores[i] >= 0.22]; ins = sorted((i for i in ok if scores[i] < 0.22), key=lambda i: i)
+    keep = [ok[0]]
+    keep += [i for i in out if i not in keep][:2]
+    want = total - len(keep); pool = [i for i in ins if i not in keep]
+    if len(pool) > want: pool = [pool[round(k * (len(pool) - 1) / (want - 1))] for k in range(want)]
+    keep += pool
+    keep += [i for i in out if i not in keep][:total - len(keep)]
+    return sorted(keep)
+
+
+def set_off_market(h, since):
+    """Record when a home went under offer / was let, and how many days after first being listed."""
+    h["statusDate"] = since or h.get("statusDate") or today()
+    try:
+        n = (dt.date.fromisoformat(h["statusDate"]) - dt.date.fromisoformat(h["listed"])).days
+    except (KeyError, TypeError, ValueError):
+        n = -1
+    if n >= 0:
+        h["daysOnMarket"] = n
+    else:
+        h.pop("daysOnMarket", None)
+
+
 def save_details(pid, d, max_photos, dry):
     os.makedirs(DETAILS, exist_ok=True)
     photos = sorted(((d.get("media") or {}).get("photos") or []), key=lambda p: p.get("order", 0))
@@ -144,24 +181,31 @@ def save_details(pid, d, max_photos, dry):
     except ImportError:
         Image = None
     pdir = os.path.join(PHOTOS, str(pid))
-    for i, p in enumerate(photos[:max_photos]):
-        url = p.get("url", "")
-        if not url.startswith("https://"):
-            continue
-        rel = "photos/%s/%d.jpg" % (pid, i + 1)
-        if not dry:
+    if not dry:
+        # fetch the whole gallery, then keep a mix of outdoor and (at least 4) indoor photos
+        got = []
+        for p in photos[:60] if Image else photos[:max_photos]:
+            if not p.get("url", "").startswith("https://"):
+                continue
             try:
-                raw = get(url, binary=True)
-                os.makedirs(pdir, exist_ok=True)
-                if Image:
+                raw = get(p["url"], binary=True)
+                if raw and Image:
                     im = Image.open(io.BytesIO(raw)).convert("RGB")
                     im.thumbnail((900, 900))
-                    im.save(os.path.join(ROOT, rel), "JPEG", quality=72, optimize=True)
-                else:
-                    open(os.path.join(ROOT, rel), "wb").write(raw)
-            except Exception as e:
+                    got.append(im)
+                elif raw:
+                    got.append(raw)
+            except Exception:
                 continue
-        saved.append(rel)
+        keep = choose([outdoor_score(im) for im in got], max_photos) if Image else range(len(got))
+        for n, k in enumerate(keep, 1):
+            os.makedirs(pdir, exist_ok=True)
+            rel = "photos/%s/%d.jpg" % (pid, n)
+            if Image:
+                got[k].save(os.path.join(ROOT, rel), "JPEG", quality=72, optimize=True)
+            else:
+                open(os.path.join(ROOT, rel), "wb").write(got[k])
+            saved.append(rel)
     det = {"id": int(pid), "title": d.get("title"), "description": text(d.get("description"))[:4000],
            "features": [text(f) for f in (d.get("features") or [])][:25],
            "agent": (d.get("agent") or {}).get("name") if isinstance(d.get("agent"), dict) else d.get("agentName"),
@@ -175,7 +219,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=8)
     ap.add_argument("--max-details", type=int, default=40)
-    ap.add_argument("--photos", type=int, default=4)
+    ap.add_argument("--photos", type=int, default=8)
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 
@@ -234,6 +278,7 @@ def main():
         if st not in ("published", "available"):
             h["status"] = "under offer" if "offer" in st else "let / gone"
             h["statusNote"] = ("Under offer since " if "offer" in st else "Let agreed ") + since
+            set_off_market(h, since)
         h["priceHistory"] = clean_history(d, price)
         h["firstAsk"] = h["priceHistory"][0][1] if h["priceHistory"] else price
         try:
@@ -262,6 +307,7 @@ def main():
             except Exception as e:
                 rep["errors"].append("detail %s: %s" % (pid, e)); continue
             old = h.get("status")
+            since = ""
             if not d:
                 h["status"], h["statusNote"] = "let / gone", "Removed from Places around " + today()
             else:
@@ -270,7 +316,7 @@ def main():
                     h["status"], h["statusNote"] = "under offer", "Under offer since " + since
                 elif st not in ("published", "available"):
                     h["status"], h["statusNote"] = "let / gone", "Let agreed " + since if since else "No longer available (" + st + ")"
-                elif not s:
+                elif not s and old != "off the market?":  # keep the date it was first noticed
                     h["status"], h["statusNote"] = "off the market?", "Dropped out of the Places search around " + today() + "; check"
                 if d and not h.get("saved"):
                     try:
@@ -278,10 +324,14 @@ def main():
                     except Exception as e:
                         rep["errors"].append("save %s: %s" % (pid, e))
             if h.get("status") != old:
+                if h["status"] != "available":
+                    set_off_market(h, since if h["status"] != "off the market?" else "")
                 rep["statusChanges"].append({"id": h["id"], "name": h["name"], "from": old, "to": h["status"], "note": h.get("statusNote")})
         elif h.get("status") in ("under offer", "off the market?") and s and not s.get("underOfferDate"):
             rep["statusChanges"].append({"id": h["id"], "name": h["name"], "from": h["status"], "to": "available"})
-            h["status"] = "available"; h.pop("statusNote", None)
+            h["status"] = "available"
+            for k in ("statusNote", "statusDate", "daysOnMarket"):
+                h.pop(k, None)
 
     # 3. backfill descriptions and photos for homes not yet saved (oldest first, capped)
     todo = [h for h in homes if not h.get("saved")]

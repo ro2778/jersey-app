@@ -454,7 +454,7 @@
 "added": "2026-12-24",
 "status": "off the market?",
 "id": 69026,
-"statusNote": "Dropped out of the Places search around 2026-12-26; check",
+"statusNote": "This advert dropped out of the Places search around 26 Dec 2026, but the house is still advertised as available at £5,000 in a second advert (Places 69041)",
 "priceHistory": [
 [
 "2026-12-08",
@@ -571,7 +571,9 @@
 ]
 ],
 "firstAsk": 3650,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"statusDate": "2026-11-17",
+"daysOnMarket": 13
 },
 {
 "name": "6 Allandale Court",
@@ -816,7 +818,9 @@
 ]
 ],
 "firstAsk": 3295,
-"saved": "2026-12-26"
+"saved": "2026-12-26",
+"statusDate": "2026-12-24",
+"daysOnMarket": 23
 },
 {
 "name": "Gros Puits",

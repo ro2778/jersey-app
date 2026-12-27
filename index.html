@@ -72,9 +72,15 @@ header p{margin:0;color:#c9d3ea;font-size:15px}
 .hosp{background:#e0115f;color:#fff;font:800 13px/22px sans-serif;text-align:center;border-radius:6px;border:2px solid #fff}
 .legend{margin-top:8px;font-size:13px;color:var(--mute)}
 .layers{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+#fold{display:block;width:100%;min-height:44px;border:0;border-block:1px solid var(--line);border-radius:0;background:var(--card);font-size:14px;font-weight:700;cursor:pointer}
+.big{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.big>*{flex:none}
+.big #map{flex:1 1 0;height:auto;min-height:0}
+.big>.below,.big>.notes,.big>.list,.big>.sync{display:none}
 </style>
 <div id="map" role="region" aria-label="Map of school catchments and homes"></div>
-<div class="wrap"><div class="layers"><label class="chip"><input type="checkbox" id="lShade" checked>Catchment shading</label><button id="locate" type="button">Where am I?</button></div>
+<button id="fold" type="button" aria-expanded="true">▼ Minimise options and lists</button>
+<div class="wrap below"><div class="layers"><label class="chip"><input type="checkbox" id="lShade" checked>Catchment shading</label><button id="locate" type="button">Where am I?</button></div>
 <p class="legend">Shading: green = Preferred catchment, amber = Check, grey = Town. Dots are homes in the same colours; pink ring = listed in the last 7 days; gold = starred. H = General Hospital (approx.). A dashed ring means the location is approximate: from the postcode, or guessed from the advert where the agent hid the address (dotted ring = rough guess). Tap it to see why. Tap a dot (or near one) for the home and its advert; tap a school icon for the school and its notes. Catchments from the gov.je catchment map (simplified).</p></div>
 <style>
 .notes{margin-top:22px}
@@ -149,5 +155,5 @@ header p{margin:0;color:#c9d3ea;font-size:15px}
 </style>
 <div id="upd-bar" hidden><span>A new version of the app is ready.</span><button id="upd-go" type="button">Refresh</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="app.js?v=2026-12-27.2"></script>
+<script src="app.js?v=2026-12-27.4"></script>
 </body></html>

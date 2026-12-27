@@ -101,9 +101,26 @@ async function loadSaved(h, pop) {
     const imgs = (d.photos || []).filter(p => /^photos\/\d+\/\d+\.jpg$/.test(p));
     el.innerHTML = (imgs.length ? `<div class="gal">${imgs.map(p => `<img src="${p}" alt="" loading="lazy">`).join("")}</div>` : "") +
       (d.description ? `<details><summary>Saved description</summary><p class="desc"></p></details>` : "");
-    const pd = el.querySelector(".desc"); if (pd) { pd.textContent = d.description; pd.parentElement.addEventListener("toggle", () => pop.update()); }
-    pop.update();
+    const pd = el.querySelector(".desc"); if (pd) { pd.textContent = d.description; pd.parentElement.addEventListener("toggle", () => fitPopup(pop)); }
+    fitPopup(pop);
   } catch (e) {}
+}
+const daysTxt = h => h.daysOnMarket == null || h.status === "off the market?" ? "" : h.daysOnMarket + (h.daysOnMarket === 1 ? " day" : " days");
+// Keep a home's popup no taller than the map: anything longer scrolls inside it.
+// The map is then moved just enough to show all of it (done here because Leaflet's own version gives up when the popup changes mid-move).
+const popMax = () => Math.max(160, map.getSize().y - 80);
+let fitT = 0;
+function fitPopup(p) {
+  p.options.maxHeight = popMax(); p.update();
+  clearTimeout(fitT);
+  fitT = setTimeout(() => {
+    const el = p.getElement(); if (!p.isOpen() || !el) return;
+    map.stop();
+    const b = el.getBoundingClientRect(), m = map.getContainer().getBoundingClientRect(), left = m.width > 450 ? 50 : 10;
+    const dx = b.left < m.left + left ? b.left - m.left - left : b.right > m.right - 10 ? b.right - m.right + 10 : 0;
+    const dy = b.top < m.top + 10 ? b.top - m.top - 10 : b.bottom > m.bottom - 10 ? b.bottom - m.bottom + 10 : 0;
+    if (dx || dy) map.panBy([dx, dy], {duration: .2});
+  }, 60);
 }
 function popup(h) {
   const s = schoolDoc(key(h.school));
@@ -117,6 +134,7 @@ function popup(h) {
   ${s && s.notes ? `<p><i>School notes:</i> ${esc(String(s.notes).slice(0, 140))}${String(s.notes).length > 140 ? "…" : ""}</p>` : ""}
   <p style="opacity:.75">Listed ${esc(fmtDate(h.listed))}${h.status && h.status !== "available" ? " · <b>" + esc(h.status) + "</b>" : ""}</p>
   ${h.statusNote ? `<p><i>${esc(h.statusNote)}</i></p>` : ""}
+  ${gone(h) && daysTxt(h) ? `<p>On the market for <b>${esc(daysTxt(h))}</b></p>` : ""}
   <div class="saved" data-saved="${esc(h.id)}"></div>
   <a class="go" href="${advert(h.id)}" target="_blank" rel="noopener">Open advert on Places ↗</a></div>`;
 }
@@ -143,8 +161,8 @@ function render() {
     const m = L.circleMarker([h.lat, h.lng], {renderer: dotR, pane: "homes", radius: st ? 10 : 8, color: st ? "#f2c200" : fresh ? "#e0115f" : "#ffffff", weight: st || fresh ? 3.5 : 2, dashArray: h.est === "rough" ? "1 4" : h.approx ? "3 3" : null, fillColor: col[homeCat(h)], fillOpacity: gone(h) ? 0.35 : 0.95}).addTo(dots);
     // an element, not a string: Leaflet's popup update() would reset a string and wipe the saved photos
     const pc = document.createElement("div"); pc.innerHTML = popup(h);
-    m.bindPopup(pc, {maxWidth: 300});
-    m.on("popupopen", e => loadSaved(h, e.popup));
+    m.bindPopup(pc, {maxWidth: 300, maxHeight: popMax(), autoPan: false});
+    m.on("popupopen", e => { fitPopup(e.popup); loadSaved(h, e.popup); });
     marks[h.id] = m;
   }
   const noPin = vis.filter(h => h.lat == null).length;
@@ -161,14 +179,14 @@ function render() {
 }
 function renderLets() {
   const gone2 = homes.filter(gone).sort((a, b) => String(b.statusDate || b.statusNote || "").localeCompare(String(a.statusDate || a.statusNote || "")));
-  $("lets").innerHTML = gone2.length ? `<thead><tr><th class="name">Home</th><th>Beds</th><th>Catchment</th><th>First asked</th><th>Last asked</th><th>Status</th></tr></thead><tbody>` + gone2.map(h => `<tr data-id="${esc(h.id)}"><td class="name"><span class="dot" style="background:${col[homeCat(h)]}"></span> ${esc(h.name)}</td><td>${esc(h.beds)}</td><td>${esc(h.school)}</td><td>${money(h.firstAsk || h.rent)}</td><td>${money(h.rent)}</td><td>${esc(h.statusNote || h.status)}</td></tr>`).join("") + "</tbody>" : "<tbody><tr><td>None yet. Homes appear here when they go under offer or are let.</td></tr></tbody>";
+  $("lets").innerHTML = gone2.length ? `<thead><tr><th class="name">Home</th><th>Beds</th><th>Catchment</th><th>First asked</th><th>Last asked</th><th>Time on market</th><th>Status</th></tr></thead><tbody>` + gone2.map(h => `<tr data-id="${esc(h.id)}"><td class="name"><span class="dot" style="background:${col[homeCat(h)]}"></span> ${esc(h.name)}</td><td>${esc(h.beds)}</td><td>${esc(h.school)}</td><td>${money(h.firstAsk || h.rent)}</td><td>${money(h.rent)}</td><td>${esc(daysTxt(h) || "–")}</td><td>${esc(h.statusNote || h.status)}</td></tr>`).join("") + "</tbody>" : "<tbody><tr><td>None yet. Homes appear here when they go under offer or are let.</td></tr></tbody>";
 }
 $("rows").addEventListener("click", e => {
   const s = e.target.closest("[data-star]");
   if (s) { const id = s.dataset.star; local.stars[id] = !starred(id); store.set("local", local); render(); sync(); return; }
   const n = e.target.closest(".nm"); if (!n) return;
-  const m = marks[n.parentElement.dataset.id];
-  if (m) { map.flyTo(m.getLatLng(), 15, {duration: .6}); m.openPopup(); $("map").scrollIntoView({behavior: "smooth", block: "center"}); }
+  const h0 = n.parentElement.dataset.id, m = marks[h0];
+  if (m) { map.once("moveend", () => { if (marks[h0]) marks[h0].openPopup(); }); map.flyTo(m.getLatLng(), 15, {duration: .6}); $("map").scrollIntoView({behavior: "smooth", block: "center"}); }
   else { const h = homes.find(x => String(x.id) === n.parentElement.dataset.id); if (h) open(advert(h.id), "_blank", "noopener"); }
 });
 $("lets").addEventListener("click", e => { const r = e.target.closest("[data-id]"); if (!r) return; window.open(advert(r.dataset.id), "_blank", "noopener"); });
@@ -178,6 +196,18 @@ for (const id of ["fRent", "fBeds", "fListed", "gPref", "gChk", "gWeak", "fStar"
   if (v != null) { if (el.type === "checkbox") el.checked = v; else el.value = v; }
   el.addEventListener("change", () => { store.set("f-" + id, el.type === "checkbox" ? el.checked : el.value); render(); });
 }
+// ---- minimise everything below the map, so the map fills the window
+function fold(on) {
+  if (document.body.classList.contains("big") === on) return;
+  document.body.classList.toggle("big", on); if (on) scrollTo(0, 0);
+  $("fold").textContent = on ? "▲ Show options and lists" : "▼ Minimise options and lists";
+  $("fold").setAttribute("aria-expanded", String(!on));
+  store.set("fold", on); map.invalidateSize({animate: false});
+  if (map._popup && map._popup.isOpen()) fitPopup(map._popup);
+}
+$("fold").addEventListener("click", () => fold(!document.body.classList.contains("big")));
+$("stat").addEventListener("click", e => { if (e.target.closest("a")) fold(false); });
+if (store.get("fold", false)) fold(true);
 let me = null;
 $("locate").addEventListener("click", () => {
   if (!navigator.geolocation) { $("msg").textContent = "Location isn't available on this device."; return; }
@@ -201,7 +231,7 @@ function fillSchool() {
   $("sDate").value = s.visited || ""; $("sNotes").value = s.notes || ""; dirty = false;
   $("sMsg").textContent = s.updated ? "Last saved " + fmtDate(s.updated) : "";
 }
-function pickSchool(n, scroll) { $("sSchool").value = n; fillSchool(); if (scroll) $("notes").scrollIntoView({behavior: "smooth", block: "start"}); }
+function pickSchool(n, scroll) { $("sSchool").value = n; fillSchool(); if (scroll) fold(false); if (scroll) $("notes").scrollIntoView({behavior: "smooth", block: "start"}); }
 $("sSchool").addEventListener("change", fillSchool);
 for (const id of ["sGroup", "sDate", "sNotes"]) $(id).addEventListener("input", () => { dirty = true; $("sMsg").textContent = "Not saved yet"; });
 $("sSave").addEventListener("click", () => {
