@@ -17,7 +17,7 @@ const store = {
 };
 
 let facts = {};
-let homes = [], shared = {stars:{}, schools:{}}, local = store.get("local", {stars:{}, schools:{}});
+let homes = [], sales = [], shared = {stars:{}, schools:{}}, local = store.get("local", {stars:{}, schools:{}});
 const polys = {}, marks = {};
 // merged view: local edits win when newer
 const schoolDoc = k => { const a = shared.schools[k], b = local.schools[k]; if (!a) return b; if (!b) return a; return String(b.updated || "") >= String(a.updated || "") ? b : a; };
@@ -155,6 +155,43 @@ function popup(h) {
   <a class="go" href="${advert(h.id)}" target="_blank" rel="noopener">Open advert on Places ↗</a></div>`;
 }
 const gone = h => h.status && h.status !== "available";
+// ---- houses for sale that have been hard to sell: the owners might let them (data/forsale.json)
+const SALE = "#7b3fe4";
+const r50 = n => Math.round(n / 50) * 50;
+const saleRent = h => r50(h.price * 0.045 / 12);           // recommended: about 4.5% of the asking price a year
+const saleRange = h => [r50(h.price * 0.04 / 12), r50(h.price * 0.05 / 12)];
+const marketDays = h => h.listed ? Math.max(0, daysAgo(h.listed)) : null;
+const oldAd = h => (marketDays(h) || 0) > 730;   // listed 2+ years: often an advert left up, or a seller who won't move
+const saleOrder = (a, b) => oldAd(a) - oldAd(b) || (b.empty ? 1 : 0) - (a.empty ? 1 : 0) || (b.top > b.price) - (a.top > a.price) || (marketDays(b) || 0) - (marketDays(a) || 0);
+const marketTxt = h => { const d = marketDays(h); if (d == null) return "–"; if (d < 60) return d + (d === 1 ? " day" : " days");
+  const m = Math.round(d / 30.44); return m < 24 ? m + " months" : Math.floor(m / 12) + " yr" + (m % 12 ? " " + (m % 12) + " mo" : ""); };
+function salePopup(h) {
+  const [lo, hi] = saleRange(h), f = facts[key(h.school)], s = schoolDoc(key(h.school));
+  const cut = h.top > h.price ? ` <span style="opacity:.75">(was ${money(h.top)})</span>` : "";
+  const others = (h.others || []).map(o => `<a href="${advert(o.id)}" target="_blank" rel="noopener">${esc(o.agent || "Advert")} ↗</a>`).join(", ");
+  return `<div class="pop"><p class="saletag">For sale · ask if they'd let it</p><h3>${esc(h.name)}</h3>
+  <div class="r" style="color:${SALE}">Recommended rent ~${money(saleRent(h))} pcm</div>
+  <p>Fair range ${money(lo)}–${money(hi)} (4–5% of the asking price a year). Open at about ${money(lo)}.</p>
+  <p>Asking ${money(h.price)}${cut} · on the market <b>${esc(marketTxt(h))}</b> (since ${esc(fmtDate(h.listed))})</p>
+  <p>${esc(h.beds)} bed ${esc(String(h.type || "house").toLowerCase())}${h.sqft ? " · " + Number(h.sqft).toLocaleString("en-GB") + " sq ft" : ""} · garden ${h.garden ? "mentioned" : "not mentioned"} · parking ${h.parking ? "mentioned" : "not mentioned"}</p>
+  ${h.empty ? `<p><b>Empty or no onward chain</b> (from the advert): the owners may be paying for an empty house.</p>` : ""}
+  <p><b>${esc(h.school)}</b> catchment · ${esc(homeCat(h))}</p>
+  ${f ? `<p>${esc(h.school)} school: Jersey Premium ${f.jp}% · multilingual ${f.mll5}%${f.ks2 ? " · KS2 " + esc(f.ks2) : ""}${f.secondary ? " · then " + esc(f.secondary) : ""}</p>` : ""}
+  ${s && s.notes ? `<p><i>School notes:</i> ${esc(String(s.notes).slice(0, 140))}${String(s.notes).length > 140 ? "…" : ""}</p>` : ""}
+  <p>Agent: ${esc(h.agent || "–")}${others ? " · also with " + others : ""}</p>
+  ${h.img && /^https:\/\/cdn\.places\.je\//.test(h.img) ? `<img class="simg" src="${esc(h.img)}" alt="" loading="lazy">` : ""}
+  <p style="opacity:.75">${oldAd(h) ? "<b>Listed for over 2 years:</b> the advert may have been left up, or the price is unrealistic. " : ""}Ask the agent first whether it's still for sale.</p>
+  <a class="go" href="${advert(h.id)}" target="_blank" rel="noopener">Open advert on Places ↗</a></div>`;
+}
+function saleVisible(h) {
+  if (!$("fSale").checked) return false;
+  if (saleRent(h) > Number($("fRent").value)) return false;
+  if (Number(h.beds) < Number($("fBeds").value)) return false;
+  const g = homeCat(h);
+  if (g === "Preferred" && !$("gPref").checked || g === "Check" && !$("gChk").checked || g === "Weaker (town)" && !$("gWeak").checked) return false;
+  if ($("fStar").checked && !starred(h.id)) return false;
+  return true;
+}
 // ---- one entry per home: adverts for the same home (several agents, or a re-listing) share h.master.
 // If any advert is under offer or let, the whole home counts as such, even when other agents haven't updated theirs.
 let groups = [];
@@ -211,8 +248,18 @@ function render() {
     m.on("popupopen", e => { fitPopup(e.popup); loadSaved(h, e.popup); });
     marks[h.id] = m;
   }
+  const sv = sales.filter(saleVisible).sort(saleOrder);
+  for (const h of sv) {
+    const st = starred(h.id);
+    const m = L.circleMarker([h.lat, h.lng], {renderer: dotR, pane: "homes", radius: st ? 10 : 8, color: st ? "#f2c200" : col[homeCat(h)], weight: 3.5, fillColor: SALE, fillOpacity: 0.95}).addTo(dots);
+    const pc = document.createElement("div"); pc.innerHTML = salePopup(h);
+    m.bindPopup(pc, {maxWidth: 300, maxHeight: popMax(), autoPan: false});
+    m.on("popupopen", e => { fitPopup(e.popup); const im = e.popup.getElement() && e.popup.getElement().querySelector(".simg"); if (im) im.addEventListener("load", () => fitPopup(e.popup), {once: true}); });
+    marks[h.id] = m;
+  }
+  renderSales(sv);
   const noPin = vis.filter(h => h.lat == null).length;
-  $("stat").innerHTML = `<b>${vis.length}</b> of ${groups.length} homes shown` + (noPin ? ` · <a href="#rows" style="color:#fff">${noPin} not on the map (listed below)</a>` : "");
+  $("stat").innerHTML = `<b>${vis.length}</b> of ${groups.length} homes shown` + (sv.length ? ` · <b>${sv.length}</b> for sale (could rent)` : "") + (noPin ? ` · <a href="#rows" style="color:#fff">${noPin} not on the map (listed below)</a>` : "");
   $("lh").textContent = vis.length ? "Homes, newest listing first" : "No homes match these filters";
   $("rows").innerHTML = vis.map(h => `<div class="row${gone(h) ? " gone" : ""}" data-id="${esc(h.id)}">
     <span class="dot" style="background:${col[homeCat(h)]}"></span>
@@ -223,6 +270,17 @@ function render() {
   renderSchools();
   renderLets();
 }
+function renderSales(sv) {
+  $("salesN").textContent = sales.length ? `${sv.length} of ${sales.length} shown with the filters above.` : "";
+  $("sales").innerHTML = sv.length ? `<thead><tr><th class="name">House</th><th>Beds</th><th>Catchment</th><th>Asking</th><th>On market</th><th>Rec. rent</th><th>Empty?</th><th></th></tr></thead><tbody>` + sv.map(h => `<tr data-sale="${esc(h.id)}"><td class="name"><span class="dot" style="background:${SALE};box-shadow:0 0 0 2px ${col[homeCat(h)]}"></span> ${esc(h.name)}</td><td>${esc(h.beds)}</td><td>${esc(h.school)}</td><td>${money(h.price)}${h.top > h.price ? " ↓" : ""}</td><td>${esc(marketTxt(h))}${oldAd(h) ? " <i>(check)</i>" : ""}</td><td><b>${money(saleRent(h))}</b></td><td>${h.empty ? "Yes" : ""}</td><td><button aria-label="Star" aria-pressed="${starred(h.id)}" data-sstar="${esc(h.id)}">${starred(h.id) ? "★" : "☆"}</button></td></tr>`).join("") + "</tbody>" : `<tbody><tr><td>${sales.length ? "None match the filters above (tick “For sale”, and check the rent and catchment filters)." : "No list yet: it fills in at the next weekly update."}</td></tr></tbody>`;
+}
+$("sales").addEventListener("click", e => {
+  const s = e.target.closest("[data-sstar]");
+  if (s) { local.stars[s.dataset.sstar] = !starred(s.dataset.sstar); store.set("local", local); render(); sync(); return; }
+  const r = e.target.closest("[data-sale]"); if (!r) return;
+  const m = marks[r.dataset.sale];
+  if (m) { $("map").scrollIntoView({block: "start"}); openFromList(r.dataset.sale, m.getLatLng()); }
+});
 function renderLets() {
   const gone2 = groups.filter(gone).sort((a, b) => String(b.statusDate || b.statusNote || "").localeCompare(String(a.statusDate || a.statusNote || "")));
   $("lets").innerHTML = gone2.length ? `<thead><tr><th class="name">Home</th><th>Beds</th><th>Catchment</th><th>First asked</th><th>Last asked</th><th>Time on market</th><th>Status</th></tr></thead><tbody>` + gone2.map(h => `<tr data-id="${esc(h.id)}"><td class="name"><span class="dot" style="background:${col[homeCat(h)]}"></span> ${esc(h.name)}</td><td>${esc(h.beds)}</td><td>${esc(h.school)}</td><td>${money(h.firstAsk || h.rent)}</td><td>${money(h.rent)}</td><td>${esc(daysTxt(h) || "–")}</td><td>${esc(niceNote(h.statusNote || h.status))}</td></tr>`).join("") + "</tbody>" : "<tbody><tr><td>None yet. Homes appear here when they go under offer or are let.</td></tr></tbody>";
@@ -252,7 +310,7 @@ function openFromList(id, ll) {
 }
 $("lets").addEventListener("click", e => { const r = e.target.closest("[data-id]"); if (!r) return; window.open(advert(r.dataset.id), "_blank", "noopener"); });
 $("rows").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.classList.contains("nm")) e.target.click(); });
-for (const id of ["fRent", "fBeds", "fListed", "gPref", "gChk", "gWeak", "fStar", "fGone", "lShade"]) {
+for (const id of ["fRent", "fBeds", "fListed", "gPref", "gChk", "gWeak", "fStar", "fGone", "fSale", "lShade"]) {
   const el = $(id), v = store.get("f-" + id, null);
   if (v != null) { if (el.type === "checkbox") el.checked = v; else el.value = v; }
   el.addEventListener("change", () => { store.set("f-" + id, el.type === "checkbox" ? el.checked : el.value); render(); });
@@ -351,13 +409,14 @@ async function sync(force) {
   try {
     const bust = "?t=" + Math.floor(Date.now() / 60000);
     facts = await fetch("data/schools.json" + "?t=" + Math.floor(Date.now() / 60000)).then(r => r.json()).then(d => d.schools || {}).catch(() => ({}));
-    const [enc, hs, us] = await Promise.all([
+    const [enc, hs, us, fs] = await Promise.all([
       fetch("data/catchments.txt").then(r => r.text()),
       fetch("data/homes.json" + bust, {cache: "no-store"}).then(r => r.json()),
-      fetch("data/user.json" + bust, {cache: "no-store"}).then(r => r.json()).catch(() => ({}))
+      fetch("data/user.json" + bust, {cache: "no-store"}).then(r => r.json()).catch(() => ({})),
+      fetch("data/forsale.json" + bust, {cache: "no-store"}).then(r => r.json()).catch(() => ({}))
     ]);
     drawCatchments(enc);
-    homes = hs; shared = {stars: us.stars || {}, schools: us.schools || {}};
+    homes = hs; sales = (fs && fs.homes || []).filter(h => h.lat != null && h.price); shared = {stars: us.stars || {}, schools: us.schools || {}};
     const names = Object.values(polys).map(p => p.name).sort((a, b) => a.localeCompare(b));
     $("sSchool").innerHTML = names.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("");
     pickSchool("La Moye", false);
@@ -380,11 +439,12 @@ async function checkVersion() {
 async function refreshData() {
   try {
     const bust = "?t=" + Date.now();
-    const [hs, us] = await Promise.all([
+    const [hs, us, fs] = await Promise.all([
       fetch("data/homes.json" + bust, {cache: "no-store"}).then(r => r.json()),
-      fetch("data/user.json" + bust, {cache: "no-store"}).then(r => r.json()).catch(() => null)
+      fetch("data/user.json" + bust, {cache: "no-store"}).then(r => r.json()).catch(() => null),
+      fetch("data/forsale.json" + bust, {cache: "no-store"}).then(r => r.json()).catch(() => null)
     ]);
-    homes = hs; if (us) shared = {stars: us.stars || {}, schools: us.schools || {}};
+    homes = hs; if (fs && fs.homes) sales = fs.homes.filter(h => h.lat != null && h.price); if (us) shared = {stars: us.stars || {}, schools: us.schools || {}};
     if (!dirty) fillSchool();
     render();
   } catch (e) {}

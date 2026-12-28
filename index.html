@@ -51,6 +51,7 @@ header p{margin:0;color:#c9d3ea;font-size:15px}
 <label class="chip"><input type="checkbox" id="gWeak"><span class="dot" style="background:#8b93a3"></span>Town</label>
 <label class="chip"><input type="checkbox" id="fStar">★ Starred</label>
 <label class="chip"><input type="checkbox" id="fGone">Include let / under offer</label>
+<label class="chip"><input type="checkbox" id="fSale" checked><span class="dot" style="background:#7b3fe4"></span>For sale (could rent)</label>
 </div></section>
 <style>
 #map{height:min(66vh,640px);min-height:360px}
@@ -67,6 +68,8 @@ header p{margin:0;color:#c9d3ea;font-size:15px}
 .pop .go{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;margin-top:6px;border-radius:8px;background:#0b1f4b;color:#fff!important;text-decoration:none;font-weight:700}
 .gal{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;margin:6px 0}
 .gal img{height:120px;width:auto;max-width:none;border-radius:6px;scroll-snap-align:start;flex:none}
+.pop .saletag{margin:0 0 2px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#7b3fe4}
+.pop .simg{display:block;width:100%;height:auto;max-height:150px;object-fit:cover;border-radius:6px;margin:6px 0}
 .pop .ads{margin:2px 0 6px;padding-left:18px}.pop .ads li{margin:2px 0}
 .pop details{margin:4px 0}.pop summary{cursor:pointer;font-weight:700}
 .pop .desc{max-height:180px;overflow:auto;font-size:13px;white-space:pre-line}
@@ -82,7 +85,7 @@ header p{margin:0;color:#c9d3ea;font-size:15px}
 <div id="map" role="region" aria-label="Map of school catchments and homes"></div>
 <button id="fold" type="button" aria-expanded="true">▼ Minimise options and lists</button>
 <div class="wrap below"><div class="layers"><label class="chip"><input type="checkbox" id="lShade" checked>Catchment shading</label><button id="locate" type="button">Where am I?</button></div>
-<p class="legend">Shading: green = Preferred catchment, amber = Check, grey = Town. Dots are homes in the same colours; pink ring = listed in the last 7 days; gold = starred. H = General Hospital (approx.). A dashed ring means the location is approximate: from the postcode, or guessed from the advert where the agent hid the address (dotted ring = rough guess). Tap it to see why. Tap a dot (or near one) for the home and its advert; tap a school icon for the school and its notes. Catchments from the gov.je catchment map (simplified).</p></div>
+<p class="legend">Shading: green = Preferred catchment, amber = Check, grey = Town. Dots are homes in the same colours; purple dots are houses for sale that have been hard to sell (on the market 3+ months, price cut or empty), whose owners might let them, ringed in their catchment colour; pink ring = listed in the last 7 days; gold = starred. H = General Hospital (approx.). A dashed ring means the location is approximate: from the postcode, or guessed from the advert where the agent hid the address (dotted ring = rough guess). Tap it to see why. Tap a dot (or near one) for the home and its advert; tap a school icon for the school and its notes. Catchments from the gov.je catchment map (simplified).</p></div>
 <style>
 .notes{margin-top:22px}
 .notes h2,.list h2,.sync h2{font-size:24px;margin-bottom:6px}
@@ -132,6 +135,9 @@ header p{margin:0;color:#c9d3ea;font-size:15px}
 .row.gone{opacity:.55}
 .tag{font-size:12px;font-weight:700;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px;color:#fff}
 </style>
+<section class="list wrap" id="forsale"><h2>For sale: could ask to rent</h2>
+<p class="hint">Family houses for sale with a garden and parking in the Preferred and Check catchments that have been on the market 3+ months, cut in price or are empty. Their owners might rather let than wait. Recommended rent is about 4.5% of the asking price a year (fair range 4–5%; open at the lower end). Empty houses first, then price cuts, then longest on the market; adverts over 2 years old go last. Tap a house to see it on the map. <span id="salesN"></span></p>
+<div class="scroll"><table id="sales" class="cmp"></table></div></section>
 <section class="list wrap"><h2>Let and under offer</h2>
 <p class="hint">A record of homes that have gone. Places only shows asking rents, so "last asked" is the asking rent when it went under offer, not necessarily the rent agreed.</p>
 <div class="scroll"><table id="lets" class="cmp"></table></div></section>
@@ -156,5 +162,5 @@ header p{margin:0;color:#c9d3ea;font-size:15px}
 </style>
 <div id="upd-bar" hidden><span>A new version of the app is ready.</span><button id="upd-go" type="button">Refresh</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="app.js?v=2026-12-27.5"></script>
+<script src="app.js?v=2026-12-28.1"></script>
 </body></html>

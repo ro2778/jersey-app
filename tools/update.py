@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Weekly update for the Jersey homes app.
 
-Reads Places.je (rentals), adds new homes to data/homes.json, keeps each home's
+Reads Places.je (rentals and sales), adds new homes to data/homes.json, keeps each home's
 asking-price history and status (under offer / let), and saves a copy of each
 home's description (data/details/<id>.json) and up to 8 photos (at least 4 indoor where the advert has them) (photos/<id>/N.jpg),
 so the record survives after the advert is taken down.
+It also keeps data/forsale.json: family houses for sale in the Preferred and Check catchments
+that have been hard to sell (3+ months on the market, cut 5%+, or empty), whose owners might agree to let.
 
 It does NOT judge whether a home suits the family, and it does not guess the location
 of homes whose agent hid the address: it lists those in the report for Claude to handle.
@@ -68,17 +70,21 @@ def text(h):
 
 
 def search_all():
-    out, page = {}, 1
-    while page <= 80:
-        r = get("https://places.je/api/search/properties?listingType=rent&page=%d" % page)
-        rows = (r or {}).get("data") or []
+    """Every Places listing, split into rentals and sales. Places now ignores the listingType filter and
+    returns rentals and sales mixed, so read every page (about 96 in Dec 2026) rather than a fixed number."""
+    rent, sale, page = {}, {}, 1
+    while page <= 250:
+        r = get("https://places.je/api/search/properties?listingType=rent&page=%d" % page) or {}
+        rows = r.get("data") or []
         if not rows:
             break
         for x in rows:
-            out[str(x.get("id"))] = x
+            (sale if x.get("listingType") == "FOR_SALE" else rent)[str(x.get("id"))] = x
+        if not (r.get("meta") or {}).get("has_next_page", True):
+            break
         page += 1
         time.sleep(0.3)
-    return out
+    return rent, sale
 
 
 _cache = {}
@@ -255,6 +261,128 @@ def save_details(pid, d, max_photos, dry):
     return det
 
 
+# ---- houses for sale that have been hard to sell: owners may agree to let them (data/forsale.json)
+FORSALE = os.path.join(ROOT, "data", "forsale.json")
+SALE_MIN, SALE_MAX = 450000, 1200000   # roughly £1,700-£4,500 a month at 4-5% of the price a year
+SALE_BEDS = (3, 5)
+SALE_STALE_DAYS, SALE_CUT = 90, 5      # on the market 3+ months, or cut by 5%+, or empty
+MANUAL_SALE = {68665}                  # Richmond, La Route de la Haule: picked by hand (no garden, rented parking)
+EMPTY = re.compile(r"\bvacant\b|no onward chain|chain[- ]free|no chain|immediate possession|\bempty\b", re.I)
+GARDEN = re.compile(r"garden|grounds|lawn", re.I)
+FTB = re.compile(r"first[- ]time buyer|share transfer", re.I)
+
+
+def sale_name(s):
+    """The advert's title, unless it's a sales line ("Detached 3 bedroom ...") rather than a name."""
+    t, a = (s.get("title") or "").strip(), (s.get("addressLine1") or "").strip()
+    if a and (not t or len(t) > 45 or re.search(r"\bbed(room)?s?\b", t, re.I)):
+        t = a + (", " + s["addressLine2"] if s.get("addressLine2") and len(a) < 25 else "")
+    return (t or "House")[:60]
+
+
+def sale_flags(d):
+    body = " ".join([text(d.get("description")), " ".join(text(f) for f in (d.get("features") or []))])
+    return {"empty": bool(EMPTY.search(body)), "garden": bool(GARDEN.search(body)),
+            "parking": bool(PARK_YES.search(body)) and not PARK_NO.search(body), "ftb": bool(FTB.search(body)),
+            "sqft": d.get("floor_area_sqft"), "parish": (d.get("address") or {}).get("parish"),
+            "hist": [[p.get("from_date"), p.get("price")] for p in (d.get("price_history") or []) if p.get("price")],
+            "sibs": [{"id": int(x["id"]), "agent": x.get("agentName"), "price": x.get("price")} for x in (d.get("sibling_listings") or [])
+                     if x.get("listingType") == "FOR_SALE" and x.get("publicationStatus", "PUBLISHED") == "PUBLISHED"]}
+
+
+def update_forsale(sales, homes, ug, rep, dry):
+    try:
+        old = json.load(open(FORSALE))
+    except Exception:
+        old = {}
+    seen = old.get("checked", {})          # per advert: catchment and advert flags, so they aren't fetched every week
+    prev = {str(h["id"]): h for h in old.get("homes", [])}
+    rented = {str(x["id"]) for h in homes for x in (h.get("forSale") or [])} | {str(h.get("master")) for h in homes if h.get("master")}
+    day = dt.date.today()
+    picked = {}
+    manual_m = {str(sales[str(i)].get("masterPropertyId")) for i in MANUAL_SALE if str(i) in sales and sales[str(i)].get("masterPropertyId")}
+    for pid, s in sales.items():
+        manual = int(pid) in MANUAL_SALE or str(s.get("masterPropertyId")) in manual_m
+        price, beds = s.get("price") or 0, s.get("bedrooms") or 0
+        if not manual and (s.get("isCommercial") or s.get("propertyType") not in ("HOUSE", "BUNGALOW")
+                           or not SALE_BEDS[0] <= beds <= SALE_BEDS[1] or not SALE_MIN <= price <= SALE_MAX):
+            continue
+        lat, lng = s.get("latitude"), s.get("longitude")
+        if not lat or not lng:
+            continue
+        if pid in rented or str(s.get("masterPropertyId")) in rented:
+            continue  # its owners already advertise it to rent: it's on the map as a rental
+        c = seen.get(pid) or {}
+        if "school" not in c:
+            try:
+                sch = catchment(lat, lng)
+            except Exception as e:
+                rep["errors"].append("sale catchment %s: %s" % (pid, e)); continue
+            c["raw"], c["school"] = sch, (NICE.get(sch, sch) if sch else None)
+            seen[pid] = c
+            time.sleep(0.1)
+        cat = group(c.get("raw") or "", ug) if c.get("raw") else None
+        if not manual and cat not in ("Preferred", "Check"):
+            continue
+        if "sibs" not in c:
+            try:
+                d = detail(pid)
+            except Exception as e:
+                rep["errors"].append("sale detail %s: %s" % (pid, e)); continue
+            if not d:
+                continue
+            c.update(sale_flags(d)); seen[pid] = c
+            time.sleep(0.15)
+        title = s.get("title") or ""
+        if not manual and (c.get("ftb") or not (c.get("garden") and c.get("parking")) or re.search(r"\b(apartment|flat|maisonette)\b", title, re.I)):
+            continue
+        listed = str(s.get("originallyListedAt") or s.get("listedAt") or "")[:10]
+        p0 = prev.get(pid) or {}
+        hist = p0.get("priceHistory") or sorted(c.get("hist") or []) or [[listed, price]]
+        if hist[-1][1] != price:
+            hist = hist + [[today(), price]]
+            if p0:
+                rep.setdefault("salePriceChanges", []).append({"id": int(pid), "name": p0.get("name"), "from": hist[-2][1], "to": price})
+        top = max(p[1] for p in hist)
+        cut = round(100 * (top - price) / top, 1) if top else 0
+        try:
+            days = (day - dt.date.fromisoformat(listed)).days
+        except ValueError:
+            days = 0
+        if not manual and not (days >= SALE_STALE_DAYS or cut >= SALE_CUT or c.get("empty")):
+            continue
+        h = {"id": int(pid), "master": s.get("masterPropertyId"), "name": sale_name(s),
+             "parish": c.get("parish"), "type": (s.get("propertyType") or "").title(), "beds": beds, "price": price, "top": top,
+             "priceHistory": hist, "listed": listed, "school": c["school"], "cat": cat, "lat": round(float(lat), 5), "lng": round(float(lng), 5),
+             "agent": s.get("agentName"), "empty": c.get("empty"), "garden": c.get("garden"), "parking": c.get("parking"),
+             "sqft": c.get("sqft"), "img": s.get("imageUrl"), "added": p0.get("added") or today()}
+        if manual:
+            h["pick"] = True
+        k = str(h["master"] or pid)
+        if k in picked:  # same house with several agents: keep the longest-running advert, list the others
+            a, b = picked[k], h
+            first, other = (a, b) if a["listed"] <= b["listed"] else (b, a)
+            first.setdefault("others", []).append({"id": other["id"], "agent": other["agent"], "price": other["price"]})
+            first["others"] += other.get("others", [])
+            first["pick"] = a.get("pick") or b.get("pick")
+            picked[k] = first
+        else:
+            picked[k] = h
+    out = sorted(picked.values(), key=lambda h: h["listed"])
+    for h in out:  # other agents advertising the same house (Places' search shows only one advert per house)
+        o = [x for x in (seen.get(str(h["id"])) or {}).get("sibs") or [] if x["id"] != h["id"]]
+        if o:
+            h["others"] = o
+        else:
+            h.pop("others", None)
+    now = {str(h["id"]) for h in out}
+    rep["saleNew"] = [{"id": h["id"], "name": h["name"], "price": h["price"], "school": h["school"]} for h in out if str(h["id"]) not in prev]
+    rep["saleGone"] = [{"id": int(k), "name": v.get("name")} for k, v in prev.items() if k not in now]
+    rep["saleCount"] = len(out)
+    if not dry:
+        json.dump({"updated": today(), "homes": out, "checked": seen}, open(FORSALE, "w"), ensure_ascii=False, indent=0)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=8)
@@ -271,8 +399,9 @@ def main():
         ug = {}
     rep = {"date": today(), "new": [], "extraAdverts": [], "needsLocation": [], "statusChanges": [], "priceChanges": [], "detailsSaved": 0, "errors": []}
 
-    search = search_all()
+    search, sales = search_all()
     rep["searchCount"] = len(search)
+    rep["saleSearchCount"] = len(sales)
     cutoff = (dt.date.today() - dt.timedelta(days=a.days)).isoformat()
 
     # 1. new homes
@@ -432,6 +561,9 @@ def main():
         except Exception as e:
             rep["errors"].append("save %s: %s" % (h["id"], e))
     rep["stillToSave"] = sum(1 for h in homes if not h.get("saved"))
+
+    # 4. houses for sale that might be let instead
+    update_forsale(sales, homes, ug, rep, a.dry_run)
 
     if not a.dry_run:
         json.dump(homes, open(HOMES, "w"), ensure_ascii=False, indent=0)

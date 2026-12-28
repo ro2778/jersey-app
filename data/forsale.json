@@ -1,0 +1,7294 @@
+{
+"updated": "2026-12-28",
+"homes": [
+{
+"id": 68197,
+"master": 66281,
+"name": "8 Le Clos du Val, Vallee de St Pierre",
+"parish": "St. Lawrence",
+"type": "House",
+"beds": 3,
+"price": 739000,
+"top": 739000,
+"priceHistory": [
+[
+"2026-09-30",
+739000
+]
+],
+"listed": "2020-05-13",
+"school": "Bel Royal",
+"cat": "Check",
+"lat": 49.20041,
+"lng": -2.14911,
+"agent": "Indigo Estates",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1123,
+"img": "https://cdn.places.je/properties/68197/photo/1790747257317-97f82d8a-bd6b-4b24-a37c-d4c45a5fabcb.png",
+"added": "2026-12-28"
+},
+{
+"id": 66620,
+"master": 66603,
+"name": "9 Priory Farm",
+"parish": "St Clement",
+"type": "House",
+"beds": 3,
+"price": 759000,
+"top": 789000,
+"priceHistory": [
+[
+"2026-07-21",
+789000
+],
+[
+"2026-12-28",
+759000
+]
+],
+"listed": "2022-02-18",
+"school": "St Clement's",
+"cat": "Check",
+"lat": 49.17134,
+"lng": -2.06521,
+"agent": "Indigo Estates",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1278,
+"img": "https://cdn.places.je/properties/66620/photo/1784653230533-428a41da-71bd-4e7d-8160-41091c7bfde6.png",
+"added": "2026-12-28"
+},
+{
+"id": 36780,
+"master": 36780,
+"name": "2 Seftona, La Rue De La Fosse Au Bois",
+"parish": "St Ouen",
+"type": "House",
+"beds": 3,
+"price": 690000,
+"top": 690000,
+"priceHistory": [
+[
+"2023-08-25",
+690000
+]
+],
+"listed": "2023-08-25",
+"school": "St Mary's",
+"cat": "Preferred",
+"lat": 49.23429,
+"lng": -2.20325,
+"agent": "Pinnacle Estates",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1141,
+"img": "https://cdn.places.je/properties/36780/photo/1784652620164-9997ff6a-a044-4e4c-baaf-a1734961d86c.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 48671,
+"master": 48671,
+"name": "Le Clos D'avoine",
+"parish": "St Brelade",
+"type": "House",
+"beds": 3,
+"price": 790000,
+"top": 790000,
+"priceHistory": [
+[
+"2024-06-10",
+790000
+]
+],
+"listed": "2024-06-10",
+"school": "La Moye",
+"cat": "Preferred",
+"lat": 49.18068,
+"lng": -2.21812,
+"agent": "Benest Estates",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1399,
+"img": "https://cdn.places.je/properties/48671/photo/1784653084288-7ae1bc44-860f-4281-be3f-5910a0465f79.JPG",
+"added": "2026-12-28"
+},
+{
+"id": 49310,
+"master": 49310,
+"name": "Magnolia Cottage",
+"parish": "Trinity",
+"type": "House",
+"beds": 3,
+"price": 880000,
+"top": 880000,
+"priceHistory": [
+[
+"2024-06-28",
+880000
+]
+],
+"listed": "2024-06-28",
+"school": "Trinity",
+"cat": "Preferred",
+"lat": 49.2314,
+"lng": -2.09245,
+"agent": "Gaudin & Co",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1119,
+"img": "https://cdn.places.je/properties/49310/photo/1790743418895-3c2b4c7a-c4ca-41fc-bbc9-bf11dc30c871.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 51517,
+"master": 51517,
+"name": "La Route De Maufant",
+"parish": "St Saviour",
+"type": "House",
+"beds": 3,
+"price": 659000,
+"top": 659000,
+"priceHistory": [
+[
+"2024-10-04",
+659000
+]
+],
+"listed": "2024-10-04",
+"school": "St Martin's",
+"cat": "Preferred",
+"lat": 49.21264,
+"lng": -2.06558,
+"agent": "Troys",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1376,
+"img": "https://cdn.places.je/properties/51517/photo/1784657178322-c1468e80-1a61-4729-8307-45e9b3fe5f63.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 52635,
+"master": 52635,
+"name": "La Rue Des Canons",
+"parish": "St Helier",
+"type": "House",
+"beds": 5,
+"price": 1150000,
+"top": 1150000,
+"priceHistory": [
+[
+"2024-11-28",
+1150000
+]
+],
+"listed": "2024-11-28",
+"school": "d'Auvergne",
+"cat": "Preferred",
+"lat": 49.20144,
+"lng": -2.1144,
+"agent": "Livingroom",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 2212,
+"img": "https://cdn.places.je/properties/52635/photo/1784626579427-b32d3bba-217c-47cc-93b2-e0d2904805b3.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 53330,
+"master": 53330,
+"name": "1 Fremont Perle, St John",
+"parish": "St John",
+"type": "House",
+"beds": 5,
+"price": 725000,
+"top": 725000,
+"priceHistory": [
+[
+"2026-10-02",
+725000
+]
+],
+"listed": "2025-01-18",
+"school": "St John's",
+"cat": "Preferred",
+"lat": 49.24485,
+"lng": -2.13471,
+"agent": "Reside",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1609,
+"img": "https://cdn.places.je/properties/53330/photo/1790941524267-bac74667-94fe-49ab-ad3d-6fd57e71dd8d.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 54056,
+"master": 54056,
+"name": "Spacious 3 Bed 3 Bath Townhouse, Princes Tower Road, Belvede",
+"parish": "St Saviour",
+"type": "House",
+"beds": 3,
+"price": 835000,
+"top": 835000,
+"priceHistory": [
+[
+"2025-02-19",
+835000
+]
+],
+"listed": "2025-02-19",
+"school": "St Saviour's",
+"cat": "Check",
+"lat": 49.1976,
+"lng": -2.07704,
+"agent": "Rockproperty",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": null,
+"img": "https://cdn.places.je/properties/54056/photo/1784626184109-7963bdc4-837f-48a6-a94c-84509c396941.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 54513,
+"master": 54513,
+"name": "131, Les Quennevais Park",
+"parish": "St. Brelade",
+"type": "House",
+"beds": 5,
+"price": 950000,
+"top": 950000,
+"priceHistory": [
+[
+"2025-03-11",
+950000
+]
+],
+"listed": "2025-03-11",
+"school": "La Moye",
+"cat": "Preferred",
+"lat": 49.19243,
+"lng": -2.20274,
+"agent": "Hiizzy",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1572,
+"img": "https://cdn.places.je/properties/54513/photo/1784652848232-1d30d0c1-bb68-48cf-baef-6305756b3ed3.bin",
+"added": "2026-12-28"
+},
+{
+"id": 65541,
+"master": 65541,
+"name": "Primavera, Les Grands Vaux",
+"parish": "St Saviour",
+"type": "House",
+"beds": 3,
+"price": 650000,
+"top": 665000,
+"priceHistory": [
+[
+"2026-07-21",
+665000
+],
+[
+"2026-11-22",
+650000
+]
+],
+"listed": "2025-07-23",
+"school": "Grands Vaux",
+"cat": "Check",
+"lat": 49.19875,
+"lng": -2.09586,
+"agent": "Bricks & Mortar",
+"empty": true,
+"garden": true,
+"parking": true,
+"sqft": 1184,
+"img": "https://cdn.places.je/properties/65541/photo/1784626034627-fee9f326-c479-4be4-976d-6f71f7857aac.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 58388,
+"master": 58388,
+"name": "4 The Vineries",
+"parish": "St. Saviour",
+"type": "House",
+"beds": 4,
+"price": 825000,
+"top": 825000,
+"priceHistory": [
+[
+"2025-08-10",
+825000
+]
+],
+"listed": "2025-08-10",
+"school": "St Martin's",
+"cat": "Preferred",
+"lat": 49.21113,
+"lng": -2.06493,
+"agent": "Gaudin & Co",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1819,
+"img": "https://cdn.places.je/properties/58388/photo/1784626437888-a44e774a-3a2c-40e9-9654-6f5654831bd5.JPG",
+"added": "2026-12-28"
+},
+{
+"id": 59585,
+"master": 59585,
+"name": "1 Carteret Farm, La Rue de Grouville",
+"parish": "Grouville",
+"type": "House",
+"beds": 3,
+"price": 845000,
+"top": 845000,
+"priceHistory": [
+[
+"2025-09-20",
+845000
+]
+],
+"listed": "2025-09-20",
+"school": "Grouville",
+"cat": "Preferred",
+"lat": 49.18595,
+"lng": -2.05281,
+"agent": "Pinnacle Estates",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1354,
+"img": "https://cdn.places.je/properties/59585/photo/1784652628864-d002557d-1987-4848-997f-273e62f05fb3.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 60792,
+"master": 60792,
+"name": "29 Priory Farm, St Clement",
+"parish": "St. Clement",
+"type": "House",
+"beds": 3,
+"price": 749000,
+"top": 749000,
+"priceHistory": [
+[
+"2026-11-20",
+749000
+]
+],
+"listed": "2025-11-12",
+"school": "St Clement's",
+"cat": "Check",
+"lat": 49.17166,
+"lng": -2.0638,
+"agent": "Gaudin & Co",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1109,
+"img": "https://cdn.places.je/properties/60792/photo/1795149827395-714a4665-0c15-443c-a207-be287bbb94c5.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 60994,
+"master": 63884,
+"name": "La Rue Du Crocquet",
+"parish": "St Brelade",
+"type": "House",
+"beds": 3,
+"price": 875000,
+"top": 875000,
+"priceHistory": [
+[
+"2025-11-22",
+875000
+]
+],
+"listed": "2025-11-22",
+"school": "Mont Nicolle",
+"cat": "Preferred",
+"lat": 49.18849,
+"lng": -2.17057,
+"agent": "Pinnacle Estates",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 2165,
+"img": "https://cdn.places.je/properties/60994/photo/1784652629254-a7025fca-3aaa-4905-aa5e-2e00b43de155.jpg",
+"added": "2026-12-28",
+"others": [
+{
+"id": 57050,
+"agent": "Knight Frank Jersey",
+"price": 875000
+}
+]
+},
+{
+"id": 61221,
+"master": 59580,
+"name": "1 Montrose Villas, St Lawrence",
+"parish": "St Lawrence",
+"type": "House",
+"beds": 5,
+"price": 850000,
+"top": 850000,
+"priceHistory": [
+[
+"2025-11-28",
+850000
+]
+],
+"listed": "2025-11-28",
+"school": "Bel Royal",
+"cat": "Check",
+"lat": 49.19844,
+"lng": -2.14309,
+"agent": "Fine & Country",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 2001,
+"img": "https://cdn.places.je/properties/61221/photo/1783680780435-034e6e75-f534-4781-935e-1c912734e5c6.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 61656,
+"master": 61656,
+"name": "Brighton Lodge, Brighton Lodge",
+"parish": "St. Helier",
+"type": "House",
+"beds": 3,
+"price": 949000,
+"top": 949000,
+"priceHistory": [
+[
+"2025-12-11",
+949000
+]
+],
+"listed": "2025-12-11",
+"school": "d'Auvergne",
+"cat": "Preferred",
+"lat": 49.20028,
+"lng": -2.11183,
+"agent": "Hunt Estates",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 2013,
+"img": "https://cdn.places.je/properties/61656/photo/1796601721205-c8828953-cf73-43fb-83a3-bf30fc405505.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 62455,
+"master": 62455,
+"name": "La Grande Route De St. Laurant",
+"parish": "St Lawrence",
+"type": "House",
+"beds": 3,
+"price": 720000,
+"top": 720000,
+"priceHistory": [
+[
+"2026-01-29",
+720000
+]
+],
+"listed": "2026-01-29",
+"school": "St Lawrence",
+"cat": "Preferred",
+"lat": 49.22108,
+"lng": -2.14141,
+"agent": "Livingroom",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 872,
+"img": "https://cdn.places.je/properties/62455/photo/1784626376052-4e1c95da-baa5-4b5f-8aca-db78b7ca5420.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 62753,
+"master": 62753,
+"name": "Netherfield, Les Grands Vaux",
+"parish": "St Helier",
+"type": "House",
+"beds": 3,
+"price": 795000,
+"top": 795000,
+"priceHistory": [
+[
+"2026-02-11",
+795000
+]
+],
+"listed": "2026-02-11",
+"school": "Grands Vaux",
+"cat": "Check",
+"lat": 49.20111,
+"lng": -2.09372,
+"agent": "Knight Frank Jersey",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1270,
+"img": "https://cdn.places.je/properties/62753/photo/1784653304766-3ec21c63-b78e-4aba-8789-5ff824d05a3a.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 62998,
+"master": 61571,
+"name": "2 Vallambrosa, St Peter",
+"parish": "St Peter",
+"type": "House",
+"beds": 4,
+"price": 995000,
+"top": 995000,
+"priceHistory": [
+[
+"2026-02-26",
+995000
+]
+],
+"listed": "2026-02-26",
+"school": "St Peter's",
+"cat": "Preferred",
+"lat": 49.20374,
+"lng": -2.16851,
+"agent": "Le Rossignol Estates",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1645,
+"img": "https://cdn.places.je/properties/62998/photo/1785154592102-13576e47-d2c7-4e5a-a379-144f3764a6d7.jpg",
+"added": "2026-12-28",
+"others": [
+{
+"id": 61571,
+"agent": "Hunt Estates",
+"price": 995000
+}
+]
+},
+{
+"id": 63187,
+"master": 63187,
+"name": "Les Pieces",
+"parish": "St Martin",
+"type": "House",
+"beds": 3,
+"price": 675000,
+"top": 675000,
+"priceHistory": [
+[
+"2026-02-28",
+675000
+]
+],
+"listed": "2026-02-28",
+"school": "St Martin's",
+"cat": "Preferred",
+"lat": 49.23103,
+"lng": -2.05588,
+"agent": "Broadlands",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1348,
+"img": "https://cdn.places.je/properties/63187/photo/1784626134561-348674b9-9b54-4ec2-9089-e669c974f83d.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 63182,
+"master": 63182,
+"name": "Manor Park Road",
+"parish": "St Helier",
+"type": "House",
+"beds": 3,
+"price": 715000,
+"top": 715000,
+"priceHistory": [
+[
+"2026-02-28",
+715000
+]
+],
+"listed": "2026-02-28",
+"school": "d'Auvergne",
+"cat": "Preferred",
+"lat": 49.19925,
+"lng": -2.10879,
+"agent": "Broadlands",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1303,
+"img": "https://cdn.places.je/properties/63182/photo/1784626129222-60e40bcf-3477-4c1b-94ad-a69451501ab2.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 63391,
+"master": 64018,
+"name": "Old Post Office Cottage, La Route De Beaumont",
+"parish": "St Peter",
+"type": "House",
+"beds": 3,
+"price": 699000,
+"top": 699000,
+"priceHistory": [
+[
+"2026-09-29",
+699000
+]
+],
+"listed": "2026-03-06",
+"school": "St Peter's",
+"cat": "Preferred",
+"lat": 49.21279,
+"lng": -2.18176,
+"agent": "Fine & Country",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1331,
+"img": "https://cdn.places.je/properties/63391/photo/1783680772442-21d458a6-e0dd-4de5-b05d-81d0a1d26ab3.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 63656,
+"master": 63656,
+"name": "Aum Saraga, Bagatelle Road, St. Saviour",
+"parish": "St Saviour",
+"type": "House",
+"beds": 3,
+"price": 735000,
+"top": 735000,
+"priceHistory": [
+[
+"2026-10-04",
+735000
+]
+],
+"listed": "2026-03-18",
+"school": "St Saviour's",
+"cat": "Check",
+"lat": 49.19563,
+"lng": -2.08287,
+"agent": "Atelier",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1442,
+"img": "https://cdn.places.je/properties/63656/photo/1784901275075-be77703b-0e39-42c4-834b-1daf6a9436b2.webp",
+"added": "2026-12-28"
+},
+{
+"id": 63694,
+"master": 63694,
+"name": "La Caumine, La Caumine",
+"parish": "St. Helier",
+"type": "House",
+"beds": 4,
+"price": 1150000,
+"top": 1150000,
+"priceHistory": [
+[
+"2026-10-20",
+1150000
+]
+],
+"listed": "2026-03-19",
+"school": "d'Auvergne",
+"cat": "Preferred",
+"lat": 49.2029,
+"lng": -2.11592,
+"agent": "Property Store Jersey",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": null,
+"img": "https://cdn.places.je/properties/63694/photo/1784652543735-7842f13e-f95c-4944-b3c4-3352f3277ade.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 63990,
+"master": 70782,
+"name": "8 Le Clos de la Fontaine",
+"parish": "St. Peter",
+"type": "House",
+"beds": 3,
+"price": 740000,
+"top": 740000,
+"priceHistory": [
+[
+"2026-04-03",
+740000
+]
+],
+"listed": "2026-04-03",
+"school": "St Peter's",
+"cat": "Preferred",
+"lat": 49.2084,
+"lng": -2.17428,
+"agent": "Indigo Estates",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1136,
+"img": "https://cdn.places.je/properties/63990/photo/1795240046619-5b882da2-e041-4988-9934-be43ecce537e.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 64222,
+"master": 64222,
+"name": "Samarra, St Saviour",
+"parish": "St Saviour",
+"type": "House",
+"beds": 4,
+"price": 545000,
+"top": 545000,
+"priceHistory": [
+[
+"2026-04-14",
+545000
+]
+],
+"listed": "2026-04-14",
+"school": "Grands Vaux",
+"cat": "Check",
+"lat": 49.19853,
+"lng": -2.0914,
+"agent": "Le Rossignol Estates",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1245,
+"img": "https://cdn.places.je/properties/64222/photo/1785154621249-7cb3cf82-6de5-46b0-b8d6-12c592e478c2.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 64282,
+"master": 64282,
+"name": "64 Belvedere",
+"parish": "St Saviour",
+"type": "House",
+"beds": 4,
+"price": 1195000,
+"top": 1195000,
+"priceHistory": [
+[
+"2026-04-16",
+1195000
+]
+],
+"listed": "2026-04-16",
+"school": "St Saviour's",
+"cat": "Check",
+"lat": 49.19688,
+"lng": -2.07688,
+"agent": "Broadlands",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 2193,
+"img": "https://cdn.places.je/properties/64282/photo/1784626089494-b6bc8151-4169-4dbf-add6-ce572ee7ffe2.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 64634,
+"master": 64634,
+"name": "La Cremerie, St Saviour",
+"parish": "St Saviour",
+"type": "House",
+"beds": 3,
+"price": 725000,
+"top": 725000,
+"priceHistory": [
+[
+"2026-08-05",
+725000
+]
+],
+"listed": "2026-05-07",
+"school": "Grands Vaux",
+"cat": "Check",
+"lat": 49.20645,
+"lng": -2.08101,
+"agent": "Le Rossignol Estates",
+"empty": true,
+"garden": true,
+"parking": true,
+"sqft": 1015,
+"img": "https://cdn.places.je/properties/64634/photo/1785154619913-68b27435-85d4-4bc4-9b2d-b22a93725a28.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 64881,
+"master": 64881,
+"name": "3 Longfields La Route Du Petit Clos",
+"parish": "St Helier",
+"type": "House",
+"beds": 3,
+"price": 825000,
+"top": 825000,
+"priceHistory": [
+[
+"2026-10-19",
+825000
+]
+],
+"listed": "2026-05-15",
+"school": "d'Auvergne",
+"cat": "Preferred",
+"lat": 49.20571,
+"lng": -2.10543,
+"agent": "Slomans",
+"empty": true,
+"garden": true,
+"parking": true,
+"sqft": 1258,
+"img": "https://cdn.places.je/properties/64881/photo/1784626231535-0cc28029-4134-49eb-9066-f6cbec4fc305.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 64903,
+"master": 64903,
+"name": "2 Clos de Macon",
+"parish": "St Ouen",
+"type": "House",
+"beds": 3,
+"price": 625000,
+"top": 650000,
+"priceHistory": [
+[
+"2026-08-11",
+650000
+],
+[
+"2026-12-04",
+625000
+]
+],
+"listed": "2026-05-16",
+"school": "St Mary's",
+"cat": "Preferred",
+"lat": 49.23871,
+"lng": -2.18181,
+"agent": "Broadlands",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 976,
+"img": "https://cdn.places.je/properties/64903/photo/1784626131437-a76760ba-0923-4813-bb27-6c6d62b31342.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 64893,
+"master": 64893,
+"name": "8 La Tourelle, La Route Des Cotes Du Nord",
+"parish": "Trinity",
+"type": "House",
+"beds": 4,
+"price": 1195000,
+"top": 1195000,
+"priceHistory": [
+[
+"2026-05-16",
+1195000
+]
+],
+"listed": "2026-05-16",
+"school": "Trinity",
+"cat": "Preferred",
+"lat": 49.2375,
+"lng": -2.06173,
+"agent": "Prestige Properties",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": null,
+"img": "https://cdn.places.je/properties/64893/photo/1784626007102-5567a1a2-4bcb-473c-a217-85ac1809cde4.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 64938,
+"master": 64938,
+"name": "Malta House, Farmhouse in St. John.",
+"parish": "St John",
+"type": "House",
+"beds": 5,
+"price": 1175000,
+"top": 1175000,
+"priceHistory": [
+[
+"2026-05-20",
+1175000
+]
+],
+"listed": "2026-05-20",
+"school": "St John's",
+"cat": "Preferred",
+"lat": 49.24566,
+"lng": -2.13205,
+"agent": "Le Rossignol Estates",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 2847,
+"img": "https://cdn.places.je/properties/64938/photo/1785154605682-67bb4e3d-b8e9-4aac-ab33-1ad47eb15b82.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 65136,
+"master": 65136,
+"name": "Shirbarry, St Clement",
+"parish": "St Clement",
+"type": "House",
+"beds": 4,
+"price": 999000,
+"top": 999000,
+"priceHistory": [
+[
+"2026-05-29",
+999000
+]
+],
+"listed": "2026-05-29",
+"school": "St Clement's",
+"cat": "Check",
+"lat": 49.16973,
+"lng": -2.07397,
+"agent": "Hunt Estates",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1668,
+"img": "https://cdn.places.je/properties/65136/photo/1797552204664-a40f863d-9154-41f6-9828-2f015cd25dd5.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 65182,
+"master": 65182,
+"name": "Windmill Cottage, Les Chenolles",
+"parish": "St Peter",
+"type": "House",
+"beds": 3,
+"price": 885000,
+"top": 885000,
+"priceHistory": [
+[
+"2026-06-02",
+885000
+]
+],
+"listed": "2026-06-02",
+"school": "St Mary's",
+"cat": "Preferred",
+"lat": 49.23336,
+"lng": -2.18384,
+"agent": "Fine & Country",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1965,
+"img": "https://cdn.places.je/properties/65182/photo/1783680782104-29f6cc2b-f8ab-477a-a4e7-8e37d5dfc68f.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 63444,
+"master": 63444,
+"name": "No. 1 Isla Villas, St. Saviour’s Hill",
+"parish": "St Saviour",
+"type": "House",
+"beds": 4,
+"price": 1150000,
+"top": 1299000,
+"priceHistory": [
+[
+"2026-08-13",
+1299000
+],
+[
+"2026-09-29",
+1150000
+]
+],
+"listed": "2026-06-03",
+"school": "St Saviour's",
+"cat": "Check",
+"lat": 49.19705,
+"lng": -2.08594,
+"agent": "Atelier",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 3620,
+"img": "https://cdn.places.je/properties/63444/photo/1784901274535-f224d60c-a6b8-4c4e-8c23-1f84836685a0.webp",
+"added": "2026-12-28"
+},
+{
+"id": 65816,
+"master": 65816,
+"name": "Cape View - House Five",
+"parish": "Trinity",
+"type": "House",
+"beds": 3,
+"price": 985000,
+"top": 985000,
+"priceHistory": [
+[
+"2026-07-21",
+985000
+]
+],
+"listed": "2026-06-10",
+"school": "Trinity",
+"cat": "Preferred",
+"lat": 49.21522,
+"lng": -2.11339,
+"agent": "Gaudin & Co",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1216,
+"img": "https://cdn.places.je/properties/65816/photo/1791240225248-061a4581-4296-4aae-b265-ef0b30ae152d.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 65373,
+"master": 65373,
+"name": "Le Mont de la Hague",
+"parish": "St Peter",
+"type": "House",
+"beds": 3,
+"price": 1095000,
+"top": 1195000,
+"priceHistory": [
+[
+"2026-07-06",
+1195000
+],
+[
+"2026-10-08",
+1150000
+],
+[
+"2026-12-18",
+1095000
+]
+],
+"listed": "2026-06-25",
+"school": "St Peter's",
+"cat": "Preferred",
+"lat": 49.21712,
+"lng": -2.17757,
+"agent": "Benest Estates",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 2314,
+"img": "https://cdn.places.je/properties/65373/photo/1790734126421-0e3bde37-3d7b-4897-bca2-5255dfab077b.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 66671,
+"master": 66671,
+"name": "3 Balcon Terrace, Palace Close",
+"parish": "St Saviour",
+"type": "House",
+"beds": 3,
+"price": 665000,
+"top": 680000,
+"priceHistory": [
+[
+"2026-07-21",
+680000
+],
+[
+"2026-10-21",
+665000
+]
+],
+"listed": "2026-06-30",
+"school": "St Saviour's",
+"cat": "Check",
+"lat": 49.18805,
+"lng": -2.0876,
+"agent": "Knight Frank Jersey",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1087,
+"img": "https://cdn.places.je/properties/66671/photo/1784653322521-b2637297-4faa-4440-a01c-0bd69c642a26.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 67127,
+"master": 67132,
+"name": "Virginia, St Saviour",
+"parish": "St Saviour",
+"type": "House",
+"beds": 4,
+"price": 765000,
+"top": 765000,
+"priceHistory": [
+[
+"2026-10-13",
+765000
+]
+],
+"listed": "2026-07-03",
+"school": "Grands Vaux",
+"cat": "Check",
+"lat": 49.19791,
+"lng": -2.09451,
+"agent": "Le Rossignol Estates",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1330,
+"img": "https://cdn.places.je/properties/67127/photo/1785154623600-526c6b63-22de-4246-b9c0-d5a46094a8c7.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 67144,
+"master": 67149,
+"name": "Primavera, St Brelade",
+"parish": "St Brelade",
+"type": "House",
+"beds": 3,
+"price": 875000,
+"top": 875000,
+"priceHistory": [
+[
+"2026-07-03",
+875000
+]
+],
+"listed": "2026-07-03",
+"school": "Mont Nicolle",
+"cat": "Preferred",
+"lat": 49.18873,
+"lng": -2.19574,
+"agent": "Le Rossignol Estates",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1275,
+"img": "https://cdn.places.je/properties/67144/photo/1785154634803-286fa983-b340-4efb-84d0-563380e519d0.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 67217,
+"master": 67222,
+"name": "21 Le Clos de la Ville",
+"parish": "St. Helier",
+"type": "House",
+"beds": 3,
+"price": 755000,
+"top": 765000,
+"priceHistory": [
+[
+"2026-07-28",
+765000
+],
+[
+"2026-09-12",
+755000
+]
+],
+"listed": "2026-07-09",
+"school": "d'Auvergne",
+"cat": "Preferred",
+"lat": 49.19931,
+"lng": -2.1147,
+"agent": "Hunt Estates",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 958,
+"img": "https://cdn.places.je/properties/67217/photo/1796601904214-f710ee7b-826d-4fbc-8f76-cfe9bbc86243.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 66583,
+"master": 66583,
+"name": "La Rue de la Hauteur",
+"parish": "St Helier",
+"type": "House",
+"beds": 3,
+"price": 749950,
+"top": 799950,
+"priceHistory": [
+[
+"2026-07-21",
+799950
+],
+[
+"2026-10-07",
+749950
+]
+],
+"listed": "2026-07-11",
+"school": "d'Auvergne",
+"cat": "Preferred",
+"lat": 49.20557,
+"lng": -2.10193,
+"agent": "Benest Estates",
+"empty": true,
+"garden": true,
+"parking": true,
+"sqft": 1469,
+"img": "https://cdn.places.je/properties/66583/photo/1784653246596-bab0a466-b943-4e8a-b10c-a90105ad2de2.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 66420,
+"master": 83617,
+"name": "Valdenubla",
+"parish": "Grouville",
+"type": "House",
+"beds": 3,
+"price": 950000,
+"top": 995000,
+"priceHistory": [
+[
+"2026-07-21",
+995000
+],
+[
+"2026-10-02",
+950000
+]
+],
+"listed": "2026-07-16",
+"school": "Grouville",
+"cat": "Preferred",
+"lat": 49.1967,
+"lng": -2.03325,
+"agent": "Savills",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1216,
+"img": "https://cdn.places.je/properties/66420/photo/1785315232303-57d6829e-3143-466f-84dd-bb4abdeead3b.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 65988,
+"master": 65988,
+"name": "1 Le Hurel, La Pouquelaye",
+"parish": "St Helier",
+"type": "House",
+"beds": 3,
+"price": 725000,
+"top": 725000,
+"priceHistory": [
+[
+"2026-07-21",
+725000
+]
+],
+"listed": "2026-07-21",
+"school": "d'Auvergne",
+"cat": "Preferred",
+"lat": 49.1977,
+"lng": -2.10966,
+"agent": "Pinnacle Estates",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1465,
+"img": "https://cdn.places.je/properties/65988/photo/1784652621541-875f0fa2-b7b2-40da-991b-7fe5bc56e3a9.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 65706,
+"master": 65706,
+"name": "La Remise",
+"parish": "St Brelade",
+"type": "House",
+"beds": 4,
+"price": 749000,
+"top": 799000,
+"priceHistory": [
+[
+"2026-07-21",
+799000
+],
+[
+"2026-10-01",
+749000
+]
+],
+"listed": "2026-07-21",
+"school": "Mont Nicolle",
+"cat": "Preferred",
+"lat": 49.18799,
+"lng": -2.1738,
+"agent": "Huelin Homes",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1977,
+"img": "https://cdn.places.je/properties/65706/photo/1785186479854-055edc7a-b090-43c1-b85d-dd66186405b5.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 66936,
+"master": 66940,
+"name": "Windsor Court",
+"parish": "St John",
+"type": "House",
+"beds": 4,
+"price": 875000,
+"top": 875000,
+"priceHistory": [
+[
+"2026-07-23",
+875000
+]
+],
+"listed": "2026-07-24",
+"school": "St John's",
+"cat": "Preferred",
+"lat": 49.24059,
+"lng": -2.11659,
+"agent": "Broadlands",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1474,
+"img": "https://cdn.places.je/properties/66936/photo/1784837472491-9661f0b1-c172-4f06-93bc-e9da041cb4e5.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 67177,
+"master": 67182,
+"name": "3 Les Parcqs, St Helier",
+"parish": "St Helier",
+"type": "House",
+"beds": 3,
+"price": 850000,
+"top": 875000,
+"priceHistory": [
+[
+"2026-07-28",
+875000
+],
+[
+"2026-11-03",
+850000
+]
+],
+"listed": "2026-07-28",
+"school": "Trinity",
+"cat": "Preferred",
+"lat": 49.20832,
+"lng": -2.10513,
+"agent": "Fine & Country",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1239,
+"img": "https://cdn.places.je/properties/67177/photo/1793724290672-458ec093-c92e-44ab-bad9-16f946d4b294.png",
+"added": "2026-12-28"
+},
+{
+"id": 67237,
+"master": 67242,
+"name": "Les Grands Vaux",
+"parish": "St Helier",
+"type": "House",
+"beds": 3,
+"price": 749000,
+"top": 775000,
+"priceHistory": [
+[
+"2026-07-29",
+775000
+],
+[
+"2026-09-11",
+749000
+]
+],
+"listed": "2026-07-29",
+"school": "Grands Vaux",
+"cat": "Check",
+"lat": 49.20101,
+"lng": -2.09207,
+"agent": "Livingroom",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1199,
+"img": "https://cdn.places.je/properties/67237/photo/1785292684874-f0d5b15f-0260-40d9-9eb7-3a0f43ad6026.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 67299,
+"master": 67308,
+"name": "1 Le Hurel, St Helier",
+"parish": "St Helier",
+"type": "House",
+"beds": 3,
+"price": 725000,
+"top": 725000,
+"priceHistory": [
+[
+"2026-08-01",
+725000
+]
+],
+"listed": "2026-08-01",
+"school": "d'Auvergne",
+"cat": "Preferred",
+"lat": 49.1977,
+"lng": -2.10966,
+"agent": "Troys",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1259,
+"img": "https://cdn.places.je/properties/67299/photo/1785581610499-0c39e9b2-736e-449d-b456-d85f06c65f10.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 67307,
+"master": 66976,
+"name": "Raleigh Close",
+"parish": "St. Helier",
+"type": "House",
+"beds": 3,
+"price": 685000,
+"top": 685000,
+"priceHistory": [
+[
+"2026-08-01",
+685000
+]
+],
+"listed": "2026-08-02",
+"school": "d'Auvergne",
+"cat": "Preferred",
+"lat": 49.2062,
+"lng": -2.10192,
+"agent": "Dusted",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": null,
+"img": "https://cdn.places.je/properties/67307/photo/1785618123979-917c7909-3c7f-4337-ae44-6ec3db99bd6d.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 67354,
+"master": 67372,
+"name": "27 Manor Park Road, La Pouquelaye",
+"parish": null,
+"type": "House",
+"beds": 3,
+"price": 720000,
+"top": 720000,
+"priceHistory": [
+[
+"2026-08-05",
+720000
+]
+],
+"listed": "2026-08-02",
+"school": "d'Auvergne",
+"cat": "Preferred",
+"lat": 49.19941,
+"lng": -2.10889,
+"agent": "Hiizzy",
+"empty": true,
+"garden": true,
+"parking": true,
+"sqft": null,
+"img": "https://cdn.places.je/properties/67354/photo/1785919558453-2ab1ed82-6d35-4b47-a1fb-d207365e6610.bin",
+"added": "2026-12-28"
+},
+{
+"id": 67327,
+"master": 69616,
+"name": "La Rue de Causie",
+"parish": "St Clement",
+"type": "House",
+"beds": 5,
+"price": 795000,
+"top": 795000,
+"priceHistory": [
+[
+"2026-08-04",
+795000
+]
+],
+"listed": "2026-08-03",
+"school": "St Clement's",
+"cat": "Check",
+"lat": 49.17031,
+"lng": -2.04951,
+"agent": "Red Properties",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": null,
+"img": "https://cdn.places.je/properties/67327/photo/1785831059505-c90f2e6d-0bbd-450b-9e1c-7c1b91d8f435.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 67345,
+"master": 67363,
+"name": "Simon Cottage",
+"parish": "St. Peter",
+"type": "House",
+"beds": 3,
+"price": 1095000,
+"top": 1195000,
+"priceHistory": [
+[
+"2026-08-04",
+1195000
+],
+[
+"2026-10-06",
+1150000
+],
+[
+"2026-12-04",
+995995
+],
+[
+"2026-12-07",
+1150000
+],
+[
+"2026-12-20",
+1095000
+]
+],
+"listed": "2026-08-05",
+"school": "St Peter's",
+"cat": "Preferred",
+"lat": 49.21828,
+"lng": -2.17889,
+"agent": "Broadlands",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 2314,
+"img": "https://cdn.places.je/properties/67345/photo/1785874270523-f43014e2-1b4d-4803-9449-d1c555872936.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 66938,
+"master": 66943,
+"name": "Aum Saraga",
+"parish": "St Saviour",
+"type": "House",
+"beds": 3,
+"price": 735000,
+"top": 759000,
+"priceHistory": [
+[
+"2026-07-24",
+759000
+],
+[
+"2026-10-05",
+735000
+]
+],
+"listed": "2026-08-06",
+"school": "St Saviour's",
+"cat": "Check",
+"lat": 49.19564,
+"lng": -2.08268,
+"agent": "Gaudin & Co",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1216,
+"img": "https://cdn.places.je/properties/66938/photo/1784868196159-d1557014-6a2c-497f-93a8-271913843859.JPG",
+"added": "2026-12-28"
+},
+{
+"id": 67423,
+"master": 91807,
+"name": "Petit Coin",
+"parish": "St. Brelade",
+"type": "Bungalow",
+"beds": 3,
+"price": 915000,
+"top": 915000,
+"priceHistory": [
+[
+"2026-08-07",
+915000
+]
+],
+"listed": "2026-08-07",
+"school": "Mont Nicolle",
+"cat": "Preferred",
+"lat": 49.18645,
+"lng": -2.1853,
+"agent": "Gaudin & Co",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1238,
+"img": "https://cdn.places.je/properties/67423/photo/1786120998884-debd6051-9ef1-4f33-8015-660bf76d86c5.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 67430,
+"master": 51528,
+"name": "La Rue De Patier, St Saviour",
+"parish": "St Saviour",
+"type": "House",
+"beds": 4,
+"price": 799000,
+"top": 829000,
+"priceHistory": [
+[
+"2026-08-08",
+829000
+],
+[
+"2026-11-03",
+799000
+]
+],
+"listed": "2026-08-08",
+"school": "St Saviour's",
+"cat": "Check",
+"lat": 49.19477,
+"lng": -2.08681,
+"agent": "Livingroom",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1186,
+"img": "https://cdn.places.je/properties/67430/photo/1787193755088-d99359ee-7037-40da-94eb-f866e8cac590.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 67436,
+"master": 91899,
+"name": "La Bissonerie",
+"parish": "St Mary",
+"type": "House",
+"beds": 5,
+"price": 1130000,
+"top": 1195000,
+"priceHistory": [
+[
+"2026-08-10",
+1195000
+],
+[
+"2026-11-28",
+1130000
+]
+],
+"listed": "2026-08-10",
+"school": "St Mary's",
+"cat": "Preferred",
+"lat": 49.23622,
+"lng": -2.15222,
+"agent": "Gaudin & Co",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 3175,
+"img": "https://cdn.places.je/properties/67436/photo/1786358602884-b01efd6d-84d1-453d-b6fb-229464901d7a.JPEG",
+"added": "2026-12-28"
+},
+{
+"id": 67441,
+"master": 69727,
+"name": "Cheveley House, Langley Avenue",
+"parish": "St Saviour",
+"type": "House",
+"beds": 4,
+"price": 999999,
+"top": 1100000,
+"priceHistory": [
+[
+"2026-08-10",
+1100000
+],
+[
+"2026-09-21",
+1050000
+],
+[
+"2026-10-26",
+999999
+]
+],
+"listed": "2026-08-11",
+"school": "Grands Vaux",
+"cat": "Check",
+"lat": 49.1984,
+"lng": -2.09069,
+"agent": "Knight Frank Jersey",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 2021,
+"img": "https://cdn.places.je/properties/67441/photo/1793030149062-0c99311d-f6ce-4ac2-adfd-3bde06852c78.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 67363,
+"master": 79977,
+"name": "Laguna House, 4 Bel Royal Gardens",
+"parish": "St Lawrence",
+"type": "House",
+"beds": 4,
+"price": 895000,
+"top": 925000,
+"priceHistory": [
+[
+"2026-08-05",
+925000
+],
+[
+"2026-11-10",
+895000
+]
+],
+"listed": "2026-08-15",
+"school": "Bel Royal",
+"cat": "Check",
+"lat": 49.19828,
+"lng": -2.14623,
+"agent": "Fine & Country",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1476,
+"img": "https://cdn.places.je/properties/67363/photo/1786538655397-d85b879d-4d8a-4773-9f35-2f44eaa1392a.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 67543,
+"master": 92019,
+"name": "Petit Valoir, St Helier",
+"parish": "St. Helier",
+"type": "House",
+"beds": 3,
+"price": 599000,
+"top": 599000,
+"priceHistory": [
+[
+"2026-11-05",
+599000
+]
+],
+"listed": "2026-08-19",
+"school": "d'Auvergne",
+"cat": "Preferred",
+"lat": 49.20465,
+"lng": -2.10986,
+"agent": "Le Rossignol Estates",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1068,
+"img": "https://cdn.places.je/properties/67543/photo/1787589123004-ca53319d-a984-470a-ad11-3fe146162f7b.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 64011,
+"master": 64011,
+"name": "Beau Mai, 6 Clos de L'Ecole",
+"parish": "St John",
+"type": "House",
+"beds": 3,
+"price": 670000,
+"top": 699999,
+"priceHistory": [
+[
+"2026-08-24",
+699999
+],
+[
+"2026-10-01",
+690000
+],
+[
+"2026-11-10",
+670000
+]
+],
+"listed": "2026-08-19",
+"school": "St John's",
+"cat": "Preferred",
+"lat": 49.24468,
+"lng": -2.13757,
+"agent": "ND Estates",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": null,
+"img": "https://cdn.places.je/properties/64011/photo/1787838645832-af42298c-9481-4bfb-87ca-59c2324df663.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 64262,
+"master": 64262,
+"name": "22 La Grande Pouclee, Richmond Road",
+"parish": "St Helier",
+"type": "House",
+"beds": 3,
+"price": 735000,
+"top": 735000,
+"priceHistory": [
+[
+"2026-08-19",
+735000
+]
+],
+"listed": "2026-08-19",
+"school": "d'Auvergne",
+"cat": "Preferred",
+"lat": 49.19654,
+"lng": -2.10613,
+"agent": "ND Estates",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": null,
+"img": "https://cdn.places.je/properties/64262/photo/1787838687226-b933ea08-2651-4aea-8b27-6df9e1089a74.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 67547,
+"master": 70400,
+"name": "Belle Vue",
+"parish": "St. Martin",
+"type": "House",
+"beds": 3,
+"price": 900000,
+"top": 975000,
+"priceHistory": [
+[
+"2026-08-20",
+975000
+],
+[
+"2026-09-23",
+950000
+],
+[
+"2026-10-16",
+900000
+]
+],
+"listed": "2026-08-20",
+"school": "St Martin's",
+"cat": "Preferred",
+"lat": 49.21487,
+"lng": -2.05477,
+"agent": "Hunt Estates",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1593,
+"img": "https://cdn.places.je/properties/67547/photo/1790899568336-8460e19b-a515-4507-acac-a335f549d4c6.png",
+"added": "2026-12-28"
+},
+{
+"id": 67143,
+"master": 67148,
+"name": "L'Heritage Cottage, St Brelade",
+"parish": "St Brelade",
+"type": "House",
+"beds": 3,
+"price": 655000,
+"top": 655000,
+"priceHistory": [
+[
+"2026-09-22",
+655000
+]
+],
+"listed": "2026-08-22",
+"school": "Mont Nicolle",
+"cat": "Preferred",
+"lat": 49.17835,
+"lng": -2.1745,
+"agent": "Le Rossignol Estates",
+"empty": true,
+"garden": true,
+"parking": true,
+"sqft": 1039,
+"img": "https://cdn.places.je/properties/67143/photo/1785154634859-d48075a0-eac6-476e-ae4e-c8e8fc9f78e6.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 67579,
+"master": 92057,
+"name": "Le Clos de L’arsenal",
+"parish": "St Mary",
+"type": "House",
+"beds": 3,
+"price": 695000,
+"top": 710000,
+"priceHistory": [
+[
+"2026-08-21",
+710000
+],
+[
+"2026-10-05",
+695000
+]
+],
+"listed": "2026-08-22",
+"school": "St Mary's",
+"cat": "Preferred",
+"lat": 49.23478,
+"lng": -2.17767,
+"agent": "Broadlands",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1009,
+"img": "https://cdn.places.je/properties/67579/photo/1787343706058-7d60d241-13df-4236-8f20-a7be0f6ba909.JPG",
+"added": "2026-12-28"
+},
+{
+"id": 62323,
+"master": 67326,
+"name": "Le Vieux Beaumont",
+"parish": "St Peter",
+"type": "House",
+"beds": 5,
+"price": 899950,
+"top": 899950,
+"priceHistory": [
+[
+"2026-08-22",
+899950
+]
+],
+"listed": "2026-08-22",
+"school": "St Peter's",
+"cat": "Preferred",
+"lat": 49.20482,
+"lng": -2.16647,
+"agent": "Benest Estates",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 2143,
+"img": "https://cdn.places.je/properties/62323/photo/1784653102300-7d8ee437-c9da-4dfa-aa46-d18c3e76d8b6.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 67578,
+"master": 92056,
+"name": "4 Cape View",
+"parish": "Trinity",
+"type": "House",
+"beds": 3,
+"price": 995000,
+"top": 995000,
+"priceHistory": [
+[
+"2026-08-21",
+990000
+],
+[
+"2026-08-25",
+995000
+]
+],
+"listed": "2026-08-22",
+"school": "Trinity",
+"cat": "Preferred",
+"lat": 49.21523,
+"lng": -2.11306,
+"agent": "Broadlands",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": null,
+"img": "https://cdn.places.je/properties/67578/photo/1790971964087-b1d6f54a-aa05-4ba2-b842-9c21621dc750.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 67596,
+"master": 92074,
+"name": "Abbotsmount",
+"parish": "St Helier",
+"type": "House",
+"beds": 4,
+"price": 725000,
+"top": 725000,
+"priceHistory": [
+[
+"2026-08-24",
+725000
+]
+],
+"listed": "2026-08-24",
+"school": "d'Auvergne",
+"cat": "Preferred",
+"lat": 49.19648,
+"lng": -2.11372,
+"agent": "Maillard & Co",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": null,
+"img": "https://cdn.places.je/properties/67596/photo/1787581601220-2623fedd-8276-41b3-aed3-e05d3fadfbbf.png",
+"added": "2026-12-28"
+},
+{
+"id": 67623,
+"master": 92101,
+"name": "3 Eastview Farm Rue De La Croiserie",
+"parish": "Trinity",
+"type": "House",
+"beds": 3,
+"price": 799000,
+"top": 799000,
+"priceHistory": [
+[
+"2026-08-25",
+799000
+]
+],
+"listed": "2026-08-25",
+"school": "Trinity",
+"cat": "Preferred",
+"lat": 49.21185,
+"lng": -2.09427,
+"agent": "Slomans",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 17201,
+"img": "https://cdn.places.je/properties/67623/photo/1787649373845-2d1b99e2-c09b-4948-ba0c-26bd0f5403d8.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 67617,
+"master": 78948,
+"name": "5 Cape View",
+"parish": "Trinity",
+"type": "House",
+"beds": 3,
+"price": 985000,
+"top": 985000,
+"priceHistory": [
+[
+"2026-08-24",
+950000
+],
+[
+"2026-09-04",
+985000
+]
+],
+"listed": "2026-08-25",
+"school": "Trinity",
+"cat": "Preferred",
+"lat": 49.21522,
+"lng": -2.1132,
+"agent": "Broadlands",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": null,
+"img": "https://cdn.places.je/properties/67617/photo/1790971964694-240502f2-c08c-4dd5-83ec-181d51065bd4.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 67637,
+"master": 92115,
+"name": "46 Le Grand Pre",
+"parish": "St. Clement",
+"type": "House",
+"beds": 5,
+"price": 745000,
+"top": 785000,
+"priceHistory": [
+[
+"2026-08-25",
+785000
+],
+[
+"2026-10-06",
+745000
+]
+],
+"listed": "2026-08-26",
+"school": "St Clement's",
+"cat": "Check",
+"lat": 49.17191,
+"lng": -2.0505,
+"agent": "Broadlands",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1613,
+"img": "https://cdn.places.je/properties/67637/photo/1787689320715-95d3427f-8faf-4a3c-8d4a-0e9f71b1de23.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 65633,
+"master": 65633,
+"name": "Clos de la Hauteur",
+"parish": "St Helier",
+"type": "House",
+"beds": 3,
+"price": 895000,
+"top": 895000,
+"priceHistory": [
+[
+"2026-07-21",
+895000
+]
+],
+"listed": "2026-08-28",
+"school": "d'Auvergne",
+"cat": "Preferred",
+"lat": 49.20661,
+"lng": -2.10224,
+"agent": "Livingroom",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1372,
+"img": "https://cdn.places.je/properties/65633/photo/1784626492159-00751164-4e54-4e92-9737-72d38af00668.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 64219,
+"master": 64219,
+"name": "Large 3 Bed 2 Bath Bungalow, La Rue Es Abbes",
+"parish": "St John",
+"type": "Bungalow",
+"beds": 3,
+"price": 1149000,
+"top": 1149000,
+"priceHistory": [
+[
+"2026-08-29",
+1149000
+]
+],
+"listed": "2026-08-29",
+"school": "St John's",
+"cat": "Preferred",
+"lat": 49.24011,
+"lng": -2.16065,
+"agent": "Rockproperty",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1604,
+"img": "https://cdn.places.je/properties/64219/photo/1784626191928-735682be-5e16-401f-8a89-12856f1597af.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 67696,
+"master": 92174,
+"name": "Denewood, St Clement",
+"parish": "St Clement",
+"type": "House",
+"beds": 3,
+"price": 765000,
+"top": 765000,
+"priceHistory": [
+[
+"2026-08-30",
+765000
+]
+],
+"listed": "2026-08-30",
+"school": "St Clement's",
+"cat": "Check",
+"lat": 49.17094,
+"lng": -2.04944,
+"agent": "ND Estates",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": null,
+"img": "https://cdn.places.je/properties/67696/photo/1788119324392-7685ad77-3db6-4207-8f75-3ec1595c45aa.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 67709,
+"master": 92187,
+"name": "Windy Ridge, 12 La Hougue Avenue, La Grande Route De St. Jea",
+"parish": "St Helier",
+"type": "House",
+"beds": 4,
+"price": 945000,
+"top": 945000,
+"priceHistory": [
+[
+"2026-09-01",
+945000
+]
+],
+"listed": "2026-09-01",
+"school": "d'Auvergne",
+"cat": "Preferred",
+"lat": 49.20961,
+"lng": -2.11452,
+"agent": "Fine & Country",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 2091,
+"img": "https://cdn.places.je/properties/67709/photo/1788295800180-2103f134-0ed6-4105-b7a1-8177f87177a0.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 67724,
+"master": 92202,
+"name": "2 Hilgrove Terrace, Gorey Village Main Road",
+"parish": "Grouville",
+"type": "House",
+"beds": 3,
+"price": 749000,
+"top": 850000,
+"priceHistory": [
+[
+"2026-09-02",
+850000
+],
+[
+"2026-10-02",
+775000
+],
+[
+"2026-10-24",
+749000
+]
+],
+"listed": "2026-09-02",
+"school": "Grouville",
+"cat": "Preferred",
+"lat": 49.19772,
+"lng": -2.03192,
+"agent": "Atelier",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1550,
+"img": "https://cdn.places.je/properties/67724/photo/1789249647318-e6893e28-08ba-4901-8ed3-05d308693af7.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 67703,
+"master": 92181,
+"name": "St. Christopher, La Rue De Patier",
+"parish": "St Saviour",
+"type": "House",
+"beds": 3,
+"price": 825000,
+"top": 850000,
+"priceHistory": [
+[
+"2026-09-01",
+850000
+],
+[
+"2026-10-30",
+825000
+]
+],
+"listed": "2026-09-02",
+"school": "St Saviour's",
+"cat": "Check",
+"lat": 49.19491,
+"lng": -2.08393,
+"agent": "Knight Frank Jersey",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 2391,
+"img": "https://cdn.places.je/properties/67703/photo/1788278497810-e2711290-9a67-4e11-9a97-6c295f4f6fc4.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 65689,
+"master": 65689,
+"name": "Manyana",
+"parish": "St Brelade",
+"type": "House",
+"beds": 3,
+"price": 765000,
+"top": 765000,
+"priceHistory": [
+[
+"2026-10-01",
+765000
+]
+],
+"listed": "2026-09-04",
+"school": "La Moye",
+"cat": "Preferred",
+"lat": 49.18138,
+"lng": -2.21582,
+"agent": "Rockproperty",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1171,
+"img": "https://cdn.places.je/properties/65689/photo/1788541505225-fc30862d-67b0-4702-b535-9163a7b96b96.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 67745,
+"master": 92223,
+"name": "Roscrea, La Rue de L'eglise, St John",
+"parish": "St John",
+"type": "House",
+"beds": 4,
+"price": 1095000,
+"top": 1095000,
+"priceHistory": [
+[
+"2026-09-04",
+1095000
+]
+],
+"listed": "2026-09-04",
+"school": "St John's",
+"cat": "Preferred",
+"lat": 49.24699,
+"lng": -2.13698,
+"agent": "Indigo Estates",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1515,
+"img": "https://cdn.places.je/properties/67745/photo/1788587597670-db73e65a-211c-49c6-9bfd-be07951602be.png",
+"added": "2026-12-28"
+},
+{
+"id": 67750,
+"master": 80684,
+"name": "11 Fremont Perle, La Route Du Mont Mado",
+"parish": "St John",
+"type": "House",
+"beds": 4,
+"price": 699000,
+"top": 745000,
+"priceHistory": [
+[
+"2026-09-04",
+745000
+],
+[
+"2026-11-09",
+699000
+]
+],
+"listed": "2026-09-05",
+"school": "St John's",
+"cat": "Preferred",
+"lat": 49.24489,
+"lng": -2.1351,
+"agent": "Knight Frank Jersey",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1008,
+"img": "https://cdn.places.je/properties/67750/photo/1788516090034-2cf00075-41d7-4ddc-98e4-ed4d2aa60e6a.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 65824,
+"master": 65824,
+"name": "13 Jardin Du Hogard",
+"parish": "St Martin",
+"type": "House",
+"beds": 3,
+"price": 700000,
+"top": 749000,
+"priceHistory": [
+[
+"2026-07-21",
+749000
+],
+[
+"2026-09-05",
+725000
+],
+[
+"2026-10-05",
+700000
+]
+],
+"listed": "2026-09-06",
+"school": "St Martin's",
+"cat": "Preferred",
+"lat": 49.2078,
+"lng": -2.06211,
+"agent": "Gaudin & Co",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1087,
+"img": "https://cdn.places.je/properties/65824/photo/1784626548801-f17ddfb2-aed6-4caa-9a6b-d23edfb99c63.JPG",
+"added": "2026-12-28"
+},
+{
+"id": 67855,
+"master": 92334,
+"name": "La Rue de la Pigeonnerie, St Brelade",
+"parish": "St Brelade",
+"type": "House",
+"beds": 3,
+"price": 1195000,
+"top": 1250000,
+"priceHistory": [
+[
+"2026-09-11",
+1250000
+],
+[
+"2026-12-22",
+1195000
+]
+],
+"listed": "2026-09-11",
+"school": "Mont Nicolle",
+"cat": "Preferred",
+"lat": 49.18521,
+"lng": -2.18255,
+"agent": "Livingroom",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1740,
+"img": "https://cdn.places.je/properties/67855/photo/1789613140151-5f64847a-4923-446c-b0fd-b31fda2b4ca0.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 67904,
+"master": 92383,
+"name": "Belle Vue, La Grande Route De St Martin",
+"parish": "St Martin",
+"type": "House",
+"beds": 3,
+"price": 900000,
+"top": 975000,
+"priceHistory": [
+[
+"2026-09-14",
+975000
+],
+[
+"2026-09-22",
+950000
+],
+[
+"2026-10-15",
+900000
+]
+],
+"listed": "2026-09-14",
+"school": "St Martin's",
+"cat": "Preferred",
+"lat": 49.21491,
+"lng": -2.05491,
+"agent": "Quemard Estates",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": null,
+"img": "https://cdn.places.je/properties/67904/photo/1789405690887-3f2c23b8-a88d-4c7b-bad5-bd5733046a59.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 67861,
+"master": 92340,
+"name": "Gueneil, St Ouen",
+"parish": "St Ouen",
+"type": "House",
+"beds": 3,
+"price": 789000,
+"top": 825000,
+"priceHistory": [
+[
+"2026-09-11",
+825000
+],
+[
+"2026-10-12",
+789000
+]
+],
+"listed": "2026-09-16",
+"school": "St Mary's",
+"cat": "Preferred",
+"lat": 49.23334,
+"lng": -2.20278,
+"agent": "Le Rossignol Estates",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1446,
+"img": "https://cdn.places.je/properties/67861/photo/1789129016559-7b7a0e67-5451-477a-ad60-fbe4781d7531.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 65370,
+"master": 65370,
+"name": "La Grande Route de St Pierre",
+"parish": "St Peter",
+"type": "House",
+"beds": 4,
+"price": 1095000,
+"top": 1150000,
+"priceHistory": [
+[
+"2026-07-06",
+1150000
+],
+[
+"2026-10-08",
+1095000
+]
+],
+"listed": "2026-09-16",
+"school": "St Peter's",
+"cat": "Preferred",
+"lat": 49.21539,
+"lng": -2.18499,
+"agent": "Benest Estates",
+"empty": true,
+"garden": true,
+"parking": true,
+"sqft": 1962,
+"img": "https://cdn.places.je/properties/65370/photo/1790734123166-e399b35b-76ca-4ceb-896a-972f61013a4c.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 68056,
+"master": 92548,
+"name": "23, Les Quennevais Park",
+"parish": "St Brelade",
+"type": "House",
+"beds": 3,
+"price": 799000,
+"top": 825000,
+"priceHistory": [
+[
+"2026-09-19",
+825000
+],
+[
+"2026-10-08",
+799000
+]
+],
+"listed": "2026-09-19",
+"school": "La Moye",
+"cat": "Preferred",
+"lat": 49.1932,
+"lng": -2.20025,
+"agent": "Pinnacle Estates",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1837,
+"img": "https://cdn.places.je/properties/68056/photo/1789834838795-a0d08f29-0cbb-4d52-873d-fb5e852e20eb.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 68169,
+"master": 92675,
+"name": "Santa Rosa",
+"parish": "St Saviour",
+"type": "House",
+"beds": 5,
+"price": 1195000,
+"top": 1295000,
+"priceHistory": [
+[
+"2026-09-28",
+1295000
+],
+[
+"2026-10-26",
+1195000
+]
+],
+"listed": "2026-09-22",
+"school": "St Saviour's",
+"cat": "Check",
+"lat": 49.19394,
+"lng": -2.08755,
+"agent": "Broadlands",
+"empty": true,
+"garden": true,
+"parking": true,
+"sqft": 2208,
+"img": "https://cdn.places.je/properties/68169/photo/1790626293269-7806ca47-34ab-4e34-93bf-995198d1acf4.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 67162,
+"master": 67167,
+"name": "Meadow View",
+"parish": "Grouville",
+"type": "House",
+"beds": 4,
+"price": 1195000,
+"top": 1195000,
+"priceHistory": [
+[
+"2026-07-27",
+1195000
+]
+],
+"listed": "2026-09-22",
+"school": "Grouville",
+"cat": "Preferred",
+"lat": 49.17602,
+"lng": -2.06948,
+"agent": "Savills",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 2279,
+"img": "https://cdn.places.je/properties/67162/photo/1785315237509-5ecb289c-ef5c-4eb9-a622-4bab9f4d268a.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 68095,
+"master": 92587,
+"name": "9 La Jardin De La Fontaine, La Grande Route De St Martin",
+"parish": "St Martin",
+"type": "House",
+"beds": 3,
+"price": 710000,
+"top": 725000,
+"priceHistory": [
+[
+"2026-09-23",
+725000
+],
+[
+"2026-10-07",
+710000
+]
+],
+"listed": "2026-09-23",
+"school": "St Martin's",
+"cat": "Preferred",
+"lat": 49.20811,
+"lng": -2.06321,
+"agent": "Quemard Estates",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": null,
+"img": "https://cdn.places.je/properties/68095/photo/1790183180351-76db58c5-2242-4153-a71b-a3a52ba50c24.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 68038,
+"master": 92521,
+"name": "1 Clos De Charriere Plat Douet Road, Jersey JE2 6ZY",
+"parish": "St Clement",
+"type": "House",
+"beds": 3,
+"price": 725000,
+"top": 725000,
+"priceHistory": [
+[
+"2026-09-18",
+725000
+]
+],
+"listed": "2026-09-23",
+"school": "St Clement's",
+"cat": "Check",
+"lat": 49.16779,
+"lng": -2.06165,
+"agent": "Le Rossignol Estates",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1166,
+"img": "https://cdn.places.je/properties/68038/photo/1789762338724-814bcce3-f248-4fae-8982-4dbbc255e76f.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 68144,
+"master": 65103,
+"name": "Avondale La Rue Des Buttes",
+"parish": "St Mary",
+"type": "House",
+"beds": 4,
+"price": 699000,
+"top": 699000,
+"priceHistory": [
+[
+"2026-09-25",
+699000
+]
+],
+"listed": "2026-09-25",
+"school": "St Mary's",
+"cat": "Preferred",
+"lat": 49.23581,
+"lng": -2.16797,
+"agent": "Bridle Estates",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1238,
+"img": "https://cdn.places.je/properties/68144/photo/1790355439691-95a563a9-0b4a-4fc3-93d1-1838a64c350a.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 68145,
+"master": 86719,
+"name": "Highfield Lodge",
+"parish": "St Helier",
+"type": "House",
+"beds": 3,
+"price": 715000,
+"top": 715000,
+"priceHistory": [
+[
+"2026-09-25",
+715000
+]
+],
+"listed": "2026-09-26",
+"school": "d'Auvergne",
+"cat": "Preferred",
+"lat": 49.20074,
+"lng": -2.11278,
+"agent": "Broadlands",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": null,
+"img": "https://cdn.places.je/properties/68145/photo/1790367091452-e2a0cb10-20a1-4480-bf9c-51c11a85e2b4.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 68153,
+"master": 92644,
+"name": "La Grande Route de la Cote",
+"parish": "St Clement",
+"type": "House",
+"beds": 4,
+"price": 749000,
+"top": 799999,
+"priceHistory": [
+[
+"2026-09-26",
+799999
+],
+[
+"2026-10-27",
+749000
+]
+],
+"listed": "2026-09-26",
+"school": "St Clement's",
+"cat": "Check",
+"lat": 49.16788,
+"lng": -2.0417,
+"agent": "Benest Estates",
+"empty": true,
+"garden": true,
+"parking": true,
+"sqft": 1236,
+"img": "https://cdn.places.je/properties/68153/photo/1790402906880-354e94a7-a45e-47f3-a6b2-21e73d5374bf.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 68147,
+"master": 77133,
+"name": "Rocher du Sud",
+"parish": "St. Lawrence",
+"type": "House",
+"beds": 5,
+"price": 995000,
+"top": 1085000,
+"priceHistory": [
+[
+"2026-09-26",
+1085000
+],
+[
+"2026-11-04",
+1045000
+],
+[
+"2026-11-28",
+995000
+]
+],
+"listed": "2026-09-26",
+"school": "Bel Royal",
+"cat": "Check",
+"lat": 49.19737,
+"lng": -2.15356,
+"agent": "Hunt Estates",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1702,
+"img": "https://cdn.places.je/properties/68147/photo/1796601998249-e71f125f-2412-4166-b46e-6c5c8c6a5c1b.jpg",
+"added": "2026-12-28",
+"others": [
+{
+"id": 68120,
+"agent": "Le Rossignol Estates",
+"price": 995000
+}
+]
+},
+{
+"id": 68161,
+"master": 85271,
+"name": "Primavera",
+"parish": "Grouville",
+"type": "House",
+"beds": 4,
+"price": 765000,
+"top": 785000,
+"priceHistory": [
+[
+"2026-09-28",
+785000
+],
+[
+"2026-11-04",
+765000
+],
+[
+"2026-11-05",
+785000
+],
+[
+"2026-11-06",
+765000
+]
+],
+"listed": "2026-09-28",
+"school": "Grouville",
+"cat": "Preferred",
+"lat": 49.19786,
+"lng": -2.03246,
+"agent": "Troys",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1394,
+"img": "https://cdn.places.je/properties/68161/photo/1790607237023-d0bc3a1a-e5d0-4f99-bee9-2b71b499d0f2.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 68166,
+"master": 64980,
+"name": "2 Les Marroniers, St Helier",
+"parish": "St Helier",
+"type": "House",
+"beds": 3,
+"price": 915000,
+"top": 915000,
+"priceHistory": [
+[
+"2026-09-28",
+915000
+]
+],
+"listed": "2026-09-28",
+"school": "d'Auvergne",
+"cat": "Preferred",
+"lat": 49.19807,
+"lng": -2.11427,
+"agent": "Gaudin & Co",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1206,
+"img": "https://cdn.places.je/properties/68166/photo/1790614753605-903c87d6-13be-471c-a34d-e30f1f353061.JPG",
+"added": "2026-12-28",
+"others": [
+{
+"id": 64980,
+"agent": "Pinnacle Estates",
+"price": 945000
+}
+]
+},
+{
+"id": 68189,
+"master": 92694,
+"name": "No 2 Jaharlie House, La Grande Route De St. Laurent",
+"parish": "St Lawrence",
+"type": "House",
+"beds": 4,
+"price": 995000,
+"top": 995000,
+"priceHistory": [
+[
+"2026-09-29",
+995000
+]
+],
+"listed": "2026-09-29",
+"school": "Bel Royal",
+"cat": "Check",
+"lat": 49.20782,
+"lng": -2.14305,
+"agent": "Fine & Country",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 1364,
+"img": "https://cdn.places.je/properties/68189/photo/1790700286723-b9c13d42-f0ea-401b-b9d2-7b0d0c859c64.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 68249,
+"master": 85400,
+"name": "9 Le Clos De La Gare St Brelade JE3 8RS",
+"parish": "St. Brelade",
+"type": "House",
+"beds": 3,
+"price": 829000,
+"top": 829000,
+"priceHistory": [
+[
+"2026-10-03",
+829000
+]
+],
+"listed": "2026-10-03",
+"school": "La Moye",
+"cat": "Preferred",
+"lat": 49.18648,
+"lng": -2.21917,
+"agent": "Hunt Estates",
+"empty": true,
+"garden": true,
+"parking": true,
+"sqft": 1221,
+"img": "https://cdn.places.je/properties/68249/photo/1796515415769-5a8d66b7-2bc0-439f-b1f2-caf0836cbd62.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 68324,
+"master": 80815,
+"name": "1 Le Clos de Nicole",
+"parish": "St. Brelade",
+"type": "House",
+"beds": 3,
+"price": 750000,
+"top": 750000,
+"priceHistory": [
+[
+"2026-10-08",
+750000
+]
+],
+"listed": "2026-10-08",
+"school": "Mont Nicolle",
+"cat": "Preferred",
+"lat": 49.18433,
+"lng": -2.17937,
+"agent": "Benest Estates",
+"empty": true,
+"garden": true,
+"parking": true,
+"sqft": 1014,
+"img": "https://cdn.places.je/properties/68324/photo/1791425316145-620ef742-ad21-4d48-bc44-c6f475fe4e59.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 68497,
+"master": 93022,
+"name": "Le Hurel",
+"parish": "St. Helier",
+"type": "House",
+"beds": 3,
+"price": 655000,
+"top": 675000,
+"priceHistory": [
+[
+"2026-10-20",
+675000
+],
+[
+"2026-12-02",
+655000
+]
+],
+"listed": "2026-10-20",
+"school": "d'Auvergne",
+"cat": "Preferred",
+"lat": 49.19789,
+"lng": -2.11108,
+"agent": "Broadlands",
+"empty": true,
+"garden": true,
+"parking": true,
+"sqft": 1073,
+"img": "https://cdn.places.je/properties/68497/photo/1792527151571-ae9182b6-5214-4e5b-b0f6-e6dad02190d6.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 68527,
+"master": 93052,
+"name": "Ladymede, La Rue Des Vignes, St Peter",
+"parish": "St Peter",
+"type": "House",
+"beds": 4,
+"price": 749000,
+"top": 795000,
+"priceHistory": [
+[
+"2026-10-22",
+795000
+],
+[
+"2026-11-19",
+749000
+]
+],
+"listed": "2026-10-22",
+"school": "St Peter's",
+"cat": "Preferred",
+"lat": 49.2049,
+"lng": -2.17748,
+"agent": "Livingroom",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 2852,
+"img": "https://cdn.places.je/properties/68527/photo/1793241439077-365a3a0b-40e2-44c8-8100-d71fe97db6db.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 68524,
+"master": 93049,
+"name": "La Route de St Jean, St Lawrence",
+"parish": "St Lawrence",
+"type": "House",
+"beds": 3,
+"price": 749000,
+"top": 775000,
+"priceHistory": [
+[
+"2026-10-22",
+775000
+],
+[
+"2026-12-02",
+749000
+]
+],
+"listed": "2026-10-22",
+"school": "St Lawrence",
+"cat": "Preferred",
+"lat": 49.22341,
+"lng": -2.12349,
+"agent": "Benest Estates",
+"empty": true,
+"garden": true,
+"parking": true,
+"sqft": 1666,
+"img": "https://cdn.places.je/properties/68524/photo/1792634919202-faf58b57-4d81-4b0f-885b-029d9f902f61.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 68585,
+"master": 85953,
+"name": "Pen-Y-Lan, Bagatelle Road",
+"parish": "St. Saviour",
+"type": "House",
+"beds": 3,
+"price": 699999,
+"top": 725000,
+"priceHistory": [
+[
+"2026-10-29",
+725000
+],
+[
+"2026-11-08",
+699999
+]
+],
+"listed": "2026-10-29",
+"school": "St Saviour's",
+"cat": "Check",
+"lat": 49.19589,
+"lng": -2.08248,
+"agent": "Benest Estates",
+"empty": true,
+"garden": true,
+"parking": true,
+"sqft": null,
+"img": "https://cdn.places.je/properties/68585/photo/1793239718049-33dfcd61-30af-4d37-bcc9-aada656e74dc.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 68642,
+"master": 93168,
+"name": "1 Elizabeth Drive",
+"parish": "St Clement",
+"type": "House",
+"beds": 4,
+"price": 1195000,
+"top": 1195000,
+"priceHistory": [
+[
+"2026-11-03",
+1195000
+]
+],
+"listed": "2026-11-03",
+"school": "St Clement's",
+"cat": "Check",
+"lat": 49.1717,
+"lng": -2.06587,
+"agent": "Gaudin & Co",
+"empty": true,
+"garden": true,
+"parking": true,
+"sqft": 1873,
+"img": "https://cdn.places.je/properties/68642/photo/1793745850709-06c09a3c-c530-4524-b108-36df9f54bc61.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 68665,
+"master": 66292,
+"name": "Richmond",
+"parish": "St. Brelade",
+"type": "House",
+"beds": 3,
+"price": 595000,
+"top": 595000,
+"priceHistory": [
+[
+"2026-11-04",
+595000
+]
+],
+"listed": "2026-11-04",
+"school": "Mont Nicolle",
+"cat": "Preferred",
+"lat": 49.19374,
+"lng": -2.16472,
+"agent": "Broadlands",
+"empty": true,
+"garden": false,
+"parking": true,
+"sqft": 1404,
+"img": "https://cdn.places.je/properties/68665/photo/1793823170751-88e28aa2-0087-489d-9c91-83d5f78b9945.png",
+"added": "2026-12-28",
+"pick": true,
+"others": [
+{
+"id": 68422,
+"agent": "Troys",
+"price": 595000
+}
+]
+},
+{
+"id": 68688,
+"master": 71973,
+"name": "45 La Ville des Marettes, St. Ouen, JE3 2HH",
+"parish": "St. Ouen",
+"type": "Bungalow",
+"beds": 4,
+"price": 1070000,
+"top": 1070000,
+"priceHistory": [
+[
+"2026-11-05",
+1070000
+]
+],
+"listed": "2026-11-05",
+"school": "St Mary's",
+"cat": "Preferred",
+"lat": 49.23342,
+"lng": -2.19911,
+"agent": "Bridle Estates",
+"empty": true,
+"garden": true,
+"parking": true,
+"sqft": 1467,
+"img": "https://cdn.places.je/properties/68688/photo/1793897844976-a730a1db-e801-401d-9fa1-98a92219c88b.jpg",
+"added": "2026-12-28"
+},
+{
+"id": 68720,
+"master": 93248,
+"name": "25 Le Clos de Devant",
+"parish": "St Lawrence",
+"type": "House",
+"beds": 3,
+"price": 695000,
+"top": 695000,
+"priceHistory": [
+[
+"2026-11-07",
+695000
+]
+],
+"listed": "2026-11-07",
+"school": "St Lawrence",
+"cat": "Preferred",
+"lat": 49.22798,
+"lng": -2.14669,
+"agent": "Benest Estates",
+"empty": true,
+"garden": true,
+"parking": true,
+"sqft": 1284,
+"img": "https://cdn.places.je/properties/68720/photo/1794017322244-3f3b1676-8fb4-4075-9cf2-ab5b5c8a3f9a.jpg",
+"added": "2026-12-28"
+}
+],
+"checked": {
+"67452": {
+"raw": "St Luke",
+"school": "St Luke's"
+},
+"68866": {
+"raw": "Rouge Bouillon",
+"school": "Rouge Bouillon"
+},
+"69134": {
+"raw": "Rouge Bouillon",
+"school": "Rouge Bouillon"
+},
+"67551": {
+"raw": "Rouge Bouillon",
+"school": "Rouge Bouillon"
+},
+"68054": {
+"raw": "St Luke",
+"school": "St Luke's"
+},
+"68993": {
+"raw": "Rouge Bouillon",
+"school": "Rouge Bouillon"
+},
+"59888": {
+"raw": "Trinity",
+"school": "Trinity",
+"empty": false,
+"garden": false,
+"parking": false,
+"ftb": false,
+"sqft": 1145,
+"parish": "Trinity",
+"hist": [
+[
+"2026-09-29",
+539000
+]
+],
+"sibs": []
+},
+"64222": {
+"raw": "Grands Vaux",
+"school": "Grands Vaux",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1245,
+"parish": "St Saviour",
+"hist": [],
+"sibs": []
+},
+"37990": {
+"raw": "Springfield",
+"school": "Springfield"
+},
+"68097": {
+"raw": "Rouge Bouillon",
+"school": "Rouge Bouillon"
+},
+"69112": {
+"raw": "Plat Douet",
+"school": "Plat Douet"
+},
+"68124": {
+"raw": "Plat Douet",
+"school": "Plat Douet"
+},
+"65117": {
+"raw": "Rouge Bouillon",
+"school": "Rouge Bouillon"
+},
+"68392": {
+"raw": "Rouge Bouillon",
+"school": "Rouge Bouillon"
+},
+"67883": {
+"raw": "Plat Douet",
+"school": "Plat Douet"
+},
+"69099": {
+"raw": "St Peter",
+"school": "St Peter's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": null,
+"parish": "St Peter",
+"hist": [
+[
+"2026-12-16",
+575000
+]
+],
+"sibs": []
+},
+"68757": {
+"raw": "Rouge Bouillon",
+"school": "Rouge Bouillon"
+},
+"68458": {
+"raw": "Plat Douet",
+"school": "Plat Douet"
+},
+"65071": {
+"raw": "Samares",
+"school": "Samarès"
+},
+"63538": {
+"raw": "First Tower",
+"school": "First Tower"
+},
+"65967": {
+"raw": "Rouge Bouillon",
+"school": "Rouge Bouillon"
+},
+"69133": {
+"raw": "First Tower",
+"school": "First Tower"
+},
+"69129": {
+"raw": "First Tower",
+"school": "First Tower"
+},
+"69096": {
+"raw": "Rouge Bouillon",
+"school": "Rouge Bouillon"
+},
+"68665": {
+"raw": "Mont Nicolle",
+"school": "Mont Nicolle",
+"empty": true,
+"garden": false,
+"parking": true,
+"ftb": false,
+"sqft": 1404,
+"parish": "St. Brelade",
+"hist": [
+[
+"2026-11-04",
+595000
+]
+],
+"sibs": [
+{
+"id": 68422,
+"agent": "Troys",
+"price": 595000
+}
+]
+},
+"67802": {
+"raw": "Grands Vaux",
+"school": "Grands Vaux",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1141,
+"parish": "St Saviour",
+"hist": [
+[
+"2026-09-08",
+595000
+]
+],
+"sibs": []
+},
+"65235": {
+"raw": "Mont Nicolle",
+"school": "Mont Nicolle",
+"empty": false,
+"garden": true,
+"parking": false,
+"ftb": false,
+"sqft": 1118,
+"parish": "St. Brelade",
+"hist": [],
+"sibs": []
+},
+"67543": {
+"raw": "d'Auvergne",
+"school": "d'Auvergne",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1068,
+"parish": "St. Helier",
+"hist": [
+[
+"2026-11-05",
+599000
+]
+],
+"sibs": []
+},
+"65923": {
+"raw": "Springfield",
+"school": "Springfield"
+},
+"68037": {
+"raw": "Rouge Bouillon",
+"school": "Rouge Bouillon"
+},
+"67474": {
+"raw": "First Tower",
+"school": "First Tower"
+},
+"67592": {
+"raw": "Rouge Bouillon",
+"school": "Rouge Bouillon"
+},
+"67824": {
+"raw": "Janvrin",
+"school": "Janvrin"
+},
+"67399": {
+"raw": "St Saviour",
+"school": "St Saviour's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": true,
+"sqft": null,
+"parish": "St. Saviour",
+"hist": [
+[
+"2026-11-10",
+610000
+],
+[
+"2026-08-07",
+625000
+]
+],
+"sibs": []
+},
+"68381": {
+"raw": "First Tower",
+"school": "First Tower"
+},
+"68128": {
+"raw": "d'Auvergne",
+"school": "d'Auvergne",
+"empty": true,
+"garden": true,
+"parking": true,
+"ftb": true,
+"sqft": 1342,
+"parish": "St Helier",
+"hist": [
+[
+"2026-09-25",
+625000
+]
+],
+"sibs": []
+},
+"66171": {
+"raw": "Samares",
+"school": "Samarès"
+},
+"64903": {
+"raw": "St Mary",
+"school": "St Mary's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 976,
+"parish": "St Ouen",
+"hist": [
+[
+"2026-12-04",
+625000
+],
+[
+"2026-08-11",
+650000
+]
+],
+"sibs": []
+},
+"63979": {
+"raw": "d'Auvergne",
+"school": "d'Auvergne",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": true,
+"sqft": 1324,
+"parish": "St Helier",
+"hist": [],
+"sibs": []
+},
+"67768": {
+"raw": "First Tower",
+"school": "First Tower"
+},
+"68546": {
+"raw": "St Martin",
+"school": "St Martin's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 917,
+"parish": "St Martin",
+"hist": [
+[
+"2026-10-23",
+635000
+]
+],
+"sibs": []
+},
+"65698": {
+"raw": "St Luke",
+"school": "St Luke's"
+},
+"68423": {
+"raw": "Samares",
+"school": "Samarès"
+},
+"67784": {
+"raw": "Janvrin",
+"school": "Janvrin"
+},
+"67618": {
+"raw": "Janvrin",
+"school": "Janvrin"
+},
+"65380": {
+"raw": "Mont Nicolle",
+"school": "Mont Nicolle",
+"empty": false,
+"garden": false,
+"parking": false,
+"ftb": false,
+"sqft": 753,
+"parish": "St Brelade",
+"hist": [
+[
+"2026-10-22",
+649000
+],
+[
+"2026-07-10",
+680000
+]
+],
+"sibs": []
+},
+"62683": {
+"raw": "First Tower",
+"school": "First Tower"
+},
+"68908": {
+"raw": "St Luke",
+"school": "St Luke's"
+},
+"68369": {
+"raw": "Grands Vaux",
+"school": "Grands Vaux",
+"empty": false,
+"garden": false,
+"parking": false,
+"ftb": false,
+"sqft": null,
+"parish": "St. Saviour",
+"hist": [
+[
+"2026-12-16",
+650000
+],
+[
+"2026-10-11",
+765000
+]
+],
+"sibs": []
+},
+"66616": {
+"raw": "Rouge Bouillon",
+"school": "Rouge Bouillon"
+},
+"65541": {
+"raw": "Grands Vaux",
+"school": "Grands Vaux",
+"empty": true,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1184,
+"parish": "St Saviour",
+"hist": [
+[
+"2026-11-22",
+650000
+],
+[
+"2026-07-21",
+665000
+]
+],
+"sibs": []
+},
+"65144": {
+"raw": "Springfield",
+"school": "Springfield"
+},
+"64636": {
+"raw": "Plat Douet",
+"school": "Plat Douet"
+},
+"57910": {
+"raw": "Springfield",
+"school": "Springfield"
+},
+"68497": {
+"raw": "d'Auvergne",
+"school": "d'Auvergne",
+"empty": true,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1073,
+"parish": "St. Helier",
+"hist": [
+[
+"2026-12-02",
+655000
+],
+[
+"2026-10-20",
+675000
+]
+],
+"sibs": []
+},
+"67143": {
+"raw": "Mont Nicolle",
+"school": "Mont Nicolle",
+"empty": true,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1039,
+"parish": "St Brelade",
+"hist": [
+[
+"2026-09-22",
+655000
+]
+],
+"sibs": []
+},
+"51517": {
+"raw": "St Martin",
+"school": "St Martin's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1376,
+"parish": "St Saviour",
+"hist": [],
+"sibs": []
+},
+"63731": {
+"raw": "d'Auvergne",
+"school": "d'Auvergne",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": true,
+"sqft": 1603,
+"parish": "St. Helier",
+"hist": [
+[
+"2026-09-09",
+660000
+]
+],
+"sibs": []
+},
+"68995": {
+"raw": "Plat Douet",
+"school": "Plat Douet"
+},
+"67905": {
+"raw": "Samares",
+"school": "Samarès"
+},
+"66671": {
+"raw": "St Saviour",
+"school": "St Saviour's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1087,
+"parish": "St Saviour",
+"hist": [
+[
+"2026-10-21",
+665000
+],
+[
+"2026-07-21",
+680000
+]
+],
+"sibs": []
+},
+"53492": {
+"raw": "Rouge Bouillon",
+"school": "Rouge Bouillon"
+},
+"67137": {
+"raw": "Plat Douet",
+"school": "Plat Douet"
+},
+"68221": {
+"raw": "St John",
+"school": "St John's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 975,
+"parish": "St John",
+"hist": [
+[
+"2026-11-10",
+670000
+],
+[
+"2026-10-01",
+690000
+]
+],
+"sibs": []
+},
+"64011": {
+"raw": "St John",
+"school": "St John's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": null,
+"parish": "St John",
+"hist": [
+[
+"2026-11-10",
+670000
+],
+[
+"2026-10-01",
+690000
+],
+[
+"2026-08-24",
+699999
+]
+],
+"sibs": []
+},
+"69067": {
+"raw": "Samares",
+"school": "Samarès"
+},
+"69058": {
+"raw": "Samares",
+"school": "Samarès"
+},
+"68535": {
+"raw": "Plat Douet",
+"school": "Plat Douet"
+},
+"68377": {
+"raw": "Bel Royal",
+"school": "Bel Royal",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1229,
+"parish": "St Lawrence",
+"hist": [
+[
+"2026-12-02",
+675000
+],
+[
+"2026-10-12",
+695000
+]
+],
+"sibs": []
+},
+"65536": {
+"raw": "Springfield",
+"school": "Springfield"
+},
+"64806": {
+"raw": "St Martin",
+"school": "St Martin's",
+"empty": false,
+"garden": false,
+"parking": true,
+"ftb": false,
+"sqft": 1345,
+"parish": "St Martin",
+"hist": [],
+"sibs": []
+},
+"63187": {
+"raw": "St Martin",
+"school": "St Martin's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1348,
+"parish": "St Martin",
+"hist": [],
+"sibs": []
+},
+"59548": {
+"raw": "Plat Douet",
+"school": "Plat Douet"
+},
+"58609": {
+"raw": "Samares",
+"school": "Samarès"
+},
+"51929": {
+"raw": "Rouge Bouillon",
+"school": "Rouge Bouillon"
+},
+"68879": {
+"raw": "St Clement",
+"school": "St Clement's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1363,
+"parish": "St Clement",
+"hist": [
+[
+"2026-11-20",
+680000
+]
+],
+"sibs": []
+},
+"69127": {
+"raw": "Rouge Bouillon",
+"school": "Rouge Bouillon"
+},
+"69022": {
+"raw": "Plat Douet",
+"school": "Plat Douet"
+},
+"68983": {
+"raw": "St Saviour",
+"school": "St Saviour's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1085,
+"parish": "St Saviour",
+"hist": [
+[
+"2026-12-03",
+685000
+]
+],
+"sibs": []
+},
+"67307": {
+"raw": "d'Auvergne",
+"school": "d'Auvergne",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": null,
+"parish": "St. Helier",
+"hist": [
+[
+"2026-08-01",
+685000
+]
+],
+"sibs": []
+},
+"36780": {
+"raw": "St Mary",
+"school": "St Mary's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1141,
+"parish": "St Ouen",
+"hist": [],
+"sibs": []
+},
+"69124": {
+"raw": "Bel Royal",
+"school": "Bel Royal",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": null,
+"parish": "St Lawrence",
+"hist": [
+[
+"2026-12-18",
+695000
+]
+],
+"sibs": []
+},
+"69083": {
+"raw": "Plat Douet",
+"school": "Plat Douet"
+},
+"68720": {
+"raw": "St Lawrence",
+"school": "St Lawrence",
+"empty": true,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1284,
+"parish": "St Lawrence",
+"hist": [
+[
+"2026-11-07",
+695000
+]
+],
+"sibs": []
+},
+"68551": {
+"raw": "Grands Vaux",
+"school": "Grands Vaux",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1109,
+"parish": "St Saviour",
+"hist": [
+[
+"2026-10-23",
+695000
+]
+],
+"sibs": []
+},
+"67579": {
+"raw": "St Mary",
+"school": "St Mary's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1009,
+"parish": "St Mary",
+"hist": [
+[
+"2026-10-05",
+695000
+],
+[
+"2026-08-21",
+710000
+]
+],
+"sibs": []
+},
+"67428": {
+"raw": null,
+"school": null
+},
+"67305": {
+"raw": "Plat Douet",
+"school": "Plat Douet"
+},
+"69024": {
+"raw": "Les Landes",
+"school": "Les Landes",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": true,
+"sqft": 1600,
+"parish": "St. Ouen",
+"hist": [
+[
+"2026-12-08",
+699000
+]
+],
+"sibs": []
+},
+"68826": {
+"raw": "Plat Douet",
+"school": "Plat Douet"
+},
+"68144": {
+"raw": "St Mary",
+"school": "St Mary's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1238,
+"parish": "St Mary",
+"hist": [
+[
+"2026-09-25",
+699000
+]
+],
+"sibs": []
+},
+"67750": {
+"raw": "St John",
+"school": "St John's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1008,
+"parish": "St John",
+"hist": [
+[
+"2026-11-09",
+699000
+],
+[
+"2026-09-04",
+745000
+]
+],
+"sibs": []
+},
+"67581": {
+"raw": "Les Landes",
+"school": "Les Landes",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": true,
+"sqft": 1550,
+"parish": "St. Ouen",
+"hist": [
+[
+"2026-08-22",
+699000
+]
+],
+"sibs": []
+},
+"63391": {
+"raw": "St Peter",
+"school": "St Peter's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1331,
+"parish": "St Peter",
+"hist": [
+[
+"2026-09-29",
+699000
+]
+],
+"sibs": []
+},
+"62389": {
+"raw": "Les Landes",
+"school": "Les Landes",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": true,
+"sqft": 980,
+"parish": "St Ouen",
+"hist": [],
+"sibs": []
+},
+"65779": {
+"raw": "Springfield",
+"school": "Springfield"
+},
+"55865": {
+"raw": "Samares",
+"school": "Samarès"
+},
+"68585": {
+"raw": "St Saviour",
+"school": "St Saviour's",
+"empty": true,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": null,
+"parish": "St. Saviour",
+"hist": [
+[
+"2026-11-08",
+699999
+],
+[
+"2026-10-29",
+725000
+]
+],
+"sibs": []
+},
+"65824": {
+"raw": "St Martin",
+"school": "St Martin's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1087,
+"parish": "St Martin",
+"hist": [
+[
+"2026-10-05",
+700000
+],
+[
+"2026-09-05",
+725000
+],
+[
+"2026-07-21",
+749000
+]
+],
+"sibs": []
+},
+"68429": {
+"raw": "Springfield",
+"school": "Springfield"
+},
+"68095": {
+"raw": "St Martin",
+"school": "St Martin's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": null,
+"parish": "St Martin",
+"hist": [
+[
+"2026-10-07",
+710000
+],
+[
+"2026-09-23",
+725000
+]
+],
+"sibs": []
+},
+"67600": {
+"raw": "Janvrin",
+"school": "Janvrin"
+},
+"67312": {
+"raw": "Springfield",
+"school": "Springfield"
+},
+"68145": {
+"raw": "d'Auvergne",
+"school": "d'Auvergne",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": null,
+"parish": "St Helier",
+"hist": [
+[
+"2026-09-25",
+715000
+]
+],
+"sibs": []
+},
+"68001": {
+"raw": "Plat Douet",
+"school": "Plat Douet"
+},
+"67894": {
+"raw": "Plat Douet",
+"school": "Plat Douet"
+},
+"63182": {
+"raw": "d'Auvergne",
+"school": "d'Auvergne",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1303,
+"parish": "St Helier",
+"hist": [],
+"sibs": []
+},
+"51172": {
+"raw": "Rouge Bouillon",
+"school": "Rouge Bouillon"
+},
+"68960": {
+"raw": "Samares",
+"school": "Samarès"
+},
+"68698": {
+"raw": "Samares",
+"school": "Samarès"
+},
+"67354": {
+"raw": "d'Auvergne",
+"school": "d'Auvergne",
+"empty": true,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": null,
+"parish": null,
+"hist": [
+[
+"2026-08-05",
+720000
+]
+],
+"sibs": []
+},
+"64808": {
+"raw": "First Tower",
+"school": "First Tower"
+},
+"62455": {
+"raw": "St Lawrence",
+"school": "St Lawrence",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 872,
+"parish": "St Lawrence",
+"hist": [],
+"sibs": []
+},
+"68791": {
+"raw": "St Martin",
+"school": "St Martin's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 947,
+"parish": "St. Saviour",
+"hist": [
+[
+"2026-11-12",
+725000
+]
+],
+"sibs": []
+},
+"68518": {
+"raw": "St John",
+"school": "St John's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1241,
+"parish": "St. John",
+"hist": [
+[
+"2026-10-21",
+725000
+]
+],
+"sibs": []
+},
+"68380": {
+"raw": "d'Auvergne",
+"school": "d'Auvergne",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1033,
+"parish": "St Helier",
+"hist": [
+[
+"2026-10-13",
+725000
+]
+],
+"sibs": []
+},
+"68038": {
+"raw": "St Clement",
+"school": "St Clement's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1166,
+"parish": "St Clement",
+"hist": [
+[
+"2026-09-18",
+725000
+]
+],
+"sibs": []
+},
+"67596": {
+"raw": "d'Auvergne",
+"school": "d'Auvergne",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": null,
+"parish": "St Helier",
+"hist": [
+[
+"2026-08-24",
+725000
+]
+],
+"sibs": []
+},
+"67299": {
+"raw": "d'Auvergne",
+"school": "d'Auvergne",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1259,
+"parish": "St Helier",
+"hist": [
+[
+"2026-08-01",
+725000
+]
+],
+"sibs": []
+},
+"65988": {
+"raw": "d'Auvergne",
+"school": "d'Auvergne",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1465,
+"parish": "St Helier",
+"hist": [
+[
+"2026-07-21",
+725000
+]
+],
+"sibs": []
+},
+"65593": {
+"raw": "d'Auvergne",
+"school": "d'Auvergne",
+"empty": true,
+"garden": true,
+"parking": true,
+"ftb": true,
+"sqft": 1316,
+"parish": "St Helier",
+"hist": [
+[
+"2026-07-21",
+725000
+]
+],
+"sibs": []
+},
+"64634": {
+"raw": "Grands Vaux",
+"school": "Grands Vaux",
+"empty": true,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1015,
+"parish": "St Saviour",
+"hist": [
+[
+"2026-08-05",
+725000
+]
+],
+"sibs": []
+},
+"53330": {
+"raw": "St John",
+"school": "St John's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1609,
+"parish": "St John",
+"hist": [
+[
+"2026-10-02",
+725000
+]
+],
+"sibs": []
+},
+"52047": {
+"raw": "Janvrin",
+"school": "Janvrin"
+},
+"64020": {
+"raw": "Plat Douet",
+"school": "Plat Douet"
+},
+"68943": {
+"raw": "St Lawrence",
+"school": "St Lawrence",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1141,
+"parish": "St Lawrence",
+"hist": [
+[
+"2026-11-27",
+735000
+]
+],
+"sibs": []
+},
+"68444": {
+"raw": "Bel Royal",
+"school": "Bel Royal",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 974,
+"parish": "St Lawrence",
+"hist": [
+[
+"2026-10-16",
+735000
+]
+],
+"sibs": []
+},
+"68442": {
+"raw": "Plat Douet",
+"school": "Plat Douet"
+},
+"66938": {
+"raw": "St Saviour",
+"school": "St Saviour's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1216,
+"parish": "St Saviour",
+"hist": [
+[
+"2026-10-05",
+735000
+],
+[
+"2026-07-24",
+759000
+]
+],
+"sibs": []
+},
+"66685": {
+"raw": "Samares",
+"school": "Samarès"
+},
+"65470": {
+"raw": "First Tower",
+"school": "First Tower"
+},
+"64262": {
+"raw": "d'Auvergne",
+"school": "d'Auvergne",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": null,
+"parish": "St Helier",
+"hist": [],
+"sibs": []
+},
+"63656": {
+"raw": "St Saviour",
+"school": "St Saviour's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1442,
+"parish": "St Saviour",
+"hist": [
+[
+"2026-10-04",
+735000
+]
+],
+"sibs": []
+},
+"36751": {
+"raw": "Rouge Bouillon",
+"school": "Rouge Bouillon"
+},
+"68418": {
+"raw": "St Luke",
+"school": "St Luke's"
+},
+"68254": {
+"raw": "Rouge Bouillon",
+"school": "Rouge Bouillon"
+},
+"68197": {
+"raw": "Bel Royal",
+"school": "Bel Royal",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1123,
+"parish": "St. Lawrence",
+"hist": [
+[
+"2026-09-30",
+739000
+]
+],
+"sibs": []
+},
+"63990": {
+"raw": "St Peter",
+"school": "St Peter's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1136,
+"parish": "St. Peter",
+"hist": [],
+"sibs": []
+},
+"68829": {
+"raw": "St Saviour",
+"school": "St Saviour's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1238,
+"parish": "St. Saviour",
+"hist": [
+[
+"2026-11-17",
+745000
+]
+],
+"sibs": []
+},
+"68563": {
+"raw": "Plat Douet",
+"school": "Plat Douet"
+},
+"67924": {
+"raw": "St Saviour",
+"school": "St Saviour's",
+"empty": true,
+"garden": false,
+"parking": true,
+"ftb": false,
+"sqft": 1636,
+"parish": "St Saviour",
+"hist": [
+[
+"2026-10-23",
+745000
+],
+[
+"2026-09-16",
+795000
+]
+],
+"sibs": []
+},
+"68013": {
+"raw": "Samares",
+"school": "Samarès"
+},
+"67637": {
+"raw": "St Clement",
+"school": "St Clement's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1613,
+"parish": "St. Clement",
+"hist": [
+[
+"2026-10-06",
+745000
+],
+[
+"2026-08-25",
+785000
+]
+],
+"sibs": []
+},
+"68798": {
+"raw": "St John",
+"school": "St John's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1192,
+"parish": "St John",
+"hist": [
+[
+"2026-11-13",
+749000
+]
+],
+"sibs": []
+},
+"68774": {
+"raw": "St Clement",
+"school": "St Clement's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1124,
+"parish": "St Clement",
+"hist": [
+[
+"2026-11-11",
+749000
+]
+],
+"sibs": []
+},
+"68527": {
+"raw": "St Peter",
+"school": "St Peter's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 2852,
+"parish": "St Peter",
+"hist": [
+[
+"2026-11-19",
+749000
+],
+[
+"2026-10-22",
+795000
+]
+],
+"sibs": []
+},
+"68524": {
+"raw": "St Lawrence",
+"school": "St Lawrence",
+"empty": true,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1666,
+"parish": "St Lawrence",
+"hist": [
+[
+"2026-12-02",
+749000
+],
+[
+"2026-10-22",
+775000
+]
+],
+"sibs": []
+},
+"68453": {
+"raw": "La Moye",
+"school": "La Moye",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1157,
+"parish": "St Brelade",
+"hist": [
+[
+"2026-10-17",
+749000
+]
+],
+"sibs": [
+{
+"id": 67731,
+"agent": "Benest Estates",
+"price": 799000
+}
+]
+},
+"68153": {
+"raw": "St Clement",
+"school": "St Clement's",
+"empty": true,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1236,
+"parish": "St Clement",
+"hist": [
+[
+"2026-10-27",
+749000
+],
+[
+"2026-09-26",
+799999
+]
+],
+"sibs": []
+},
+"67724": {
+"raw": "Grouville",
+"school": "Grouville",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1550,
+"parish": "Grouville",
+"hist": [
+[
+"2026-10-24",
+749000
+],
+[
+"2026-10-02",
+775000
+],
+[
+"2026-09-02",
+850000
+]
+],
+"sibs": []
+},
+"67237": {
+"raw": "Grands Vaux",
+"school": "Grands Vaux",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1199,
+"parish": "St Helier",
+"hist": [
+[
+"2026-09-11",
+749000
+],
+[
+"2026-07-29",
+775000
+]
+],
+"sibs": []
+},
+"65706": {
+"raw": "Mont Nicolle",
+"school": "Mont Nicolle",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1977,
+"parish": "St Brelade",
+"hist": [
+[
+"2026-10-01",
+749000
+],
+[
+"2026-07-21",
+799000
+]
+],
+"sibs": []
+},
+"60792": {
+"raw": "St Clement",
+"school": "St Clement's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1109,
+"parish": "St. Clement",
+"hist": [
+[
+"2026-11-20",
+749000
+]
+],
+"sibs": []
+},
+"66583": {
+"raw": "d'Auvergne",
+"school": "d'Auvergne",
+"empty": true,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1469,
+"parish": "St Helier",
+"hist": [
+[
+"2026-10-07",
+749950
+],
+[
+"2026-07-21",
+799950
+]
+],
+"sibs": []
+},
+"69050": {
+"raw": "St Luke",
+"school": "St Luke's"
+},
+"68703": {
+"raw": "d'Auvergne",
+"school": "d'Auvergne",
+"empty": false,
+"garden": false,
+"parking": true,
+"ftb": false,
+"sqft": null,
+"parish": "St Helier",
+"hist": [
+[
+"2026-11-06",
+750000
+]
+],
+"sibs": []
+},
+"68324": {
+"raw": "Mont Nicolle",
+"school": "Mont Nicolle",
+"empty": true,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1014,
+"parish": "St. Brelade",
+"hist": [
+[
+"2026-10-08",
+750000
+]
+],
+"sibs": []
+},
+"66786": {
+"raw": "Samares",
+"school": "Samarès"
+},
+"36012": {
+"raw": "Samares",
+"school": "Samarès"
+},
+"67217": {
+"raw": "d'Auvergne",
+"school": "d'Auvergne",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 958,
+"parish": "St. Helier",
+"hist": [
+[
+"2026-09-12",
+755000
+],
+[
+"2026-07-28",
+765000
+]
+],
+"sibs": []
+},
+"66620": {
+"raw": "St Clement",
+"school": "St Clement's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1278,
+"parish": "St Clement",
+"hist": [
+[
+"2026-07-21",
+789000
+]
+],
+"sibs": []
+},
+"64891": {
+"raw": "Bel Royal",
+"school": "Bel Royal",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": true,
+"sqft": 1324,
+"parish": "St Lawrence",
+"hist": [
+[
+"2026-08-15",
+759000
+]
+],
+"sibs": []
+},
+"68736": {
+"raw": "Plat Douet",
+"school": "Plat Douet"
+},
+"68541": {
+"raw": "St Martin",
+"school": "St Martin's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": true,
+"sqft": 1694,
+"parish": "St. Martin",
+"hist": [
+[
+"2026-10-22",
+760000
+]
+],
+"sibs": []
+},
+"68211": {
+"raw": "First Tower",
+"school": "First Tower"
+},
+"68973": {
+"raw": "Samares",
+"school": "Samarès"
+},
+"68327": {
+"raw": "Grouville",
+"school": "Grouville",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1238,
+"parish": "St Saviour",
+"hist": [
+[
+"2026-10-08",
+765000
+]
+],
+"sibs": []
+},
+"68161": {
+"raw": "Grouville",
+"school": "Grouville",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1394,
+"parish": "Grouville",
+"hist": [
+[
+"2026-11-06",
+765000
+],
+[
+"2026-11-05",
+785000
+],
+[
+"2026-11-04",
+765000
+],
+[
+"2026-09-28",
+785000
+]
+],
+"sibs": []
+},
+"67696": {
+"raw": "St Clement",
+"school": "St Clement's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": null,
+"parish": "St Clement",
+"hist": [
+[
+"2026-08-30",
+765000
+]
+],
+"sibs": []
+},
+"67127": {
+"raw": "Grands Vaux",
+"school": "Grands Vaux",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1330,
+"parish": "St Saviour",
+"hist": [
+[
+"2026-10-13",
+765000
+]
+],
+"sibs": []
+},
+"66706": {
+"raw": "Springfield",
+"school": "Springfield"
+},
+"66676": {
+"raw": "Plat Douet",
+"school": "Plat Douet"
+},
+"65689": {
+"raw": "La Moye",
+"school": "La Moye",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1171,
+"parish": "St Brelade",
+"hist": [
+[
+"2026-10-01",
+765000
+]
+],
+"sibs": []
+},
+"68382": {
+"raw": "Bel Royal",
+"school": "Bel Royal",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1414,
+"parish": "St. Lawrence",
+"hist": [
+[
+"2026-10-13",
+770000
+]
+],
+"sibs": []
+},
+"68560": {
+"raw": "St Martin",
+"school": "St Martin's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1626,
+"parish": "St Martin",
+"hist": [
+[
+"2026-12-07",
+775000
+],
+[
+"2026-10-25",
+795000
+]
+],
+"sibs": []
+},
+"68519": {
+"raw": "St Clement",
+"school": "St Clement's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": null,
+"parish": "St. Clement",
+"hist": [
+[
+"2026-11-02",
+775000
+],
+[
+"2026-10-21",
+795000
+]
+],
+"sibs": [
+{
+"id": 65865,
+"agent": "Hector Mac",
+"price": 795000
+}
+]
+},
+"67669": {
+"raw": "Bel Royal",
+"school": "Bel Royal",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": true,
+"sqft": 1347,
+"parish": "St Lawrence",
+"hist": [
+[
+"2026-11-10",
+775000
+],
+[
+"2026-08-28",
+795000
+]
+],
+"sibs": []
+},
+"64869": {
+"raw": "Springfield",
+"school": "Springfield"
+},
+"69019": {
+"raw": "Bel Royal",
+"school": "Bel Royal",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1309,
+"parish": "St Lawrence",
+"hist": [
+[
+"2026-12-07",
+780000
+]
+],
+"sibs": []
+},
+"64162": {
+"raw": "St Luke",
+"school": "St Luke's"
+},
+"67861": {
+"raw": "St Mary",
+"school": "St Mary's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1446,
+"parish": "St Ouen",
+"hist": [
+[
+"2026-10-12",
+789000
+],
+[
+"2026-09-11",
+825000
+]
+],
+"sibs": []
+},
+"57309": {
+"raw": "d'Auvergne",
+"school": "d'Auvergne",
+"empty": true,
+"garden": true,
+"parking": false,
+"ftb": false,
+"sqft": 1593,
+"parish": "St Helier",
+"hist": [
+[
+"2026-11-20",
+785000
+]
+],
+"sibs": []
+},
+"64674": {
+"raw": "Grands Vaux",
+"school": "Grands Vaux",
+"empty": true,
+"garden": false,
+"parking": true,
+"ftb": false,
+"sqft": 1452,
+"parish": "St Saviour",
+"hist": [
+[
+"2026-08-05",
+789000
+]
+],
+"sibs": []
+},
+"48671": {
+"raw": "La Moye",
+"school": "La Moye",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1399,
+"parish": "St Brelade",
+"hist": [],
+"sibs": []
+},
+"68910": {
+"raw": "First Tower",
+"school": "First Tower"
+},
+"68641": {
+"raw": "d'Auvergne",
+"school": "d'Auvergne",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1410,
+"parish": "St. Helier",
+"hist": [
+[
+"2026-11-17",
+795000
+],
+[
+"2026-11-03",
+815000
+]
+],
+"sibs": []
+},
+"68289": {
+"raw": "Grouville",
+"school": "Grouville",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1125,
+"parish": "Grouville",
+"hist": [
+[
+"2026-10-06",
+795000
+]
+],
+"sibs": []
+},
+"67327": {
+"raw": "St Clement",
+"school": "St Clement's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": null,
+"parish": "St Clement",
+"hist": [
+[
+"2026-08-04",
+795000
+]
+],
+"sibs": []
+},
+"67167": {
+"raw": "Samares",
+"school": "Samarès"
+},
+"66947": {
+"raw": "St Luke",
+"school": "St Luke's"
+},
+"65617": {
+"raw": "d'Auvergne",
+"school": "d'Auvergne",
+"empty": false,
+"garden": true,
+"parking": false,
+"ftb": false,
+"sqft": 1454,
+"parish": "St Helier",
+"hist": [
+[
+"2026-07-21",
+795000
+]
+],
+"sibs": []
+},
+"64862": {
+"raw": "Plat Douet",
+"school": "Plat Douet"
+},
+"63158": {
+"raw": "Plat Douet",
+"school": "Plat Douet"
+},
+"62753": {
+"raw": "Grands Vaux",
+"school": "Grands Vaux",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1270,
+"parish": "St Helier",
+"hist": [],
+"sibs": []
+},
+"56909": {
+"raw": "Plat Douet",
+"school": "Plat Douet"
+},
+"53053": {
+"raw": "St Luke",
+"school": "St Luke's"
+},
+"68528": {
+"raw": "St Martin",
+"school": "St Martin's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": true,
+"sqft": 1095,
+"parish": "St Martin",
+"hist": [
+[
+"2026-10-22",
+799000
+]
+],
+"sibs": []
+},
+"68328": {
+"raw": "Grouville",
+"school": "Grouville",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1238,
+"parish": "St Saviour",
+"hist": [
+[
+"2026-10-28",
+799000
+],
+[
+"2026-10-08",
+840000
+]
+],
+"sibs": []
+},
+"68056": {
+"raw": "La Moye",
+"school": "La Moye",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1837,
+"parish": "St Brelade",
+"hist": [
+[
+"2026-10-08",
+799000
+],
+[
+"2026-09-19",
+825000
+]
+],
+"sibs": []
+},
+"67792": {
+"raw": "d'Auvergne",
+"school": "d'Auvergne",
+"empty": true,
+"garden": true,
+"parking": false,
+"ftb": false,
+"sqft": 1668,
+"parish": "St Helier",
+"hist": [
+[
+"2026-11-20",
+799000
+],
+[
+"2026-09-08",
+825000
+]
+],
+"sibs": []
+},
+"67623": {
+"raw": "Trinity",
+"school": "Trinity",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 17201,
+"parish": "Trinity",
+"hist": [
+[
+"2026-08-25",
+799000
+]
+],
+"sibs": []
+},
+"67430": {
+"raw": "St Saviour",
+"school": "St Saviour's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1186,
+"parish": "St Saviour",
+"hist": [
+[
+"2026-11-03",
+799000
+],
+[
+"2026-08-08",
+829000
+]
+],
+"sibs": []
+},
+"66675": {
+"raw": "Plat Douet",
+"school": "Plat Douet"
+},
+"64637": {
+"raw": "St Martin",
+"school": "St Martin's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": true,
+"sqft": 1098,
+"parish": "St Martin",
+"hist": [
+[
+"2026-08-22",
+799000
+]
+],
+"sibs": []
+},
+"63557": {
+"raw": "St Saviour",
+"school": "St Saviour's",
+"empty": true,
+"garden": false,
+"parking": true,
+"ftb": false,
+"sqft": 2837,
+"parish": "St Saviour",
+"hist": [],
+"sibs": []
+},
+"62122": {
+"raw": "Rouge Bouillon",
+"school": "Rouge Bouillon"
+},
+"69108": {
+"raw": "St Saviour",
+"school": "St Saviour's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1270,
+"parish": "St. Saviour",
+"hist": [
+[
+"2026-12-16",
+815000
+]
+],
+"sibs": []
+},
+"69073": {
+"raw": "d'Auvergne",
+"school": "d'Auvergne",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1786,
+"parish": "St Helier",
+"hist": [
+[
+"2026-12-12",
+825000
+]
+],
+"sibs": []
+},
+"68780": {
+"raw": "St Lawrence",
+"school": "St Lawrence",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1356,
+"parish": "St. Lawrence",
+"hist": [
+[
+"2026-11-12",
+825000
+]
+],
+"sibs": [
+{
+"id": 68740,
+"agent": "Gaudin & Co",
+"price": 825000
+},
+{
+"id": 68722,
+"agent": "Red Properties",
+"price": 825000
+}
+]
+},
+"68739": {
+"raw": "St Saviour",
+"school": "St Saviour's",
+"empty": false,
+"garden": false,
+"parking": true,
+"ftb": false,
+"sqft": 2034,
+"parish": "St. Saviour",
+"hist": [
+[
+"2026-11-09",
+825000
+]
+],
+"sibs": []
+},
+"68347": {
+"raw": "St Mary",
+"school": "St Mary's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1427,
+"parish": "St. Ouen",
+"hist": [
+[
+"2026-10-09",
+825000
+]
+],
+"sibs": []
+},
+"67703": {
+"raw": "St Saviour",
+"school": "St Saviour's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 2391,
+"parish": "St Saviour",
+"hist": [
+[
+"2026-10-30",
+825000
+],
+[
+"2026-09-01",
+850000
+]
+],
+"sibs": []
+},
+"67569": {
+"raw": "d'Auvergne",
+"school": "d'Auvergne",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": true,
+"sqft": 1744,
+"parish": "St Helier",
+"hist": [
+[
+"2026-12-15",
+825000
+],
+[
+"2026-12-15",
+795000
+],
+[
+"2026-08-21",
+825000
+]
+],
+"sibs": []
+},
+"64881": {
+"raw": "d'Auvergne",
+"school": "d'Auvergne",
+"empty": true,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1258,
+"parish": "St Helier",
+"hist": [
+[
+"2026-10-19",
+825000
+]
+],
+"sibs": []
+},
+"58388": {
+"raw": "St Martin",
+"school": "St Martin's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1819,
+"parish": "St. Saviour",
+"hist": [],
+"sibs": []
+},
+"68249": {
+"raw": "La Moye",
+"school": "La Moye",
+"empty": true,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1221,
+"parish": "St. Brelade",
+"hist": [
+[
+"2026-10-03",
+829000
+]
+],
+"sibs": []
+},
+"68081": {
+"raw": "Springfield",
+"school": "Springfield"
+},
+"68268": {
+"raw": "St Lawrence",
+"school": "St Lawrence",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1233,
+"parish": "St Lawrence",
+"hist": [
+[
+"2026-10-06",
+835000
+]
+],
+"sibs": []
+},
+"65632": {
+"raw": "d'Auvergne",
+"school": "d'Auvergne",
+"empty": false,
+"garden": true,
+"parking": false,
+"ftb": false,
+"sqft": 1402,
+"parish": "St Helier",
+"hist": [
+[
+"2026-10-14",
+835000
+],
+[
+"2026-07-21",
+850000
+]
+],
+"sibs": []
+},
+"54056": {
+"raw": "St Saviour",
+"school": "St Saviour's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": null,
+"parish": "St Saviour",
+"hist": [],
+"sibs": []
+},
+"68293": {
+"raw": "Samares",
+"school": "Samarès"
+},
+"67501": {
+"raw": "Grouville",
+"school": "Grouville",
+"empty": true,
+"garden": false,
+"parking": true,
+"ftb": false,
+"sqft": null,
+"parish": "Grouville",
+"hist": [
+[
+"2026-08-15",
+845000
+]
+],
+"sibs": []
+},
+"59585": {
+"raw": "Grouville",
+"school": "Grouville",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1354,
+"parish": "Grouville",
+"hist": [],
+"sibs": []
+},
+"67267": {
+"raw": "d'Auvergne",
+"school": "d'Auvergne",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": true,
+"sqft": 1086,
+"parish": "St Helier",
+"hist": [
+[
+"2026-12-22",
+849000
+],
+[
+"2026-07-30",
+885000
+]
+],
+"sibs": []
+},
+"32812": {
+"raw": "First Tower",
+"school": "First Tower"
+},
+"67209": {
+"raw": "Samares",
+"school": "Samarès"
+},
+"67177": {
+"raw": "Trinity",
+"school": "Trinity",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1239,
+"parish": "St Helier",
+"hist": [
+[
+"2026-11-03",
+850000
+],
+[
+"2026-07-28",
+875000
+]
+],
+"sibs": []
+},
+"61221": {
+"raw": "Bel Royal",
+"school": "Bel Royal",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 2001,
+"parish": "St Lawrence",
+"hist": [],
+"sibs": []
+},
+"67413": {
+"raw": "First Tower",
+"school": "First Tower"
+},
+"69128": {
+"raw": "Bel Royal",
+"school": "Bel Royal",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1055,
+"parish": "St Lawrence",
+"hist": [
+[
+"2026-12-19",
+875000
+]
+],
+"sibs": []
+},
+"68584": {
+"raw": "Rouge Bouillon",
+"school": "Rouge Bouillon"
+},
+"68287": {
+"raw": "St Mary",
+"school": "St Mary's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1424,
+"parish": "St. Mary",
+"hist": [
+[
+"2026-10-06",
+875000
+]
+],
+"sibs": []
+},
+"67144": {
+"raw": "Mont Nicolle",
+"school": "Mont Nicolle",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1275,
+"parish": "St Brelade",
+"hist": [],
+"sibs": []
+},
+"66936": {
+"raw": "St John",
+"school": "St John's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1474,
+"parish": "St John",
+"hist": [
+[
+"2026-07-23",
+875000
+]
+],
+"sibs": []
+},
+"64225": {
+"raw": "Samares",
+"school": "Samarès"
+},
+"63153": {
+"raw": "Mont Nicolle",
+"school": "Mont Nicolle",
+"empty": false,
+"garden": true,
+"parking": false,
+"ftb": false,
+"sqft": 2008,
+"parish": "St Brelade",
+"hist": [],
+"sibs": [
+{
+"id": 61627,
+"agent": "Hunt Estates",
+"price": 875000
+},
+{
+"id": 59555,
+"agent": "Knight Frank Jersey",
+"price": 875000
+}
+]
+},
+"60994": {
+"raw": "Mont Nicolle",
+"school": "Mont Nicolle",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 2165,
+"parish": "St Brelade",
+"hist": [],
+"sibs": [
+{
+"id": 57050,
+"agent": "Knight Frank Jersey",
+"price": 875000
+}
+]
+},
+"49310": {
+"raw": "Trinity",
+"school": "Trinity",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1119,
+"parish": "Trinity",
+"hist": [],
+"sibs": []
+},
+"65182": {
+"raw": "St Mary",
+"school": "St Mary's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1965,
+"parish": "St Peter",
+"hist": [],
+"sibs": []
+},
+"68855": {
+"raw": "St Martin",
+"school": "St Martin's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1464,
+"parish": "St. Martin",
+"hist": [
+[
+"2026-11-19",
+895000
+]
+],
+"sibs": []
+},
+"68566": {
+"raw": "St Clement",
+"school": "St Clement's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1220,
+"parish": "St. Clement",
+"hist": [
+[
+"2026-10-26",
+895000
+]
+],
+"sibs": [
+{
+"id": 68101,
+"agent": "Troys",
+"price": 895000
+}
+]
+},
+"68448": {
+"raw": "Grouville",
+"school": "Grouville",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": null,
+"parish": "Grouville",
+"hist": [
+[
+"2026-10-16",
+895000
+]
+],
+"sibs": []
+},
+"67752": {
+"raw": "Samares",
+"school": "Samarès"
+},
+"65532": {
+"raw": "Janvrin",
+"school": "Janvrin"
+},
+"67904": {
+"raw": "St Martin",
+"school": "St Martin's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": null,
+"parish": "St Martin",
+"hist": [
+[
+"2026-10-15",
+900000
+],
+[
+"2026-09-22",
+950000
+],
+[
+"2026-09-14",
+975000
+]
+],
+"sibs": []
+},
+"67363": {
+"raw": "Bel Royal",
+"school": "Bel Royal",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1476,
+"parish": "St Lawrence",
+"hist": [
+[
+"2026-11-10",
+895000
+],
+[
+"2026-08-05",
+925000
+]
+],
+"sibs": []
+},
+"65633": {
+"raw": "d'Auvergne",
+"school": "d'Auvergne",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1372,
+"parish": "St Helier",
+"hist": [
+[
+"2026-07-21",
+895000
+]
+],
+"sibs": []
+},
+"68799": {
+"raw": "St Clement",
+"school": "St Clement's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1451,
+"parish": "St Clement",
+"hist": [
+[
+"2026-11-13",
+899000
+]
+],
+"sibs": []
+},
+"68659": {
+"raw": "Samares",
+"school": "Samarès"
+},
+"62323": {
+"raw": "St Peter",
+"school": "St Peter's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 2143,
+"parish": "St Peter",
+"hist": [],
+"sibs": []
+},
+"67547": {
+"raw": "St Martin",
+"school": "St Martin's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1593,
+"parish": "St. Martin",
+"hist": [
+[
+"2026-10-16",
+900000
+],
+[
+"2026-09-23",
+950000
+],
+[
+"2026-08-20",
+975000
+]
+],
+"sibs": []
+},
+"68166": {
+"raw": "d'Auvergne",
+"school": "d'Auvergne",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1206,
+"parish": "St Helier",
+"hist": [
+[
+"2026-09-28",
+915000
+]
+],
+"sibs": [
+{
+"id": 64980,
+"agent": "Pinnacle Estates",
+"price": 945000
+}
+]
+},
+"67423": {
+"raw": "Mont Nicolle",
+"school": "Mont Nicolle",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1238,
+"parish": "St. Brelade",
+"hist": [
+[
+"2026-08-07",
+915000
+]
+],
+"sibs": []
+},
+"68317": {
+"raw": "St Clement",
+"school": "St Clement's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1916,
+"parish": "St. Clement",
+"hist": [
+[
+"2026-10-07",
+920000
+]
+],
+"sibs": []
+},
+"67709": {
+"raw": "d'Auvergne",
+"school": "d'Auvergne",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 2091,
+"parish": "St Helier",
+"hist": [
+[
+"2026-09-01",
+945000
+]
+],
+"sibs": []
+},
+"64783": {
+"raw": "Janvrin",
+"school": "Janvrin"
+},
+"68909": {
+"raw": "Mont Nicolle",
+"school": "Mont Nicolle",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1922,
+"parish": "St Brelade",
+"hist": [
+[
+"2026-11-24",
+949000
+]
+],
+"sibs": []
+},
+"61656": {
+"raw": "d'Auvergne",
+"school": "d'Auvergne",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 2013,
+"parish": "St. Helier",
+"hist": [],
+"sibs": []
+},
+"68622": {
+"raw": "Trinity",
+"school": "Trinity",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1367,
+"parish": "Trinity",
+"hist": [
+[
+"2026-11-02",
+950000
+]
+],
+"sibs": []
+},
+"66420": {
+"raw": "Grouville",
+"school": "Grouville",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1216,
+"parish": "Grouville",
+"hist": [
+[
+"2026-10-02",
+950000
+],
+[
+"2026-07-21",
+995000
+]
+],
+"sibs": []
+},
+"63714": {
+"raw": "St Peter",
+"school": "St Peter's",
+"empty": false,
+"garden": false,
+"parking": true,
+"ftb": false,
+"sqft": 2303,
+"parish": "St Peter",
+"hist": [],
+"sibs": []
+},
+"54513": {
+"raw": "La Moye",
+"school": "La Moye",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1572,
+"parish": "St. Brelade",
+"hist": [],
+"sibs": []
+},
+"68753": {
+"raw": "Plat Douet",
+"school": "Plat Douet"
+},
+"58052": {
+"raw": "St Lawrence",
+"school": "St Lawrence",
+"empty": true,
+"garden": false,
+"parking": true,
+"ftb": false,
+"sqft": null,
+"parish": "St Lawrence",
+"hist": [
+[
+"2026-09-28",
+975000
+]
+],
+"sibs": []
+},
+"67758": {
+"raw": "Samares",
+"school": "Samarès"
+},
+"68504": {
+"raw": "Trinity",
+"school": "Trinity",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1250,
+"parish": "Trinity",
+"hist": [
+[
+"2026-10-21",
+985000
+]
+],
+"sibs": []
+},
+"67617": {
+"raw": "Trinity",
+"school": "Trinity",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": null,
+"parish": "Trinity",
+"hist": [
+[
+"2026-09-04",
+985000
+],
+[
+"2026-08-24",
+950000
+]
+],
+"sibs": []
+},
+"65816": {
+"raw": "Trinity",
+"school": "Trinity",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1216,
+"parish": "Trinity",
+"hist": [
+[
+"2026-07-21",
+985000
+]
+],
+"sibs": []
+},
+"68778": {
+"raw": "St John",
+"school": "St John's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 2411,
+"parish": "St John",
+"hist": [
+[
+"2026-11-11",
+995000
+]
+],
+"sibs": []
+},
+"68189": {
+"raw": "Bel Royal",
+"school": "Bel Royal",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1364,
+"parish": "St Lawrence",
+"hist": [
+[
+"2026-09-29",
+995000
+]
+],
+"sibs": []
+},
+"68147": {
+"raw": "Bel Royal",
+"school": "Bel Royal",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1702,
+"parish": "St. Lawrence",
+"hist": [
+[
+"2026-11-28",
+995000
+],
+[
+"2026-11-04",
+1045000
+],
+[
+"2026-09-26",
+1085000
+]
+],
+"sibs": [
+{
+"id": 68120,
+"agent": "Le Rossignol Estates",
+"price": 995000
+}
+]
+},
+"67578": {
+"raw": "Trinity",
+"school": "Trinity",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": null,
+"parish": "Trinity",
+"hist": [
+[
+"2026-08-25",
+995000
+],
+[
+"2026-08-21",
+990000
+]
+],
+"sibs": []
+},
+"65149": {
+"raw": "St Peter",
+"school": "St Peter's",
+"empty": false,
+"garden": false,
+"parking": true,
+"ftb": false,
+"sqft": 887,
+"parish": "St Peter",
+"hist": [],
+"sibs": []
+},
+"62998": {
+"raw": "St Peter",
+"school": "St Peter's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1645,
+"parish": "St Peter",
+"hist": [],
+"sibs": [
+{
+"id": 61571,
+"agent": "Hunt Estates",
+"price": 995000
+}
+]
+},
+"62848": {
+"raw": "Mont Nicolle",
+"school": "Mont Nicolle",
+"empty": false,
+"garden": false,
+"parking": true,
+"ftb": false,
+"sqft": 2228,
+"parish": "St Brelade",
+"hist": [
+[
+"2026-08-11",
+995000
+]
+],
+"sibs": []
+},
+"53375": {
+"raw": "First Tower",
+"school": "First Tower"
+},
+"65537": {
+"raw": "Janvrin",
+"school": "Janvrin"
+},
+"68529": {
+"raw": "Plat Douet",
+"school": "Plat Douet"
+},
+"65136": {
+"raw": "St Clement",
+"school": "St Clement's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1668,
+"parish": "St Clement",
+"hist": [],
+"sibs": []
+},
+"64109": {
+"raw": "Plat Douet",
+"school": "Plat Douet"
+},
+"55280": {
+"raw": "First Tower",
+"school": "First Tower"
+},
+"64267": {
+"raw": "Janvrin",
+"school": "Janvrin"
+},
+"69011": {
+"raw": "Grands Vaux",
+"school": "Grands Vaux",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 2067,
+"parish": "St Saviour",
+"hist": [
+[
+"2026-12-07",
+999999
+]
+],
+"sibs": []
+},
+"67441": {
+"raw": "Grands Vaux",
+"school": "Grands Vaux",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 2021,
+"parish": "St Saviour",
+"hist": [
+[
+"2026-10-26",
+999999
+],
+[
+"2026-09-21",
+1050000
+],
+[
+"2026-08-10",
+1100000
+]
+],
+"sibs": []
+},
+"68621": {
+"raw": "St Clement",
+"school": "St Clement's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1661,
+"parish": "St Clement",
+"hist": [
+[
+"2026-11-02",
+1025000
+]
+],
+"sibs": []
+},
+"68886": {
+"raw": "Les Landes",
+"school": "Les Landes",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1408,
+"parish": "St Ouen",
+"hist": [
+[
+"2026-11-21",
+1050000
+]
+],
+"sibs": []
+},
+"68283": {
+"raw": "St Lawrence",
+"school": "St Lawrence",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1789,
+"parish": "St Lawrence",
+"hist": [
+[
+"2026-10-06",
+1050000
+]
+],
+"sibs": []
+},
+"65073": {
+"raw": "First Tower",
+"school": "First Tower"
+},
+"68688": {
+"raw": "St Mary",
+"school": "St Mary's",
+"empty": true,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1467,
+"parish": "St. Ouen",
+"hist": [
+[
+"2026-11-05",
+1070000
+]
+],
+"sibs": []
+},
+"69141": {
+"raw": "St Martin",
+"school": "St Martin's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 2018,
+"parish": "St Saviour",
+"hist": [
+[
+"2026-12-23",
+1095000
+]
+],
+"sibs": []
+},
+"68646": {
+"raw": "St Saviour",
+"school": "St Saviour's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 2034,
+"parish": "St. Saviour",
+"hist": [
+[
+"2026-11-04",
+1095000
+]
+],
+"sibs": []
+},
+"68259": {
+"raw": "St Clement",
+"school": "St Clement's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 2347,
+"parish": "St. Clement",
+"hist": [
+[
+"2026-10-05",
+1095000
+]
+],
+"sibs": []
+},
+"67745": {
+"raw": "St John",
+"school": "St John's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1515,
+"parish": "St John",
+"hist": [
+[
+"2026-09-04",
+1095000
+]
+],
+"sibs": []
+},
+"67345": {
+"raw": "St Peter",
+"school": "St Peter's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 2314,
+"parish": "St. Peter",
+"hist": [
+[
+"2026-12-20",
+1095000
+],
+[
+"2026-12-07",
+1150000
+],
+[
+"2026-12-04",
+995995
+],
+[
+"2026-10-06",
+1150000
+],
+[
+"2026-08-04",
+1195000
+]
+],
+"sibs": []
+},
+"65373": {
+"raw": "St Peter",
+"school": "St Peter's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 2314,
+"parish": "St Peter",
+"hist": [
+[
+"2026-12-18",
+1095000
+],
+[
+"2026-10-08",
+1150000
+],
+[
+"2026-07-06",
+1195000
+]
+],
+"sibs": []
+},
+"65370": {
+"raw": "St Peter",
+"school": "St Peter's",
+"empty": true,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1962,
+"parish": "St Peter",
+"hist": [
+[
+"2026-10-08",
+1095000
+],
+[
+"2026-07-06",
+1150000
+]
+],
+"sibs": []
+},
+"48819": {
+"raw": "St Peter",
+"school": "St Peter's",
+"empty": false,
+"garden": false,
+"parking": true,
+"ftb": false,
+"sqft": 1454,
+"parish": "St Peter",
+"hist": [],
+"sibs": [
+{
+"id": 48646,
+"agent": "Benest Estates",
+"price": 1095000
+}
+]
+},
+"65648": {
+"raw": "Samares",
+"school": "Samarès"
+},
+"65234": {
+"raw": "First Tower",
+"school": "First Tower"
+},
+"64219": {
+"raw": "St John",
+"school": "St John's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1604,
+"parish": "St John",
+"hist": [],
+"sibs": []
+},
+"68425": {
+"raw": "Janvrin",
+"school": "Janvrin"
+},
+"62473": {
+"raw": "Janvrin",
+"school": "Janvrin"
+},
+"54068": {
+"raw": "Janvrin",
+"school": "Janvrin"
+},
+"67436": {
+"raw": "St Mary",
+"school": "St Mary's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 3175,
+"parish": "St Mary",
+"hist": [
+[
+"2026-11-28",
+1130000
+],
+[
+"2026-08-10",
+1195000
+]
+],
+"sibs": []
+},
+"63694": {
+"raw": "d'Auvergne",
+"school": "d'Auvergne",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": null,
+"parish": "St. Helier",
+"hist": [
+[
+"2026-10-20",
+1150000
+]
+],
+"sibs": []
+},
+"63444": {
+"raw": "St Saviour",
+"school": "St Saviour's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 3620,
+"parish": "St Saviour",
+"hist": [
+[
+"2026-09-29",
+1150000
+],
+[
+"2026-08-13",
+1299000
+]
+],
+"sibs": []
+},
+"52635": {
+"raw": "d'Auvergne",
+"school": "d'Auvergne",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 2212,
+"parish": "St Helier",
+"hist": [],
+"sibs": []
+},
+"64938": {
+"raw": "St John",
+"school": "St John's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 2847,
+"parish": "St John",
+"hist": [],
+"sibs": []
+},
+"64893": {
+"raw": "Trinity",
+"school": "Trinity",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": null,
+"parish": "Trinity",
+"hist": [],
+"sibs": []
+},
+"68917": {
+"raw": "St John",
+"school": "St John's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1798,
+"parish": "St. John",
+"hist": [
+[
+"2026-11-25",
+1195000
+]
+],
+"sibs": []
+},
+"68705": {
+"raw": "St Martin",
+"school": "St Martin's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 2363,
+"parish": "St Martin",
+"hist": [
+[
+"2026-11-06",
+1195000
+]
+],
+"sibs": []
+},
+"68642": {
+"raw": "St Clement",
+"school": "St Clement's",
+"empty": true,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1873,
+"parish": "St Clement",
+"hist": [
+[
+"2026-11-03",
+1195000
+]
+],
+"sibs": []
+},
+"68190": {
+"raw": "First Tower",
+"school": "First Tower"
+},
+"68169": {
+"raw": "St Saviour",
+"school": "St Saviour's",
+"empty": true,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 2208,
+"parish": "St Saviour",
+"hist": [
+[
+"2026-10-26",
+1195000
+],
+[
+"2026-09-28",
+1295000
+]
+],
+"sibs": []
+},
+"67855": {
+"raw": "Mont Nicolle",
+"school": "Mont Nicolle",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1740,
+"parish": "St Brelade",
+"hist": [
+[
+"2026-12-22",
+1195000
+],
+[
+"2026-09-11",
+1250000
+]
+],
+"sibs": []
+},
+"67162": {
+"raw": "Grouville",
+"school": "Grouville",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 2279,
+"parish": "Grouville",
+"hist": [
+[
+"2026-07-27",
+1195000
+]
+],
+"sibs": []
+},
+"64282": {
+"raw": "St Saviour",
+"school": "St Saviour's",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 2193,
+"parish": "St Saviour",
+"hist": [],
+"sibs": []
+},
+"63143": {
+"raw": "Grands Vaux",
+"school": "Grands Vaux",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": true,
+"sqft": null,
+"parish": "St Saviour",
+"hist": [],
+"sibs": []
+},
+"68407": {
+"raw": "Mont Nicolle",
+"school": "Mont Nicolle",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 2196,
+"parish": "St. Brelade",
+"hist": [
+[
+"2026-10-14",
+1200000
+]
+],
+"sibs": []
+},
+"64845": {
+"raw": "Springfield",
+"school": "Springfield"
+}
+}
+}
