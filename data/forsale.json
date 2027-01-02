@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-28",
+"updated": "2027-01-02",
 "homes": [
 {
 "id": 68197,
@@ -63,8 +63,8 @@
 },
 {
 "id": 36780,
-"master": 36780,
-"name": "2 Seftona, La Rue De La Fosse Au Bois",
+"master": 82509,
+"name": "2 Seftona",
 "parish": "St Ouen",
 "type": "House",
 "beds": 3,
@@ -79,8 +79,8 @@
 "listed": "2023-08-25",
 "school": "St Mary's",
 "cat": "Preferred",
-"lat": 49.23429,
-"lng": -2.20325,
+"lat": 49.23434,
+"lng": -2.20292,
 "agent": "Pinnacle Estates",
 "empty": false,
 "garden": true,
@@ -174,6 +174,38 @@
 "added": "2026-12-28"
 },
 {
+"id": 67712,
+"master": 71934,
+"name": "39 Le Clos de Mon Sejour",
+"parish": "St. Helier",
+"type": "House",
+"beds": 3,
+"price": 769000,
+"top": 795000,
+"priceHistory": [
+[
+"2026-09-02",
+795000
+],
+[
+"2026-11-19",
+769000
+]
+],
+"listed": "2024-10-29",
+"school": "d'Auvergne",
+"cat": "Preferred",
+"lat": 49.20652,
+"lng": -2.10134,
+"agent": "Hiizzy",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": null,
+"img": "https://cdn.places.je/properties/67712/photo/1788338806766-eb0e474b-2722-4cf7-9112-aa2dae1f4d20.bin",
+"added": "2027-01-02"
+},
+{
 "id": 52635,
 "master": 52635,
 "name": "La Rue Des Canons",
@@ -259,8 +291,8 @@
 },
 {
 "id": 54513,
-"master": 54513,
-"name": "131, Les Quennevais Park",
+"master": 82352,
+"name": "131 Les Quennevais Park",
 "parish": "St. Brelade",
 "type": "House",
 "beds": 5,
@@ -275,8 +307,8 @@
 "listed": "2025-03-11",
 "school": "La Moye",
 "cat": "Preferred",
-"lat": 49.19243,
-"lng": -2.20274,
+"lat": 49.19248,
+"lng": -2.20279,
 "agent": "Hiizzy",
 "empty": false,
 "garden": true,
@@ -696,34 +728,6 @@
 "added": "2026-12-28"
 },
 {
-"id": 63694,
-"master": 63694,
-"name": "La Caumine, La Caumine",
-"parish": "St. Helier",
-"type": "House",
-"beds": 4,
-"price": 1150000,
-"top": 1150000,
-"priceHistory": [
-[
-"2026-10-20",
-1150000
-]
-],
-"listed": "2026-03-19",
-"school": "d'Auvergne",
-"cat": "Preferred",
-"lat": 49.2029,
-"lng": -2.11592,
-"agent": "Property Store Jersey",
-"empty": false,
-"garden": true,
-"parking": true,
-"sqft": null,
-"img": "https://cdn.places.je/properties/63694/photo/1784652543735-7842f13e-f95c-4944-b3c4-3352f3277ade.jpg",
-"added": "2026-12-28"
-},
-{
 "id": 63990,
 "master": 70782,
 "name": "8 Le Clos de la Fontaine",
@@ -1029,8 +1033,8 @@
 "listed": "2026-06-03",
 "school": "St Saviour's",
 "cat": "Check",
-"lat": 49.19705,
-"lng": -2.08594,
+"lat": 49.19698,
+"lng": -2.08618,
 "agent": "Atelier",
 "empty": false,
 "garden": true,
@@ -1497,8 +1501,8 @@
 },
 {
 "id": 67354,
-"master": 67372,
-"name": "27 Manor Park Road, La Pouquelaye",
+"master": 68991,
+"name": "27 Manor Park Road",
 "parish": null,
 "type": "House",
 "beds": 3,
@@ -1513,8 +1517,8 @@
 "listed": "2026-08-02",
 "school": "d'Auvergne",
 "cat": "Preferred",
-"lat": 49.19941,
-"lng": -2.10889,
+"lat": 49.1994,
+"lng": -2.10894,
 "agent": "Hiizzy",
 "empty": true,
 "garden": true,
@@ -2065,8 +2069,8 @@
 },
 {
 "id": 67623,
-"master": 92101,
-"name": "3 Eastview Farm Rue De La Croiserie",
+"master": 76913,
+"name": "L'Ecurie",
 "parish": "Trinity",
 "type": "House",
 "beds": 3,
@@ -2241,8 +2245,8 @@
 },
 {
 "id": 67709,
-"master": 92187,
-"name": "Windy Ridge, 12 La Hougue Avenue, La Grande Route De St. Jea",
+"master": 86756,
+"name": "Windy Ridge",
 "parish": "St Helier",
 "type": "House",
 "beds": 4,
@@ -2257,8 +2261,8 @@
 "listed": "2026-09-01",
 "school": "d'Auvergne",
 "cat": "Preferred",
-"lat": 49.20961,
-"lng": -2.11452,
+"lat": 49.2095,
+"lng": -2.11457,
 "agent": "Fine & Country",
 "empty": false,
 "garden": true,
@@ -2394,7 +2398,7 @@
 {
 "id": 67750,
 "master": 80684,
-"name": "11 Fremont Perle, La Route Du Mont Mado",
+"name": "11 Fremont Perle",
 "parish": "St John",
 "type": "House",
 "beds": 4,
@@ -2413,8 +2417,8 @@
 "listed": "2026-09-05",
 "school": "St John's",
 "cat": "Preferred",
-"lat": 49.24489,
-"lng": -2.1351,
+"lat": 49.24487,
+"lng": -2.13529,
 "agent": "Knight Frank Jersey",
 "empty": false,
 "garden": true,
@@ -2685,8 +2689,8 @@
 },
 {
 "id": 68095,
-"master": 92587,
-"name": "9 La Jardin De La Fontaine, La Grande Route De St Martin",
+"master": 87184,
+"name": "Dawlendell",
 "parish": "St Martin",
 "type": "House",
 "beds": 3,
@@ -2705,8 +2709,8 @@
 "listed": "2026-09-23",
 "school": "St Martin's",
 "cat": "Preferred",
-"lat": 49.20811,
-"lng": -2.06321,
+"lat": 49.20802,
+"lng": -2.06312,
 "agent": "Quemard Estates",
 "empty": false,
 "garden": true,
@@ -2877,7 +2881,7 @@
 {
 "id": 68161,
 "master": 85271,
-"name": "Primavera",
+"name": "Primavera, Primavera",
 "parish": "Grouville",
 "type": "House",
 "beds": 4,
@@ -2904,8 +2908,8 @@
 "listed": "2026-09-28",
 "school": "Grouville",
 "cat": "Preferred",
-"lat": 49.19786,
-"lng": -2.03246,
+"lat": 49.19844,
+"lng": -2.03313,
 "agent": "Troys",
 "empty": false,
 "garden": true,
@@ -2978,6 +2982,38 @@
 "added": "2026-12-28"
 },
 {
+"id": 68221,
+"master": 92737,
+"name": "Le Clos de l'Ecole",
+"parish": "St John",
+"type": "House",
+"beds": 3,
+"price": 670000,
+"top": 690000,
+"priceHistory": [
+[
+"2026-10-01",
+690000
+],
+[
+"2026-11-10",
+670000
+]
+],
+"listed": "2026-10-01",
+"school": "St John's",
+"cat": "Preferred",
+"lat": 49.24458,
+"lng": -2.13732,
+"agent": "Huelin Homes",
+"empty": false,
+"garden": true,
+"parking": true,
+"sqft": 975,
+"img": "https://cdn.places.je/properties/68221/photo/1790884399780-c292aca5-8fa3-4429-a215-5d2947a665a1.jpg",
+"added": "2027-01-02"
+},
+{
 "id": 68249,
 "master": 85400,
 "name": "9 Le Clos De La Gare St Brelade JE3 8RS",
@@ -2995,8 +3031,8 @@
 "listed": "2026-10-03",
 "school": "La Moye",
 "cat": "Preferred",
-"lat": 49.18648,
-"lng": -2.21917,
+"lat": 49.18652,
+"lng": -2.21912,
 "agent": "Hunt Estates",
 "empty": true,
 "garden": true,
@@ -3228,7 +3264,7 @@
 {
 "id": 68688,
 "master": 71973,
-"name": "45 La Ville des Marettes, St. Ouen, JE3 2HH",
+"name": "45 La Ville des Marettes",
 "parish": "St. Ouen",
 "type": "Bungalow",
 "beds": 4,
@@ -3243,8 +3279,8 @@
 "listed": "2026-11-05",
 "school": "St Mary's",
 "cat": "Preferred",
-"lat": 49.23342,
-"lng": -2.19911,
+"lat": 49.23339,
+"lng": -2.19884,
 "agent": "Bridle Estates",
 "empty": true,
 "garden": true,
@@ -3280,6 +3316,34 @@
 "sqft": 1284,
 "img": "https://cdn.places.je/properties/68720/photo/1794017322244-3f3b1676-8fb4-4075-9cf2-ab5b5c8a3f9a.jpg",
 "added": "2026-12-28"
+},
+{
+"id": 69167,
+"master": 71703,
+"name": "8 Chaseville Court",
+"parish": "St. Brelade",
+"type": "House",
+"beds": 4,
+"price": 749500,
+"top": 749500,
+"priceHistory": [
+[
+"2026-12-30",
+749500
+]
+],
+"listed": "2026-12-30",
+"school": "Mont Nicolle",
+"cat": "Preferred",
+"lat": 49.18825,
+"lng": -2.17437,
+"agent": "Hunt Estates",
+"empty": true,
+"garden": true,
+"parking": true,
+"sqft": 1300,
+"img": "https://cdn.places.je/properties/69167/photo/1798588941942-50e95782-0a4d-4448-8d36-f9725df60f58.jpg",
+"added": "2027-01-02"
 }
 ],
 "checked": {
@@ -7289,6 +7353,75 @@
 "64845": {
 "raw": "Springfield",
 "school": "Springfield"
+},
+"66784": {
+"raw": "First Tower",
+"school": "First Tower"
+},
+"69167": {
+"raw": "Mont Nicolle",
+"school": "Mont Nicolle",
+"empty": true,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": 1300,
+"parish": "St. Brelade",
+"hist": [
+[
+"2026-12-30",
+749500
+]
+],
+"sibs": []
+},
+"67712": {
+"raw": "d'Auvergne",
+"school": "d'Auvergne",
+"empty": false,
+"garden": true,
+"parking": true,
+"ftb": false,
+"sqft": null,
+"parish": "St. Helier",
+"hist": [
+[
+"2026-11-19",
+769000
+],
+[
+"2026-09-02",
+795000
+]
+],
+"sibs": []
+},
+"69169": {
+"raw": "First Tower",
+"school": "First Tower"
+},
+"68438": {
+"raw": "d'Auvergne",
+"school": "d'Auvergne",
+"empty": false,
+"garden": true,
+"parking": false,
+"ftb": false,
+"sqft": null,
+"parish": "St. Helier",
+"hist": [
+[
+"2026-10-15",
+1150000
+]
+],
+"sibs": [
+{
+"id": 63694,
+"agent": "Property Store Jersey",
+"price": 1150000
+}
+]
 }
 }
 }

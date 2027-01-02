@@ -51,7 +51,14 @@
 "firstAsk": 2200,
 "saved": "2026-12-26",
 "agent": "Quemard Estates",
-"master": 62397
+"master": 62397,
+"forSale": [
+{
+"id": 69099,
+"price": 575000,
+"agent": "Quemard Estates"
+}
+]
 },
 {
 "name": "House, St John",
@@ -205,7 +212,7 @@
 "firstAsk": 3750,
 "saved": "2026-12-26",
 "agent": "Prestige Properties",
-"master": 93614
+"master": 79973
 },
 {
 "name": "Le Catillon de Haut",
@@ -335,6 +342,11 @@
 "master": 65222,
 "forSale": [
 {
+"id": 57235,
+"price": 1095000,
+"agent": "Gaudin & Co"
+},
+{
 "id": 53319,
 "price": 1095000,
 "agent": "Knight Frank Jersey"
@@ -376,7 +388,14 @@
 "firstAsk": 4400,
 "saved": "2026-12-26",
 "agent": "Fine & Country",
-"master": 72078
+"master": 72078,
+"forSale": [
+{
+"id": 60160,
+"price": 1500000,
+"agent": "Fine & Country"
+}
+]
 },
 {
 "name": "Le Coin du Houx",
@@ -1056,7 +1075,7 @@
 "firstAsk": 2995,
 "saved": "2026-12-26",
 "agent": "Maillard & Co",
-"master": 93563
+"master": 80519
 },
 {
 "name": "Oxford Road",
@@ -1090,7 +1109,7 @@
 "type": "House",
 "beds": 5,
 "parking": 2,
-"rent": 4500,
+"rent": 4240,
 "listed": "2026-11-03",
 "note": "Possible busy road",
 "school": "First Tower",
@@ -1105,6 +1124,10 @@
 [
 "2026-11-03",
 4500
+],
+[
+"2027-01-02",
+4240
 ]
 ],
 "firstAsk": 4500,
@@ -1292,7 +1315,7 @@
 "firstAsk": 2400,
 "saved": "2026-12-26",
 "agent": "Indigo Estates",
-"master": 93654
+"master": 71630
 },
 {
 "name": "Flat, St Helier",
@@ -1490,7 +1513,14 @@
 "firstAsk": 4500,
 "saved": "2026-12-26",
 "agent": "Reside",
-"master": 93322
+"master": 66809,
+"forSale": [
+{
+"id": 68788,
+"price": 1495000,
+"agent": "Reside"
+}
+]
 },
 {
 "name": "A330 Le Capelain House",
@@ -1707,7 +1737,7 @@
 "lat": 49.17403,
 "lng": -2.17678,
 "added": "2026-12-26",
-"status": "available",
+"status": "off the market?",
 "id": 68512,
 "priceHistory": [
 [
@@ -1719,7 +1749,17 @@
 "saved": "2026-12-26",
 "agent": "Thompson Lettings",
 "linkNote": "Same home as 68531 (matched by hand: Places doesn't link them)",
-"master": 72078
+"master": 72078,
+"statusNote": "Dropped out of the Places search around 2027-01-02; check",
+"statusDate": "2027-01-02",
+"daysOnMarket": 73,
+"forSale": [
+{
+"id": 60160,
+"price": 1500000,
+"agent": "Fine & Country"
+}
+]
 },
 {
 "name": "The Cottage, Ville es Normans",
@@ -1913,7 +1953,7 @@
 "firstAsk": 2000,
 "saved": "2026-12-26",
 "agent": "Property Store Jersey",
-"master": 93374
+"master": 81597
 },
 {
 "name": "Vue de l'Est",
@@ -2464,7 +2504,7 @@
 "rent": 3950,
 "listed": "2025-08-14",
 "added": "2026-12-27",
-"status": "available",
+"status": "off the market?",
 "priceHistory": [
 [
 "2026-10-13",
@@ -2475,6 +2515,11 @@
 "agent": "Huelin Homes",
 "master": 65222,
 "forSale": [
+{
+"id": 57235,
+"price": 1095000,
+"agent": "Gaudin & Co"
+},
 {
 "id": 53319,
 "price": 1095000,
@@ -2491,7 +2536,10 @@
 "agent": "Huelin Homes"
 }
 ],
-"saved": "2026-12-27"
+"saved": "2026-12-27",
+"statusNote": "Dropped out of the Places search around 2027-01-02; check",
+"statusDate": "2027-01-02",
+"daysOnMarket": 506
 },
 {
 "type": "House",
@@ -2572,7 +2620,7 @@
 "rent": 3500,
 "listed": "2026-10-21",
 "added": "2026-12-27",
-"status": "available",
+"status": "off the market?",
 "priceHistory": [
 [
 "2026-10-21",
@@ -2593,7 +2641,10 @@
 "agent": "Finders Keepers"
 }
 ],
-"saved": "2026-12-27"
+"saved": "2026-12-27",
+"statusNote": "Dropped out of the Places search around 2027-01-02; check",
+"statusDate": "2027-01-02",
+"daysOnMarket": 73
 },
 {
 "type": "Apartment",
@@ -2610,7 +2661,7 @@
 "rent": 2500,
 "listed": "2026-11-10",
 "added": "2026-12-27",
-"status": "available",
+"status": "off the market?",
 "priceHistory": [
 [
 "2026-11-10",
@@ -2620,6 +2671,127 @@
 "firstAsk": 2500,
 "agent": "Indigo Estates",
 "master": 93273,
-"saved": "2026-12-27"
+"saved": "2026-12-27",
+"statusNote": "Dropped out of the Places search around 2027-01-02; check",
+"statusDate": "2027-01-02",
+"daysOnMarket": 53
+},
+{
+"id": 69165,
+"name": "Flat 6, Wellington Court, Wellington Road",
+"type": "Apartment",
+"beds": 2,
+"parking": "Yes",
+"rent": 1800,
+"listed": "2026-12-29",
+"added": "2027-01-02",
+"note": "Near town, redecorated, unfurnished; no garden, no pets; available now",
+"status": "available",
+"lat": 49.19097,
+"lng": -2.09143,
+"mapped": true,
+"school": "St Saviour's",
+"cat": "Check",
+"priceHistory": [
+[
+"2026-12-29",
+1800
+]
+],
+"firstAsk": 1800,
+"saved": "2027-01-02",
+"agent": "Prestige Properties",
+"master": 95638
+},
+{
+"id": 69166,
+"name": "The Flat, Petite Commune, La Rue de la Commune",
+"type": "Apartment",
+"beds": 2,
+"parking": 2,
+"rent": 1850,
+"listed": "2026-12-29",
+"added": "2027-01-02",
+"note": "Quiet country setting, two large doubles, new bathroom; no garden mentioned, no pets",
+"status": "available",
+"lat": 49.20188,
+"lng": -2.06894,
+"mapped": true,
+"school": "St Saviour's",
+"cat": "Check",
+"priceHistory": [
+[
+"2026-12-29",
+1850
+]
+],
+"firstAsk": 1850,
+"saved": "2027-01-02",
+"agent": "Troys",
+"master": 95639
+},
+{
+"id": 69171,
+"name": "House in private close, La Rue au Blancq",
+"type": "House",
+"beds": 3,
+"parking": "Yes",
+"rent": 2950,
+"listed": "2026-12-31",
+"added": "2027-01-02",
+"note": "Private close, south-facing secure garden, study and conservatory; pets considered; available Feb 2027",
+"status": "available",
+"lat": 49.18085,
+"lng": -2.05907,
+"mapped": true,
+"school": "Grouville",
+"cat": "Preferred",
+"priceHistory": [
+[
+"2026-12-31",
+2950
+]
+],
+"firstAsk": 2950,
+"saved": "2027-01-02",
+"agent": "Livingroom",
+"master": 95644
+},
+{
+"type": "Apartment",
+"beds": 2,
+"parking": 1,
+"lat": 49.18074,
+"lng": -2.08407,
+"mapped": true,
+"school": "Plat Douet",
+"cat": "Weaker (town)",
+"note": "2-bed flat; sea; furnished",
+"id": 66809,
+"name": "14 Harbour Reach",
+"rent": 4000,
+"listed": "2026-07-21",
+"added": "2027-01-02",
+"status": "under offer",
+"statusNote": "Under offer since ?",
+"statusDate": "2027-01-02",
+"daysOnMarket": 165,
+"priceHistory": [
+[
+"2026-07-21",
+4000
+]
+],
+"firstAsk": 4000,
+"agent": "Reside",
+"master": 66809,
+"forSale": [
+{
+"id": 68788,
+"price": 1495000,
+"agent": "Reside"
+}
+],
+"saved": "2027-01-02"
 }
 ]
